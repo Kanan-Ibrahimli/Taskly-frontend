@@ -3,5 +3,5 @@ import App from './App';
 
 test('renders Hello Test', () => {
   render(<App />);
-  expect(screen.getByText('Helkkklo')).toBeInTheDocument();
+  expect(screen.getByText('Hello')).toBeInTheDocument();
 });

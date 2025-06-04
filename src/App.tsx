@@ -1,11 +1,11 @@
 import './App.css';
+import { FirstComponent } from '@components/FirstComponent';
 
 function App() {
-  const a = 'test';
-  const myUnusedVariable = 'I am not used anywhere!';
   return (
     <>
       <h1>Hello</h1>
+      <FirstComponent />
     </>
   );
 }
