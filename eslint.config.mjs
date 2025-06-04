@@ -81,6 +81,7 @@ export default [
     rules: {
       'react/react-in-jsx-scope': 'off',
       'import-x/extensions': 'off',
+      'no-unused-vars': 'error',
     },
   },
 ];

@@ -7,6 +7,13 @@
       "@assets/*": ["src/assets/*"]
     }
   },
+  "settings": {
+    "import/resolver": {
+      "node": {
+        "extensions": [".js", ".jsx", ".ts", ".tsx"]
+      }
+    }
+  },
   "include": ["src"],
   "references": [
     { "path": "./tsconfig.app.json" },
