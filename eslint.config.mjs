@@ -83,6 +83,7 @@ export default [
       'import-x/extensions': 'off',
       'no-unused-vars': 'error',
       'import-x/no-extraneous-dependencies': 'off',
+      'import-x/prefer-default-export': 'off',
     },
   },
 ];

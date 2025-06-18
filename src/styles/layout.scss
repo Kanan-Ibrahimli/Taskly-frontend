@@ -1,0 +1,9 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+
+    &__main {
+        flex: 1;
+        background-color: rgb(255, 255, 255);
+    }
+}
