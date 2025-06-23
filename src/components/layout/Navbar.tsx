@@ -1,17 +1,18 @@
 import logo from '@/assets/logo.png';
 import { Link, NavLink } from 'react-router-dom';
 import '@/styles/navbar.scss';
-import { useState } from 'react';
 import { NAV_LINKS } from '@/constants/navigation';
 import { MdOutlineExpandMore } from 'react-icons/md';
-import { Menu } from './Menu';
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+interface NavbarProps {
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
+}
 
+export function Navbar({ isOpen, setIsOpen }: NavbarProps) {
   return (
-    <nav className={`navbar ${isOpen ? 'navbar--active' : ''}`}>
-      <div className="navbar__inner">
+    <>
+      <nav className="navbar navbar--main">
         <Link to={'/'} className="navbar__logo">
           <img src={logo} alt="logo" className="navbar__logo--img" />
         </Link>
@@ -30,15 +31,6 @@ export function Navbar() {
           )}
         </ul>
 
-        <div className="navbar__tools">
-          <Link to="/" className="navbar__tool-link">
-            Log in
-          </Link>
-          <Link to="/" className="navbar__tool-link">
-            Get Trello for free
-          </Link>
-        </div>
-
         <button
           type="button"
           className={`navbar__menu-btn ${isOpen ? 'navbar__menu-btn--active' : ''}`}
@@ -49,8 +41,16 @@ export function Navbar() {
           <div className="navbar__menu-bar navbar__menu-bar--bar2" />
           <div className="navbar__menu-bar navbar__menu-bar--bar3" />
         </button>
-      </div>
-      <Menu />
-    </nav>
+      </nav>
+
+      <nav className="navbar  navbar--tools">
+        <Link to="/" className="navbar__tool-link">
+          Log in
+        </Link>
+        <Link to="/" className="navbar__tool-link">
+          Get Trello for free
+        </Link>
+      </nav>
+    </>
   );
 }

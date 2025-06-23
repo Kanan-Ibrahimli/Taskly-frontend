@@ -1,9 +1,13 @@
-.layout {
-    display: flex;
-    flex-direction: column;
+@import './colors.scss';
 
-    &__main {
-        flex: 1;
-        background-color: rgb(255, 255, 255);
-    }
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $color-white;
+
+  &__main {
+    flex: 1;
+    background-color: $color-white;
+  }
 }
