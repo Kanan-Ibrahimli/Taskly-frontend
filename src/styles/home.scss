@@ -5,24 +5,21 @@
   flex-direction: column;
   text-align: center;
   background-color: $color-background-lightest-grey;
+  flex: 1;
 
-  &__ai-banner {
+  &__ai-text {
     margin-top: 70px;
     background-color: $color-background-light-blue;
     padding: 10px;
     box-shadow: 0 1px 3px $color-shadow-lighter;
     text-align: center;
-    @media (min-width: 768px) {
-      padding: 20px 40px;
-    }
-  }
-
-  &__ai-text {
     font-size: 13px;
     @media (min-width: 768px) {
+      padding: 20px 40px;
       font-size: 0.9rem;
     }
   }
+
 
   &__ai-link {
     color: $color-link-blue;
@@ -40,12 +37,13 @@
     position: relative;
 
     @media (min-width: 992px) {
-      padding: 150px 100px;
       flex-direction: row;
       justify-content: center;
+      align-items: center;
       gap: 30px;
       max-width: 1400px;
       margin: 0 auto;
+      padding: 20px;
     }
   }
 
@@ -53,14 +51,7 @@
     flex: 1;
     @media (min-width: 992px) {
       text-align: left;
-      padding-right: 50px;
-      padding-bottom: 0;
     }
-  }
-
-  &__right-column {
-    flex: 1;
-    position: relative;
   }
 
   &__title {
@@ -82,14 +73,23 @@
   }
 
   &__form-control {
+    margin:20px 0px;
     @media (min-width: 768px) {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap:15px;
     }
 
     @media (min-width: 992px) {
+      align-items: flex-start;
       justify-content: flex-start;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1200px) {
+      flex-direction: row;
+      align-items: center;
     }
   }
 
@@ -107,8 +107,11 @@
     }
   }
 
+  &__email-label {
+    display: none;
+  }
+
   &__signup-button {
-    margin: 15px;
     background-color: $color-primary-blue;
     color: $color-white;
     padding: 15px 85px;
@@ -131,18 +134,20 @@
   }
 
   &__privacy-text {
-    font-size: 1rem;
+    font-size: .9rem;
     margin-bottom: 20px;
-    padding: 10px 20px;
+    padding: 10px 0px;
 
     @media (min-width: 992px) {
       text-align: left !important;
+      padding: 10px 0px;
     }
   }
 
   &__privacy-link {
     padding-left: 5px;
     color: $color-link-blue;
+    font-size: .9rem;
     &:hover {
       text-decoration: underline;
     }
@@ -167,20 +172,20 @@
     font-size: 1rem;
   }
 
-  &__phone-mockup {
+  &__right-column {
+    flex:1;
+    position: relative;
     margin-top: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
+    @media (min-width:992px) {
+      margin:0;
+    }
     img {
-      padding: 10px;
+      width: 100%;
+      padding: 30px;
       box-shadow: 0 1px 5px $color-shadow-lighter;
-
-      @media (min-width: 992px) {
-        padding: 0px;
-        position: absolute;
-        top: -20px;
-      }
     }
   }
 }

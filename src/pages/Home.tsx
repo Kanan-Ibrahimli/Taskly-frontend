@@ -5,16 +5,14 @@ import { FaRegCirclePlay } from 'react-icons/fa6';
 
 function Home() {
   return (
-    <div className="home-page">
-      <section className="home-page__ai-banner">
-        <p className="home-page__ai-text">
-          Accelerate your teams&apos; work with Atlassian Intelligence (AI)
-          features 🤖 now available for all Premium and Enterprise!
-          <Link to="/" className="home-page__ai-link">
-            Learn more.
-          </Link>
-        </p>
-      </section>
+    <main className="home-page">
+      <p className="home-page__ai-text">
+        Accelerate your teams&apos; work with Atlassian Intelligence (AI)
+        features 🤖 now available for all Premium and Enterprise!
+        <Link to="/" className="home-page__ai-link">
+          Learn more.
+        </Link>
+      </p>
 
       <section className="home-page__main-content-wrapper">
         <div className="home-page__left-column">
@@ -26,11 +24,16 @@ function Home() {
           </p>
 
           <form action="#" className="home-page__form-control">
+            <label htmlFor="email" className="home-page__email-label">
+              Email
+            </label>
             <input
               type="email"
-              name="email"
+              // name="email"
+              id="email"
               placeholder="email"
               className="home-page__email-field"
+              autoComplete="email"
             />
             <button type="submit" className="home-page__signup-button">
               Sign up - it&apos;s free!
@@ -53,12 +56,14 @@ function Home() {
         </div>
 
         <div className="home-page__right-column">
-          <div className="home-page__phone-mockup">
-            <img src={image} alt="trello on phone" />
-          </div>
+          <img
+            src={image}
+            alt="trello on phone"
+            className="home-page__phone-mockup"
+          />
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 

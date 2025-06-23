@@ -6,6 +6,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
   &__container {
     margin: 2rem 1.4rem;
@@ -14,9 +16,9 @@
 
     @media (min-width: 992px) {
       width: 100%;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 0px 20px;
     }
   }
 
@@ -29,7 +31,6 @@
     @media (min-width: 992px) {
       flex-direction: row;
       gap: 5rem;
-      max-width: 1200px;
       border-bottom: 1px solid $color-border-dark-blue-grey;
       margin-top: 1.4rem;
     }
@@ -118,18 +119,17 @@
 
   &__bottom-section {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
-    padding: 0.2rem 0.3rem;
+    justify-content: space-between;
     text-align: left;
     margin-bottom: 1.5rem;
+    padding: 0 0.4rem;
 
     @media (min-width: 992px) {
       flex-direction: row;
       gap: 2.8rem;
-      max-width: 1200px;
       padding: 0;
       margin-top: 0.5rem;
     }
@@ -195,14 +195,14 @@
 
   &__social-icons {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 2rem;
     text-align: center;
     margin-top: 2rem;
-    margin-left: 0.3rem;
 
     @media (min-width: 992px) {
       margin-top: 0.5rem;
+      margin-left: auto;
     }
   }
 
