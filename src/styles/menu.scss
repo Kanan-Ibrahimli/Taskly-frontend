@@ -11,22 +11,24 @@
 
   &__lists {
     list-style-type: none;
+
   }
 
   &__list {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border: 0px;
+    background-color: transparent;
+    cursor: pointer;
+    width:100%;
+    font-size: 1rem;
+    font-weight: 500;
     padding: 20px 5px;
     border-bottom: 1px solid $color-border-light-grey;
     &:first-child {
       border-top: 1px solid $color-border-light-grey;
     }
-  }
-
-  &__links {
-    text-decoration: none;
-    color: $color-black;
   }
 
   &__tools {

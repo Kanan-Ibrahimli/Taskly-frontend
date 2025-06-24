@@ -1,8 +1,9 @@
 import logo from '@/assets/logo.png';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import '@/styles/navbar.scss';
 import { NAV_LINKS } from '@/constants/navigation';
 import { MdOutlineExpandMore } from 'react-icons/md';
+import { ButtonIcon } from './commons/ButtonIcon';
 
 interface NavbarProps {
   isOpen: boolean;
@@ -18,17 +19,15 @@ export function Navbar({ isOpen, setIsOpen }: NavbarProps) {
         </Link>
 
         <ul className="navbar__links">
-          {NAV_LINKS.map(({ href, title, id }) =>
-            href ? (
-              <NavLink key={id} to={href} className="navbar__link">
-                {title}
-              </NavLink>
-            ) : (
-              <button key={id} type="button" className="navbar__button">
-                {title} <MdOutlineExpandMore />
-              </button>
-            )
-          )}
+          {NAV_LINKS.map(({ title, id }) => (
+            <ButtonIcon
+              key={id}
+              title={title}
+              Icon={MdOutlineExpandMore}
+              className="navbar__button"
+              isRight
+            />
+          ))}
         </ul>
 
         <button

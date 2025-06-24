@@ -1,19 +1,22 @@
 import '@/styles/menu.scss';
 import { MdChevronRight } from 'react-icons/md';
 import { NAV_LINKS } from '@/constants/navigation';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { ButtonIcon } from './commons/ButtonIcon';
 
 export function Menu() {
   return (
     <div className="menu">
       <ul className="menu__lists">
         {NAV_LINKS.map(({ title, id }) => (
-          <li key={id} className="menu__list">
-            <NavLink to={'/'} className="menu__links">
-              {title}
-            </NavLink>
-            <MdChevronRight size="25" />
-          </li>
+          <ButtonIcon
+            key={id}
+            title={title}
+            Icon={MdChevronRight}
+            className="menu__list"
+            isRight
+            size={22}
+          />
         ))}
       </ul>
 

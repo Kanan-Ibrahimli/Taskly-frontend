@@ -1,7 +1,7 @@
 import '@/styles/footer.scss';
 import footerLogo from '@/assets/footer-logo.png';
 import { Link, NavLink } from 'react-router-dom';
-import { FOOTER_LINKS } from '@/constants/footerLinks';
+import { FOOTER_LINKS, FOOTER_PRIVACY_LINKS } from '@/constants/footerLinks';
 import { AiOutlineGlobal } from 'react-icons/ai';
 import { SOCIAL_NETWORKS } from '@/constants/socialNetworks';
 
@@ -51,21 +51,13 @@ export function Footer() {
           </div>
           <div className="footer__privacy-container">
             <ul className="footer__privacy-links">
-              <li className="footer__privacy-item">
-                <NavLink to={'/'} className="footer__privacy-link">
-                  Your Privacy Choices
-                </NavLink>
-              </li>
-              <li className="footer__privacy-item">
-                <NavLink to={'/'} className="footer__privacy-link">
-                  Privacy Policy
-                </NavLink>
-              </li>
-              <li className="footer__privacy-item">
-                <NavLink to={'/'} className="footer__privacy-link">
-                  Terms
-                </NavLink>
-              </li>
+              {FOOTER_PRIVACY_LINKS.map(({ id, content, href }) => (
+                <li key={id} className="footer__privacy-item">
+                  <NavLink to={href} className="footer__privacy-link">
+                    {content}
+                  </NavLink>
+                </li>
+              ))}
               <li className="footer__privacy-item">
                 <p className="footer__privacy-copyright">
                   Copyright © 2024 Atlassian

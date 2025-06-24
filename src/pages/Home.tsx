@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import image from '@/assets/image.png';
 import '@/styles/home.scss';
 import { FaRegCirclePlay } from 'react-icons/fa6';
+import { ButtonIcon } from '@/components/layout/commons/ButtonIcon';
 
 function Home() {
   return (
@@ -24,9 +25,9 @@ function Home() {
           </p>
 
           <form action="#" className="home-page__form-control">
-            <label htmlFor="email" className="home-page__email-label">
+            {/* <label htmlFor="email" className="home-page__email-label">
               Email
-            </label>
+            </label> */}
             <input
               type="email"
               // name="email"
@@ -47,12 +48,13 @@ function Home() {
             </Link>
           </p>
 
-          <div className="home-page__video-link-container">
-            <Link to="/" className="home-page__video-link">
-              Watch video
-            </Link>
-            <FaRegCirclePlay className="home-play-icon" />
-          </div>
+          <ButtonIcon
+            to="/"
+            Icon={FaRegCirclePlay}
+            className="home-page__video-link-container"
+            isRight
+            title="Watch video"
+          />
         </div>
 
         <div className="home-page__right-column">

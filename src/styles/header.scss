@@ -5,7 +5,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 70px;
+  height: 60px;
   background-color: $color-white;
   box-shadow: 0 0 10px $color-shadow-light;
   z-index: 2;
@@ -23,7 +23,7 @@
 
     @media (min-width: 992px) {
       transition: none;
-      height: 70px;
+      height: 60px;
     }
   }
 }

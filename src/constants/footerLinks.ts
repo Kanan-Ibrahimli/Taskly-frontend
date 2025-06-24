@@ -1,11 +1,17 @@
-interface FooterLinkItem {
+interface IFooterLink {
   id: number;
   title: string;
   description: string;
   href: string;
 }
 
-export const FOOTER_LINKS: FooterLinkItem[] = [
+interface IFooterPrivacyLink {
+  id: number;
+  content: string;
+  href: string;
+}
+
+export const FOOTER_LINKS: IFooterLink[] = [
   {
     id: 0,
     title: 'About Trello',
@@ -28,6 +34,24 @@ export const FOOTER_LINKS: FooterLinkItem[] = [
     id: 3,
     title: 'Contact us',
     description: 'Need anything? Get in touch and we can help.',
+    href: '/',
+  },
+];
+
+export const FOOTER_PRIVACY_LINKS: IFooterPrivacyLink[] = [
+  {
+    id: 0,
+    content: 'Your Privacy Choices',
+    href: '/',
+  },
+  {
+    id: 1,
+    content: 'Privacy Policy',
+    href: '/',
+  },
+  {
+    id: 2,
+    content: 'Terms',
     href: '/',
   },
 ];

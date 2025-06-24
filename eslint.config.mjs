@@ -84,6 +84,14 @@ export default [
       'no-unused-vars': 'error',
       'import-x/no-extraneous-dependencies': 'off',
       'import-x/prefer-default-export': 'off',
+      'react/function-component-definition': [
+        'error',
+        {
+          namedComponents: ['function-declaration', 'arrow-function'],
+          unnamedComponents: 'arrow-function',
+        },
+      ],
+      'react/require-default-props': 'off',
     },
   },
 ];

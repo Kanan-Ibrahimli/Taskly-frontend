@@ -1,11 +1,10 @@
-interface NavLinkItem {
+interface INavLink {
   id: number;
   title: string;
-  href?: string;
   props?: any;
 }
 
-export const NAV_LINKS: NavLinkItem[] = [
+export const NAV_LINKS: INavLink[] = [
   {
     title: 'Features',
     id: 0,
@@ -69,7 +68,22 @@ export const NAV_LINKS: NavLinkItem[] = [
   {
     title: 'Pricing',
     id: 3,
-    href: '/',
+    props: {
+      links: [
+        {
+          id: 0,
+          href: '/',
+          title: 'sublink title',
+          subTitle: '',
+        },
+        {
+          id: 0,
+          href: '/',
+          title: 'sublink title',
+          subTitle: '',
+        },
+      ],
+    },
   },
   {
     title: 'Resources',
