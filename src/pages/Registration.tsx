@@ -1,5 +1,3 @@
-const Registration = () => {
-  return <div>Registration</div>;
-};
+const Registration = () => <div>Registration</div>;
 
 export default Registration;
