@@ -46,7 +46,7 @@ export function Navbar({ isOpen, setIsOpen }: NavbarProps) {
         <Link to="/" className="navbar__tool-link">
           Log in
         </Link>
-        <Link to="/" className="navbar__tool-link">
+        <Link to="/signup" className="navbar__tool-link">
           Get Trello for free
         </Link>
       </nav>
