@@ -1,0 +1,29 @@
+@import './colors.scss';
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: $color-white;
+  box-shadow: 0 0 10px $color-shadow-light;
+  z-index: 2;
+  overflow: hidden;
+  transition: 0.4s;
+  display: flex;
+  @media (min-width: 992px) {
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  &--active {
+    height: 100vh;
+    overflow: hidden;
+
+    @media (min-width: 992px) {
+      transition: none;
+      height: 60px;
+    }
+  }
+}

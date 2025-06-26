@@ -1,0 +1,63 @@
+@import './colors.scss';
+
+.menu {
+  position: absolute;
+  top: 70px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  padding: 0 16px;
+
+  &__lists {
+    list-style-type: none;
+  }
+
+  &__list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 0px;
+    background-color: transparent;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 20px 5px;
+    border-bottom: 1px solid $color-border-light-grey;
+    &:first-child {
+      border-top: 1px solid $color-border-light-grey;
+    }
+  }
+
+  &__tools {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__tool-link {
+    padding: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+  &__subscription {
+    background-color: $color-link-blue;
+    color: $color-white;
+    border: 1px solid $color-link-blue;
+    font-size: 1rem;
+  }
+  &__login {
+    border: 1px solid $color-link-blue;
+    color: $color-black;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 992px) {
+    display: none;
+  }
+}

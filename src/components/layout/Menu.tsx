@@ -1,0 +1,34 @@
+import '@/styles/menu.scss';
+import { MdChevronRight } from 'react-icons/md';
+import { NAV_LINKS } from '@/constants/navigation';
+import { Link } from 'react-router-dom';
+import { ButtonIcon } from './commons/ButtonIcon';
+
+export function Menu() {
+  return (
+    <div className="menu">
+      <ul className="menu__lists">
+        {NAV_LINKS.map(({ title, id }) => (
+          <ButtonIcon
+            key={id}
+            title={title}
+            Icon={MdChevronRight}
+            className="menu__list"
+            isRight
+            size={22}
+          />
+        ))}
+      </ul>
+
+      <div className="menu__tools">
+        <Link to="/" className="menu__tool-link menu__subscription">
+          Get Trello for free
+        </Link>
+
+        <Link to="/" className="menu__tool-link menu__login">
+          Log in
+        </Link>
+      </div>
+    </div>
+  );
+}

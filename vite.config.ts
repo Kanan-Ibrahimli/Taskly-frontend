@@ -17,4 +17,7 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.ts',
   },
+  optimizeDeps: {
+    exclude: ['js-big-decimal'],
+  },
 });
