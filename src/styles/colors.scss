@@ -1,23 +1,22 @@
-// Brand Colors
-$color-primary-blue: rgb(0, 101, 255); // For main buttons, accents
-$color-link-blue: rgb(0, 82, 204); // For prominent links
-$color-dark-blue: rgb(23, 43, 77); // For dark text, footer background
+$color-primary-blue: rgb(0, 101, 255);
+$color-link-blue: rgb(0, 82, 204);
+$color-dark-blue: rgb(23, 43, 77);
 
 $color-white: rgb(255, 255, 255);
 $color-black: rgb(0, 0, 0);
+$color-red: rgb(255, 0, 0);
+$color-grey: rgb(128, 128, 128);
+$color-green: rgb(0, 128, 0);
 
-// Background Colors
-$color-background-lightest-grey: rgb(244, 245, 247); // Home page background
-$color-background-light-blue: rgb(222, 235, 255); // AI banner background
+$color-background-primary: rgb(244, 245, 247);
+$color-background-secondary: rgb(222, 235, 255);
 
-// Border Colors
-$color-border-light-grey: rgb(224, 221, 221); // Menu borders
-$color-border-medium-grey: rgb(223, 225, 230); // Email field border
-$color-border-dark-blue-grey: rgb(80, 95, 121); // Footer borders
+$color-border-medium-grey: rgb(204, 204, 204);
+$color-border-light-grey: rgb(224, 221, 221);
+$color-border-dark-blue-grey: rgb(80, 95, 121);
 
-// Hover & Accent Colors
-$color-button-hover-blue: rgb(7, 71, 166); // Darker blue for button hover
+$color-button-hover-blue: rgb(7, 71, 166);
+$color-button-hover-grey: rgb(240, 240, 240);
 
-// Shadow Colors
-$color-shadow-light: rgba(0, 0, 0, 0.1); // Header shadow
-$color-shadow-lighter: rgba(0, 0, 0, 0.05); // Smaller shadows
+$color-shadow-light: rgba(0, 0, 0, 0.1);
+$color-shadow-lighter: rgba(0, 0, 0, 0.05);

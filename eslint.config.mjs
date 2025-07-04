@@ -84,6 +84,7 @@ export default [
       'no-unused-vars': 'error',
       'import-x/no-extraneous-dependencies': 'off',
       'import-x/prefer-default-export': 'off',
+      'no-promise-executor-return': 'off',
       'react/function-component-definition': [
         'error',
         {

@@ -42,6 +42,7 @@ export default defineConfig([
       'import/extensions': 'off',
       'import/no-unresolved': 'off',
       'react/react-in-jsx-scope': 'off',
+      'no-promise-executor-return': 'off',
     },
   },
 ]);

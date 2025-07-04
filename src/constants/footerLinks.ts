@@ -1,15 +1,4 @@
-interface IFooterLink {
-  id: number;
-  title: string;
-  description: string;
-  href: string;
-}
-
-interface IFooterPrivacyLink {
-  id: number;
-  content: string;
-  href: string;
-}
+import type { IFooterLink, IFooterPrivacyLink } from '@/types/Footer';
 
 export const FOOTER_LINKS: IFooterLink[] = [
   {
