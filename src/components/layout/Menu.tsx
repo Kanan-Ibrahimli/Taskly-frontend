@@ -1,7 +1,8 @@
-import '@/styles/menu.scss';
-import { MdChevronRight } from 'react-icons/md';
-import { NAV_LINKS } from '@/constants/navigation';
 import { Link } from 'react-router-dom';
+import { MdChevronRight } from 'react-icons/md';
+
+import '@/styles/menu.scss';
+import { NAV_LINKS } from '@/constants/navigation';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
 
 export function Menu() {

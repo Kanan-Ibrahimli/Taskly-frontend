@@ -1,5 +1,6 @@
 import { FaInstagram, FaFacebook } from 'react-icons/fa';
 import { CiTwitter, CiLinkedin, CiYoutube } from 'react-icons/ci';
+
 import type { ISocialNetwork } from '@/types/Footer';
 
 export const SOCIAL_NETWORKS: ISocialNetwork[] = [

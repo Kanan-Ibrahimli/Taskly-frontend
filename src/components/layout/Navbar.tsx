@@ -1,10 +1,11 @@
-import logo from '@/assets/logo.png';
+import type { FC } from 'react';
 import { Link } from 'react-router-dom';
+import { MdOutlineExpandMore } from 'react-icons/md';
+
+import logo from '@/assets/logo.png';
 import '@/styles/navbar.scss';
 import { NAV_LINKS } from '@/constants/navigation';
-import { MdOutlineExpandMore } from 'react-icons/md';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
-import type { FC } from 'react';
 import type { INavbar } from '@/types/Navbar';
 
 export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => (

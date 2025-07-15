@@ -1,9 +1,10 @@
+import { Link, NavLink } from 'react-router-dom';
+import { AiOutlineGlobal } from 'react-icons/ai';
+
 import '@/styles/footer.scss';
 import footerLogo from '@/assets/footer-logo.png';
-import { Link, NavLink } from 'react-router-dom';
-import { FOOTER_LINKS, FOOTER_PRIVACY_LINKS } from '@/constants/footerLinks';
-import { AiOutlineGlobal } from 'react-icons/ai';
 import { SOCIAL_NETWORKS } from '@/constants/socialNetworks';
+import { FOOTER_LINKS, FOOTER_PRIVACY_LINKS } from '@/constants/footerLinks';
 
 export function Footer() {
   return (

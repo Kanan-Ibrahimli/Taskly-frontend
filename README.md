@@ -14,7 +14,7 @@ This is a Trello clone built with React, TypeScript, and other modern technologi
 
 1. Clone the repository:
 
-   git clone https://github.com/yourusername/trello-kanan.git
+   git clone https://git@gitlab.nixdev.co:quasar/yourusername/trello-kanan.git
 
 2. Install dependencies:
 
@@ -48,3 +48,7 @@ To run linting checks:
 
 npm run lint
 yarn lint
+
+## Import order
+
+The imports are organized as follows: first, React and related libraries are imported, followed by one blank line, and then the components, constants, styles, assets, and other project-specific files

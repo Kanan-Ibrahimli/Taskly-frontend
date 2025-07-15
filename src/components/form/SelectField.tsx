@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import type { FC } from 'react';
 
 import type { ISelectField } from '@/types/Form';
@@ -11,7 +11,7 @@ export const SelectField: FC<ISelectField> = ({
   ...rest
 }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState('');
+  const [selectedOption, setSelectedOption] = useState('');
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -36,8 +36,8 @@ export const SelectField: FC<ISelectField> = ({
     setIsDropdownOpen(!isDropdownOpen);
   };
 
-  const handleSelect = (language: string) => {
-    setSelectedLanguage(language);
+  const handleSelect = (option: string) => {
+    setSelectedOption(option);
     setIsDropdownOpen(false);
   };
 
@@ -49,7 +49,7 @@ export const SelectField: FC<ISelectField> = ({
       <input
         type="text"
         className="form__control"
-        value={selectedLanguage}
+        value={selectedOption}
         onClick={handleInputClick}
         {...rest}
       />

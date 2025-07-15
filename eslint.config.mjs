@@ -85,6 +85,7 @@ export default [
       'import-x/no-extraneous-dependencies': 'off',
       'import-x/prefer-default-export': 'off',
       'no-promise-executor-return': 'off',
+      'no-console': ['error', { allow: ['warn', 'error'] }],
       'react/function-component-definition': [
         'error',
         {

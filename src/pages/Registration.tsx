@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'react-router-dom';
@@ -8,7 +8,7 @@ import logo from '@/assets/logo.png';
 import { LANGUAGES } from '@/constants/languages';
 import { COUNTRIES } from '@/constants/countries';
 import { GENDERS } from '@/constants/genders';
-
+import { MESSAGES } from '@/constants/messages';
 import { FormRadio } from '@/components/form/FormRadio';
 import { FormField } from '@/components/form/FormField';
 import { SearchField } from '@/components/form/SearchField';
@@ -18,7 +18,7 @@ import {
   type RegistrationFormInputs,
 } from '@/schemas/registrationSchema';
 
-const Registration = () => {
+const Registration: FC = () => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const {
@@ -29,11 +29,10 @@ const Registration = () => {
     resolver: zodResolver(registrationSchema),
   });
 
-  const onSubmit = async (data: RegistrationFormInputs) => {
+  const onSubmit = async () => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    console.log('Form submitted', data);
 
-    setSuccessMessage('Registration successful! Thank you for signing up.');
+    setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
   };
 
   return (
@@ -80,7 +79,7 @@ const Registration = () => {
         <FormField
           label="Phone Number"
           type="tel"
-          placeholder="phone (optional)"
+          placeholder="Phone (optional)"
           {...register('phoneNumber')}
           errors={errors}
         />

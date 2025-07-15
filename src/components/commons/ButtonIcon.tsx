@@ -1,6 +1,7 @@
-import type { IButtonIcon } from '@/types/ButtonIcon';
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
+
+import type { IButtonIcon } from '@/types/ButtonIcon';
 
 export const ButtonIcon: FC<IButtonIcon> = ({
   title,

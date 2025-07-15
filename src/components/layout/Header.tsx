@@ -1,7 +1,8 @@
 import { useState } from 'react';
+
+import '@/styles/header.scss';
 import { Menu } from './Menu';
 import { Navbar } from './Navbar';
-import '@/styles/header.scss';
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);

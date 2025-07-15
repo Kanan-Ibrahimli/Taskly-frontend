@@ -23,7 +23,6 @@ const validateAge = (dob: string, minAge: number): boolean => {
 };
 
 const checkEmailUniqueness = async (email: string) => {
-  // API request
   const mockDatabase = ['test@mail.com', 'user@mail.com'];
   const isUnique = !mockDatabase.includes(email);
 

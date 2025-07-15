@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type FC } from 'react';
+import { useState, useRef, useEffect, type FC } from 'react';
 import { TiDelete } from 'react-icons/ti';
 
 import type { ISearchField } from '@/types/Form';
@@ -71,9 +71,9 @@ export const SearchField: FC<ISearchField> = ({
       <input
         type="text"
         className="form__control"
-        {...rest}
         value={searchTerm}
         onChange={handleChange}
+        {...rest}
       />
       {isDropdownOpen && !!filteredOptions.length && (
         <ul className="form__dropdown--list dropdown-countries">
