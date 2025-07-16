@@ -22,13 +22,6 @@ const validateAge = (dob: string, minAge: number): boolean => {
   return isOldEnough;
 };
 
-const checkEmailUniqueness = async (email: string) => {
-  const mockDatabase = ['test@mail.com', 'user@mail.com'];
-  const isUnique = !mockDatabase.includes(email);
-
-  return { isUnique };
-};
-
 export const registrationSchema = z
   .object({
     name: z.string().min(1, 'Name is required'),
@@ -36,8 +29,13 @@ export const registrationSchema = z
       .string()
       .email('Invalid email format')
       .refine(async (val) => {
-        const response = await checkEmailUniqueness(val);
-        return response.isUnique;
+        const response = await fetch('http://localhost:3000/users');
+        const users = await response.json();
+
+        const emailExists = users.some(
+          (user: { email: string }) => user.email === val
+        );
+        return !emailExists;
       }, 'Email is already taken'),
     password: z
       .string()

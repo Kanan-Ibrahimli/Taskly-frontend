@@ -71,9 +71,9 @@ export const SearchField: FC<ISearchField> = ({
       <input
         type="text"
         className="form__control"
+        {...rest}
         value={searchTerm}
         onChange={handleChange}
-        {...rest}
       />
       {isDropdownOpen && !!filteredOptions.length && (
         <ul className="form__dropdown--list dropdown-countries">

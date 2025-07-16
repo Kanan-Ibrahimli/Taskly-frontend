@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "id": "6410",
+      "name": "kanan",
+      "email": "kanan.ibrahimli@edu.bme.hu",
+      "password": "$2b$10$2QLc22iiFOYCXI7jEohIU.ddrVNECIT6PkNCasqy0S26a.OTrhhBu",
+      "phoneNumber": "0702496971",
+      "gender": "male",
+      "dob": "2001-11-02",
+      "language": "Azerbaijani",
+      "about": "dfadsdsaasdas",
+      "country": "az"
+    },
+    {
+      "id": "2bc4",
+      "name": "kanan",
+      "email": "kanan@mail.com",
+      "password": "$2b$10$lsSXqftk9M35o2AAcqnKX.0fzaKEucAv2umMNYbRHCoKy6JeBIGSK",
+      "phoneNumber": "",
+      "gender": "male",
+      "dob": "2009-03-16",
+      "language": "English",
+      "about": "",
+      "country": "en"
+    }
+  ]
+}

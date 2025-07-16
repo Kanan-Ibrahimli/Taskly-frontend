@@ -2,6 +2,7 @@ import { useState, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'react-router-dom';
+import bcrypt from 'bcryptjs';
 
 import '@/styles/registration.scss';
 import logo from '@/assets/logo.png';
@@ -29,8 +30,25 @@ const Registration: FC = () => {
     resolver: zodResolver(registrationSchema),
   });
 
-  const onSubmit = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+  const saltRounds = 10;
+
+  const onSubmit = async (data: RegistrationFormInputs) => {
+    const { confirmPassword, ...userData } = data;
+
+    const hashedPassword = await bcrypt.hash(data.password, saltRounds);
+
+    const userToSend = {
+      ...userData,
+      password: hashedPassword,
+    };
+
+    await fetch('http://localhost:3000/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userToSend),
+    });
 
     setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
   };
