@@ -4,12 +4,12 @@
   display: flex;
   flex-direction: column;
   text-align: center;
-  background-color: $color-background-lightest-grey;
+  background-color: $color-background-primary;
   flex: 1;
 
   &__ai-text {
     margin-top: 60px;
-    background-color: $color-background-light-blue;
+    background-color: $color-background-secondary;
     padding: 10px;
     box-shadow: 0 1px 3px $color-shadow-lighter;
     text-align: center;
@@ -98,7 +98,7 @@
       display: flex;
       font-size: 1rem;
       padding: 0.9rem;
-      border: 1px solid $color-border-medium-grey;
+      border: 1px solid $color-border-light-grey;
       border-radius: 0.3rem;
       max-width: 300px;
       transition: 25ms ease-out;

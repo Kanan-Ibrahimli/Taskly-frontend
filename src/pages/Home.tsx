@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
+import { FaRegCirclePlay } from 'react-icons/fa6';
+
 import image from '@/assets/image.png';
 import '@/styles/home.scss';
-import { FaRegCirclePlay } from 'react-icons/fa6';
-import { ButtonIcon } from '@/components/layout/commons/ButtonIcon';
+import { ButtonIcon } from '@/components/commons/ButtonIcon';
 
 function Home() {
   return (

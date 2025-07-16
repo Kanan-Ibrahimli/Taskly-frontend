@@ -1,15 +1,7 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 
-interface IButtonIcon {
-  title: string;
-  Icon: React.ElementType;
-  className: string;
-  isRight: boolean;
-  to?: string;
-  size?: number;
-  onClick?: () => void;
-}
+import type { IButtonIcon } from '@/types/ButtonIcon';
 
 export const ButtonIcon: FC<IButtonIcon> = ({
   title,

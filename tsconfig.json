@@ -6,7 +6,9 @@
       "@components/*": ["src/components/*"],
       "@assets/*": ["src/assets/*"],
       "@styles/*": ["src/styles/*"],
-      "@constants": ["src/constants/*"]
+      "@constants/": ["src/constants/*"],
+      "@registration/": ["src/components/form/*"],
+      "@types/": ["src/types/*"]
     }
   },
   "settings": {

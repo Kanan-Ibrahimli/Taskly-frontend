@@ -1,8 +1,4 @@
-interface INavLink {
-  id: number;
-  title: string;
-  props?: any;
-}
+import type { INavLink } from '@/types/Navbar';
 
 export const NAV_LINKS: INavLink[] = [
   {

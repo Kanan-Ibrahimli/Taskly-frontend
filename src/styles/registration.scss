@@ -1,0 +1,168 @@
+@import './colors.scss';
+.form {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-white;
+  border: 1px solid $color-white;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 4px 12px $color-shadow-light;
+  margin: 30px 0px;
+  padding: 16px;
+  gap: 1.2rem;
+  font-size: 1rem;
+
+  @media (min-width: 768px) {
+    padding: 30px;
+    max-width: 450px;
+  }
+
+  &__container {
+    display: flex;
+    justify-content: center;
+    background-color: $color-background-primary;
+    min-height: 100vh;
+  }
+
+  &__logo {
+    width: 140px;
+    height: auto;
+    margin: 0px auto;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  &__legend {
+    margin-left: 10px;
+  }
+
+  .fieldset {
+    position: relative;
+    padding: 12px 0;
+    border: 1px solid $color-border-medium-grey;
+    border-radius: 2px;
+    margin-bottom: 30px;
+
+    .form__error {
+      position: absolute;
+      top: 40px;
+    }
+  }
+
+  &__radio--group {
+    position: absolute;
+    bottom: -12px;
+    display: flex;
+    gap: 18px;
+    left: 10px;
+    width: 100%;
+    align-items: center;
+  }
+
+  &__radio {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .gender-label {
+    margin-bottom: 10px;
+    color: $color-border-dark-blue-grey;
+    font-size: 0.85rem;
+  }
+
+  &__control {
+    width: 100%;
+    padding: 10px 10px;
+    border: 1px solid $color-border-medium-grey;
+    font-size: 1rem;
+    color: rgb(51, 51, 51);
+    outline: none;
+  }
+
+  &__button {
+    width: 100%;
+    padding: 12px;
+    background-color: $color-primary-blue;
+    color: $color-white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+
+  &__dropdown--list {
+    background-color: $color-white;
+    border: 1px solid $color-border-medium-grey;
+    max-height: 200px;
+    overflow-y: auto;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 2;
+  }
+
+  &__dropdown--item {
+    padding: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+    &:hover {
+      background-color: $color-button-hover-grey;
+    }
+  }
+
+  .dropdown-countries {
+    bottom: 39px;
+    max-height: 230px;
+  }
+
+  &__dropdown--button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  &__error {
+    font-size: 12px;
+    color: $color-red;
+  }
+
+  &__delete {
+    background-color: $color-white;
+    border: none;
+    position: absolute;
+    top: 45px;
+    left: 280px;
+    cursor: pointer;
+    font-size: large;
+    @media (min-width: 768px) {
+      left: 360px;
+    }
+  }
+
+  &__text {
+    text-align: center;
+    font-size: 0.9rem;
+    color: $color-grey;
+    a {
+      font-size: 0.9rem;
+      color: $color-grey;
+    }
+  }
+
+  &__success--message {
+    color: $color-green;
+    text-align: center;
+  }
+}

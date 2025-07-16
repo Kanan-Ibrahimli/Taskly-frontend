@@ -1,13 +1,9 @@
 import { FaInstagram, FaFacebook } from 'react-icons/fa';
 import { CiTwitter, CiLinkedin, CiYoutube } from 'react-icons/ci';
 
-interface SocialNetworkItem {
-  id: number;
-  href: string;
-  icon: any;
-}
+import type { ISocialNetwork } from '@/types/Footer';
 
-export const SOCIAL_NETWORKS: SocialNetworkItem[] = [
+export const SOCIAL_NETWORKS: ISocialNetwork[] = [
   {
     id: 0,
     href: '/',
