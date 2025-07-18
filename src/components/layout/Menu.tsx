@@ -22,11 +22,11 @@ export function Menu() {
       </ul>
 
       <div className="menu__tools">
-        <Link to="/" className="menu__tool-link menu__subscription">
+        <Link to="/signup" className="menu__tool-link menu__subscription">
           Get Trello for free
         </Link>
 
-        <Link to="/" className="menu__tool-link menu__login">
+        <Link to="/login" className="menu__tool-link menu__login">
           Log in
         </Link>
       </div>

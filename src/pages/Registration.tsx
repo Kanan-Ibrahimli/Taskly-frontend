@@ -2,7 +2,6 @@ import { useState, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'react-router-dom';
-import bcrypt from 'bcryptjs';
 
 import '@/styles/registration.scss';
 import logo from '@/assets/logo.png';
@@ -18,6 +17,8 @@ import {
   registrationSchema,
   type RegistrationFormInputs,
 } from '@/schemas/registrationSchema';
+import { fetcher } from '@/utils/fetcher';
+import { checkEmailUnique } from '@/utils/emailCheck';
 
 const Registration: FC = () => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -30,27 +31,17 @@ const Registration: FC = () => {
     resolver: zodResolver(registrationSchema),
   });
 
-  const saltRounds = 10;
-
   const onSubmit = async (data: RegistrationFormInputs) => {
     const { confirmPassword, ...userData } = data;
 
-    const hashedPassword = await bcrypt.hash(data.password, saltRounds);
+    const isEmailUnique = await checkEmailUnique(data.email);
 
-    const userToSend = {
-      ...userData,
-      password: hashedPassword,
-    };
-
-    await fetch('http://localhost:3000/users', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(userToSend),
-    });
-
-    setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+    if (!isEmailUnique) {
+      setSuccessMessage(MESSAGES.EMAIL_TAKEN);
+    } else {
+      await fetcher('POST', 'register', userData);
+      setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+    }
   };
 
   return (
@@ -154,7 +145,7 @@ const Registration: FC = () => {
 
         <p className="form__text">
           Already have an acccount?{' '}
-          <Link to={'/'} className="form__text--link">
+          <Link to={'/login'} className="form__text--link">
             Log in!
           </Link>
         </p>

@@ -41,7 +41,7 @@ export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => (
     </nav>
 
     <nav className="navbar  navbar--tools">
-      <Link to="/" className="navbar__tool-link">
+      <Link to="/login" className="navbar__tool-link">
         Log in
       </Link>
       <Link to="/signup" className="navbar__tool-link">
