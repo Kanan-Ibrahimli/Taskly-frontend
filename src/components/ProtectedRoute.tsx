@@ -1,15 +1,18 @@
+import { ROUTES } from '@/constants/routes';
 import type { FC, ReactNode } from 'react';
-import { Navigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 interface ProtectedRouteProps {
   children: ReactNode;
 }
 
 const ProtectedRoute: FC<ProtectedRouteProps> = ({ children }) => {
+  const navigate = useNavigate();
   const token = localStorage.getItem('accessToken');
 
   if (!token) {
-    return <Navigate to="/login" />;
+    navigate(ROUTES.LOGIN);
+    return null;
   }
 
   return children;

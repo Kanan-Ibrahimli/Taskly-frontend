@@ -19,6 +19,7 @@ import {
 } from '@/schemas/registrationSchema';
 import { fetcher } from '@/utils/fetcher';
 import { checkEmailUnique } from '@/utils/emailCheck';
+import { ROUTES } from '@/constants/routes';
 
 const Registration: FC = () => {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ const Registration: FC = () => {
     } else {
       await fetcher('POST', 'register', userData);
       setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
-      navigate('/login');
+      navigate(ROUTES.LOGIN);
     }
   };
 
@@ -147,7 +148,7 @@ const Registration: FC = () => {
 
         <p className="form__text">
           Already have an acccount?{' '}
-          <Link to={'/login'} className="form__text--link">
+          <Link to={ROUTES.LOGIN} className="form__text--link">
             Log in!
           </Link>
         </p>

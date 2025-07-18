@@ -9,6 +9,7 @@ import { FormField } from '@/components/form/FormField';
 import { loginSchema, type LoginFormInputs } from '@/schemas/loginSchema';
 import { fetcher } from '@/utils/fetcher';
 import { MESSAGES } from '@/constants/messages';
+import { ROUTES } from '@/constants/routes';
 
 const Login: FC = () => {
   const navigate = useNavigate();
@@ -28,7 +29,7 @@ const Login: FC = () => {
 
     if (loginResponse.accessToken) {
       localStorage.setItem('accessToken', loginResponse.accessToken);
-      navigate('/content');
+      navigate(ROUTES.CONTENT);
     } else {
       setErrorMessage(MESSAGES.LOGIN_FAILED);
     }
@@ -66,7 +67,7 @@ const Login: FC = () => {
         {errorMessage && <p className="form__error">{errorMessage}</p>}
 
         <p className="form__text">
-          <Link to={'/signup'} className="form__text--link">
+          <Link to={ROUTES.REGISTER} className="form__text--link">
             Create an Account
           </Link>
         </p>

@@ -7,17 +7,18 @@ import Registration from '@/pages/Registration';
 import Login from './pages/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import Content from './pages/Content';
+import { ROUTES } from './constants/routes';
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Layout />}>
+      <Route path={ROUTES.HOME} element={<Layout />}>
         <Route index element={<Home />} />
       </Route>
-      <Route path="/signup" element={<Registration />} />
-      <Route path="/login" element={<Login />} />
+      <Route path={ROUTES.REGISTER} element={<Registration />} />
+      <Route path={ROUTES.LOGIN} element={<Login />} />
       <Route
-        path="/content"
+        path={ROUTES.CONTENT}
         element={
           <ProtectedRoute>
             <Content />

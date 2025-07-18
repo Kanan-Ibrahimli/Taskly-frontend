@@ -7,6 +7,7 @@ import '@/styles/navbar.scss';
 import { NAV_LINKS } from '@/constants/navigation';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
 import type { INavbar } from '@/types/Navbar';
+import { ROUTES } from '@/constants/routes';
 
 export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => (
   <>
@@ -41,10 +42,10 @@ export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => (
     </nav>
 
     <nav className="navbar  navbar--tools">
-      <Link to="/login" className="navbar__tool-link">
+      <Link to={ROUTES.LOGIN} className="navbar__tool-link">
         Log in
       </Link>
-      <Link to="/signup" className="navbar__tool-link">
+      <Link to={ROUTES.REGISTER} className="navbar__tool-link">
         Get Trello for free
       </Link>
     </nav>
