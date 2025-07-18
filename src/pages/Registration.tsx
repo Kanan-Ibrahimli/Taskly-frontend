@@ -1,7 +1,7 @@
 import { useState, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import '@/styles/registration.scss';
 import logo from '@/assets/logo.png';
@@ -21,6 +21,7 @@ import { fetcher } from '@/utils/fetcher';
 import { checkEmailUnique } from '@/utils/emailCheck';
 
 const Registration: FC = () => {
+  const navigate = useNavigate();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const {
@@ -41,6 +42,7 @@ const Registration: FC = () => {
     } else {
       await fetcher('POST', 'register', userData);
       setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+      navigate('/login');
     }
   };
 
