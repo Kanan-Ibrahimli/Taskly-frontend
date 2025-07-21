@@ -6,7 +6,6 @@ export const LogoutButton: FC = () => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    console.log('logged out ');
     localStorage.removeItem('accessToken');
     navigate(ROUTES.HOME);
   };
