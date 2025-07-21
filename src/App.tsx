@@ -5,7 +5,7 @@ import Layout from '@/components/layout/Layout';
 import Home from '@/pages/Home';
 import Registration from '@/pages/Registration';
 import Login from './pages/Login';
-import ProtectedRoute from './components/ProtectedRoute';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import Content from './pages/Content';
 import { ROUTES } from './constants/routes';
 
