@@ -1,7 +1,7 @@
 import { useState, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import '@/styles/registration.scss';
 import logo from '@/assets/logo.png';
@@ -17,8 +17,12 @@ import {
   registrationSchema,
   type RegistrationFormInputs,
 } from '@/schemas/registrationSchema';
+import { fetcher } from '@/utils/fetcher';
+import { checkEmailUnique } from '@/utils/emailCheck';
+import { ROUTES } from '@/constants/routes';
 
 const Registration: FC = () => {
+  const navigate = useNavigate();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const {
@@ -29,10 +33,18 @@ const Registration: FC = () => {
     resolver: zodResolver(registrationSchema),
   });
 
-  const onSubmit = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+  const onSubmit = async (data: RegistrationFormInputs) => {
+    const { confirmPassword, ...userData } = data;
 
-    setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+    const isEmailUnique = await checkEmailUnique(data.email);
+
+    if (!isEmailUnique) {
+      setSuccessMessage(MESSAGES.EMAIL_TAKEN);
+    } else {
+      await fetcher('POST', 'register', userData);
+      setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+      navigate(ROUTES.LOGIN);
+    }
   };
 
   return (
@@ -136,7 +148,7 @@ const Registration: FC = () => {
 
         <p className="form__text">
           Already have an acccount?{' '}
-          <Link to={'/'} className="form__text--link">
+          <Link to={ROUTES.LOGIN} className="form__text--link">
             Log in!
           </Link>
         </p>

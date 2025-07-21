@@ -1,3 +1,4 @@
+import { validateAge } from '@/utils/validateAge';
 import { z } from 'zod';
 
 const MIN_AGE = 16;
@@ -8,37 +9,10 @@ const ABOUT_TEXT_REGEX = /^[\w\s.,-]*$/;
 const PHONE_NUMBER_FORMAT =
   /^(\+?\d{1,4}[-.\s]?)?(\(?\d{3}\)?)[-.\s]?\d{3}[-.\s]?\d{4}$/;
 
-const validateAge = (dob: string, minAge: number): boolean => {
-  const birthDate = new Date(dob);
-  const today = new Date();
-  const age = today.getFullYear() - birthDate.getFullYear();
-  const monthDiff = today.getMonth() - birthDate.getMonth();
-  const dayDiff = today.getDate() - birthDate.getDate();
-
-  const isBirthdayPassed = monthDiff > 0 || (monthDiff === 0 && dayDiff >= 0);
-
-  const isOldEnough = age > minAge || (age === minAge && isBirthdayPassed);
-
-  return isOldEnough;
-};
-
-const checkEmailUniqueness = async (email: string) => {
-  const mockDatabase = ['test@mail.com', 'user@mail.com'];
-  const isUnique = !mockDatabase.includes(email);
-
-  return { isUnique };
-};
-
 export const registrationSchema = z
   .object({
     name: z.string().min(1, 'Name is required'),
-    email: z
-      .string()
-      .email('Invalid email format')
-      .refine(async (val) => {
-        const response = await checkEmailUniqueness(val);
-        return response.isUnique;
-      }, 'Email is already taken'),
+    email: z.string().email('Invalid email format'),
     password: z
       .string()
       .min(MIN_PASSWORD_LENGTH, 'Password must be at least 8 characters')

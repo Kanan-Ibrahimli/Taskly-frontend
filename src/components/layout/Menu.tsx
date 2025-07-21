@@ -4,6 +4,7 @@ import { MdChevronRight } from 'react-icons/md';
 import '@/styles/menu.scss';
 import { NAV_LINKS } from '@/constants/navigation';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
+import { ROUTES } from '@/constants/routes';
 
 export function Menu() {
   return (
@@ -22,11 +23,14 @@ export function Menu() {
       </ul>
 
       <div className="menu__tools">
-        <Link to="/" className="menu__tool-link menu__subscription">
+        <Link
+          to={ROUTES.REGISTER}
+          className="menu__tool-link menu__subscription"
+        >
           Get Trello for free
         </Link>
 
-        <Link to="/" className="menu__tool-link menu__login">
+        <Link to={ROUTES.LOGIN} className="menu__tool-link menu__login">
           Log in
         </Link>
       </div>

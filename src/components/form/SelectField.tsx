@@ -49,9 +49,9 @@ export const SelectField: FC<ISelectField> = ({
       <input
         type="text"
         className="form__control"
+        {...rest}
         value={selectedOption}
         onClick={handleInputClick}
-        {...rest}
       />
       {isDropdownOpen && (
         <ul className="form__dropdown--list">
