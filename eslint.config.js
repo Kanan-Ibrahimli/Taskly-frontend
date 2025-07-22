@@ -33,6 +33,7 @@ export default defineConfig([
 
       // Prettier
       'prettier/prettier': 'error',
+      'no-console': 'error',
 
       // Airbnb-style rules manually mimicked
       'react/jsx-filename-extension': [

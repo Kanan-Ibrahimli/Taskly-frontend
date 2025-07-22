@@ -1,21 +1,24 @@
 import { ROUTES } from '@/constants/routes';
-import type { FC, ReactNode } from 'react';
+import { useEffect, type FC, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 interface ProtectedRouteProps {
   children: ReactNode;
 }
 
-const ProtectedRoute: FC<ProtectedRouteProps> = ({ children }) => {
+export const ProtectedRoute: FC<ProtectedRouteProps> = ({ children }) => {
   const navigate = useNavigate();
   const token = localStorage.getItem('accessToken');
 
+  useEffect(() => {
+    if (!token) {
+      navigate(ROUTES.LOGIN);
+    }
+  }, [token, navigate]);
+
   if (!token) {
-    navigate(ROUTES.LOGIN);
     return null;
   }
 
   return children;
 };
-
-export default ProtectedRoute;
