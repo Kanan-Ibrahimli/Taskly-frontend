@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { ROUTES } from '@/constants/routes';
 import { LogoutButton } from './LogoutButton';
@@ -16,45 +15,38 @@ vi.mock(import('react-router-dom'), async (importOriginal) => {
 });
 
 const renderLogoutButtonComponent = () => {
-  render(
-    <BrowserRouter>
-      <LogoutButton />
-    </BrowserRouter>
-  );
+  render(<LogoutButton />);
 };
 
 const getButton = () => screen.getByRole('button', { name: 'Log out' });
 
-describe('Test for button component', () => {
+describe('LogoutButton', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    renderLogoutButtonComponent();
   });
 
   test('should render the element correctly', () => {
-    renderLogoutButtonComponent();
-
     const button = getButton();
 
     expect(button).toBeInTheDocument();
   });
 
-  test('should clear access token from localStorage on click', () => {
+  test('should clear access token from localStorage when logout button is clicked', () => {
     vi.spyOn(Storage.prototype, 'removeItem');
     Storage.prototype.removeItem = vi.fn();
-    renderLogoutButtonComponent();
 
     const button = getButton();
-
     fireEvent.click(button);
+
     expect(localStorage.removeItem).toHaveBeenCalledTimes(1);
     expect(localStorage.removeItem).toHaveBeenCalledWith('accessToken');
   });
 
-  test('should redirect to home on logout', () => {
-    renderLogoutButtonComponent();
-
+  test('should redirects to home when logout button is clicked', () => {
     const button = getButton();
     fireEvent.click(button);
+
     expect(mockNavigate).toHaveBeenCalledTimes(1);
     expect(mockNavigate).toHaveBeenCalledWith(ROUTES.HOME);
   });
