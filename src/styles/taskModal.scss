@@ -1,0 +1,96 @@
+@import '@/styles/colors.scss';
+
+.modal-overlay {
+  background-color: $color-shadov-darker;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-content {
+  background-color: $color-white;
+  padding: 25px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  color: $color-black;
+
+  &__title {
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    text-align: center;
+    color: $color-primary-blue;
+  }
+
+  &__close-button {
+    position: absolute;
+    top: 25px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: $color-black;
+    padding: 5px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-black;
+  }
+
+  &__input,
+  &__textarea,
+  &__select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $color-border-medium-grey;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-top: 1rem;
+    &:focus {
+      outline: none;
+      border-color: $color-primary-blue;
+      box-shadow: 0 0 0 2px rgba($color-primary-blue, 0.2);
+    }
+  }
+
+  &__textarea {
+    min-height: 100px;
+  }
+
+  &__submit-button {
+    background-color: $color-primary-blue;
+    color: $color-white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: darken($color-primary-blue, 10%);
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+
 import { ROUTES } from '@/constants/routes';
 import { LogoutButton } from './LogoutButton';
 
