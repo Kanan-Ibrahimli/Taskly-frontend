@@ -1,6 +1,7 @@
-import { ROUTES } from '@/constants/routes';
 import type { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import { ROUTES } from '@/constants/routes';
 
 export const LogoutButton: FC = () => {
   const navigate = useNavigate();
@@ -11,7 +12,11 @@ export const LogoutButton: FC = () => {
   };
 
   return (
-    <button type="button" onClick={handleClick}>
+    <button
+      type="button"
+      onClick={handleClick}
+      className="kanban-page__logout-button"
+    >
       Log out
     </button>
   );

@@ -80,6 +80,7 @@ export default [
     },
     rules: {
       'react/react-in-jsx-scope': 'off',
+      'react/button-has-type': 'off',
       'import-x/extensions': 'off',
       'no-unused-vars': 'error',
       'import-x/no-extraneous-dependencies': 'off',
@@ -94,6 +95,13 @@ export default [
         },
       ],
       'react/require-default-props': 'off',
+      'no-param-reassign': [
+        'error',
+        {
+          props: true,
+          ignorePropertyModificationsFor: ['state'],
+        },
+      ],
     },
   },
 ];

@@ -1,12 +1,13 @@
-import { ROUTES } from '@/constants/routes';
 import { useEffect, type FC, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-interface ProtectedRouteProps {
+import { ROUTES } from '@/constants/routes';
+
+interface IProtectedRoute {
   children: ReactNode;
 }
 
-export const ProtectedRoute: FC<ProtectedRouteProps> = ({ children }) => {
+export const ProtectedRoute: FC<IProtectedRoute> = ({ children }) => {
   const navigate = useNavigate();
   const token = localStorage.getItem('accessToken');
 
