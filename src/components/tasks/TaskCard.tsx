@@ -1,20 +1,20 @@
-import { useState, type FC } from 'react';
-import { useDispatch } from 'react-redux';
+import { type FC } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { RiDeleteBin6Line } from 'react-icons/ri';
 import { MdOutlineModeEdit } from 'react-icons/md';
 
-import { deleteTask, updateTask } from '@/redux/taskSlice';
-import type { AppDispatch } from '@/redux/store';
+import { deleteTask } from '@/redux/taskSlice';
+import type { AppDispatch, RootState } from '@/redux/store';
 import type { ITaskCard } from '@/types/Tasks';
-import { TaskModal } from './TaskModal';
+import { TaskModal } from '@/components/modal/TaskModal';
+import { closeModal, openModal } from '@/redux/modalSlice';
 import '@/styles/taskCard.scss';
+import { Button } from '../buttons/Button';
 
 export const TaskCard: FC<ITaskCard> = ({ task }) => {
   const dispatch: AppDispatch = useDispatch();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const [editedTitle, setEditedTitle] = useState(task.title);
-  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const isModalOpen = useSelector((state: RootState) => state.modal);
+  const modalTaskId = useSelector((state: RootState) => state.modal.taskId);
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -23,72 +23,51 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
   };
 
   const handleCardClick = () => {
-    setIsModalOpen(true);
+    dispatch(openModal(task.id));
   };
 
   const handleEdit = () => {
-    if (editedTitle.trim() && editedTitle !== task.title) {
-      dispatch(updateTask({ ...task, title: editedTitle }));
-    } else {
-      setEditedTitle(task.title);
-    }
-    setIsEditingTitle(false);
+    dispatch(openModal(task.id));
   };
 
-  const handleTitleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      handleEdit();
-      e.currentTarget.blur();
-    } else if (e.key === 'Escape') {
-      setEditedTitle(task.title);
-      setIsEditingTitle(false);
-      e.currentTarget.blur();
-    }
+  const handleCloseModal = () => {
+    dispatch(closeModal());
   };
 
-  const handleEditButtonClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsEditingTitle(true);
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      handleCardClick();
+    }
   };
 
   return (
-    <button type="button" className="task-card" onClick={handleCardClick}>
-      {isEditingTitle ? (
-        <input
-          type="text"
-          className="task-card__edit-title-input"
-          value={editedTitle}
-          onChange={(e) => setEditedTitle(e.target.value)}
-          onBlur={handleEdit}
-          onKeyDown={handleTitleKeyDown}
-          // eslint-disable-next-line jsx-a11y/no-autofocus
-          autoFocus
-        />
-      ) : (
-        <p className="task-card__title">{task.title}</p>
-      )}
+    <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      className="task-card"
+      onClick={handleCardClick}
+    >
+      <p className="task-card__title">{task.title}</p>
 
       <div className="task-card__actions">
-        <button
+        <Button
           type="button"
+          onClick={handleEdit}
+          label={<MdOutlineModeEdit size={14} />}
           className="task-card__button--edit"
-          onClick={handleEditButtonClick}
-        >
-          <MdOutlineModeEdit size={14} />
-        </button>
-
-        <button
+        />
+        <Button
           type="button"
-          className="task-card__button--delete"
           onClick={handleDelete}
-        >
-          <RiDeleteBin6Line size={14} />
-        </button>
+          label={<RiDeleteBin6Line size={14} />}
+          className="task-card__button--delete"
+        />
       </div>
 
-      {isModalOpen && (
-        <TaskModal task={task} onClose={() => setIsModalOpen(false)} />
+      {isModalOpen && modalTaskId === task.id && (
+        <TaskModal taskID={task.id} onClose={handleCloseModal} />
       )}
-    </button>
+    </div>
   );
 };

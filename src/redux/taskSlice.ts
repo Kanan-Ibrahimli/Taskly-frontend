@@ -1,7 +1,8 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
 
-import type { ITask, ITasksState } from '@/types/Tasks';
+import type { ITask, ITasksState, TaskStatus } from '@/types/Tasks';
+import type { RootState } from './store';
 
 const initialState: ITasksState = {
   tasks: [],
@@ -29,7 +30,7 @@ export const taskSlice = createSlice({
     },
     changeTaskStatus: (
       state,
-      action: PayloadAction<{ id: string; status: ITask['status'] }>
+      action: PayloadAction<{ id: string; status: TaskStatus }>
     ) => {
       const task = state.tasks.find((t) => t.id === action.payload.id);
       if (task) {
@@ -38,6 +39,9 @@ export const taskSlice = createSlice({
     },
   },
 });
+
+export const getTaskById = (state: RootState, id: string): ITask =>
+  state.tasks.tasks.find((task) => task.id === id)!;
 
 export const { addTask, updateTask, deleteTask, changeTaskStatus } =
   taskSlice.actions;

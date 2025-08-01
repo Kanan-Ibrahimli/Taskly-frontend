@@ -1,8 +1,10 @@
+export type TaskStatus = 'to-do' | 'in-progress' | 'in-review' | 'done';
+
 export interface ITask {
   id: string;
   title: string;
   description?: string;
-  status: 'to-do' | 'in-progress' | 'in-review' | 'done';
+  status: TaskStatus;
 }
 
 export interface ITasksState {
@@ -14,11 +16,16 @@ export interface ITaskCard {
 }
 
 export interface ITaskColumn {
-  status: ITask['status'];
+  status: TaskStatus;
   tasks: ITask[];
 }
 
 export interface ITaskModal {
-  task: ITask;
+  taskID: string;
   onClose: () => void;
+}
+
+export interface IModalState {
+  isOpen: boolean;
+  taskId: string | null;
 }

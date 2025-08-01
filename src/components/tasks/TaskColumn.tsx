@@ -1,28 +1,36 @@
 import { useState, type FC } from 'react';
 import { useDispatch } from 'react-redux';
+import { IoCloseSharp } from 'react-icons/io5';
 
 import { addTask } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 import type { ITaskColumn } from '@/types/Tasks';
 import { TaskCard } from './TaskCard';
 import '@/styles/taskColumn.scss';
+import { TitleErrorMessage } from './TitleErrorMessage';
+import { Button } from '../buttons/Button';
 
 export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
   const dispatch: AppDispatch = useDispatch();
   const [isAddingCard, setIsAddingCard] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [titleError, setTitleError] = useState(false);
 
   const handleAddTask = () => {
-    if (newTaskTitle.trim()) {
-      dispatch(
-        addTask({
-          title: newTaskTitle,
-          status,
-        })
-      );
-      setNewTaskTitle('');
-      setIsAddingCard(false);
+    if (!newTaskTitle.trim()) {
+      setTitleError(true);
+      return;
     }
+
+    dispatch(
+      addTask({
+        title: newTaskTitle,
+        status,
+      })
+    );
+
+    setNewTaskTitle('');
+    setIsAddingCard(false);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -38,9 +46,11 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
           {status} (
           <span className="task-column__task-count">{tasks.length}</span>)
         </h2>
-        <button type="button" className="task-column__options-button">
-          ...
-        </button>
+        <Button
+          type="button"
+          label="..."
+          className="task-column__options-button"
+        />
       </header>
 
       <ul className="task-column__list">
@@ -61,35 +71,34 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
               // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
             />
+            {titleError && <TitleErrorMessage />}
             <div className="task-column__add-card-actions">
-              <button
+              <Button
                 type="button"
                 onClick={handleAddTask}
+                label="Add card"
                 className="task-column__add-card-button--confirm"
-              >
-                Add card
-              </button>
-              <button
+              />
+              <Button
                 type="button"
                 onClick={() => {
                   setIsAddingCard(false);
                   setNewTaskTitle('');
+                  setTitleError(false);
                 }}
+                label={<IoCloseSharp size={14} />}
                 className="task-column__add-card-button--cancel"
-              >
-                X
-              </button>
+              />
             </div>
           </li>
         ) : (
           <li className="task-column__list-item task-column__list-item--add-card">
-            <button
+            <Button
               type="button"
               onClick={() => setIsAddingCard(true)}
+              label="+ Add a card"
               className="task-column__add-card-button"
-            >
-              + Add a card
-            </button>
+            />
           </li>
         )}
       </ul>

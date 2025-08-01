@@ -1,15 +1,14 @@
 import { type FC } from 'react';
 import { useSelector } from 'react-redux';
 
-import { LogoutButton } from '@/components/buttons/LogoutButton';
 import type { RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
+import { LogoutButton } from '@/components/buttons/LogoutButton';
+import { COLUMNS } from '@/constants/columns';
 import '@/styles/content.scss';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
-
-  const columns = ['to-do', 'in-progress', 'in-review', 'done'] as const;
 
   return (
     <main className="kanban-page">
@@ -19,7 +18,7 @@ const Content: FC = () => {
       </header>
 
       <section className="kanban-page__columns-wrapper">
-        {columns.map((status) => (
+        {COLUMNS.map((status) => (
           <TaskColumn
             key={status}
             status={status}
