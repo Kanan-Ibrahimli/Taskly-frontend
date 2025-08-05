@@ -1,0 +1,30 @@
+default:
+  image: node:22.12.0
+
+stages:
+  - install
+  - ESLint
+  - test
+
+install_node_modules:
+  stage: install
+  script:
+    - yarn install
+  artifacts:
+    paths:
+      - node_modules/
+
+eslint_project:
+  stage: ESLint
+  dependencies:
+    - install_node_modules
+  script:
+    - echo "Here is value from environment variable - TEST_ENVIRONMENT_VARIABLES = $TEST_ENVIRONMENT_VARIABLES"
+    - yarn lint
+
+test_project:
+  stage: test
+  dependencies:
+    - install_node_modules
+  script:
+    - yarn test
