@@ -2,6 +2,7 @@ import { useState, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 import '@/styles/registration.scss';
 import logo from '@/assets/logo.png';
@@ -10,9 +11,11 @@ import { loginSchema, type LoginFormInputs } from '@/schemas/loginSchema';
 import { fetcher } from '@/utils/fetcher';
 import { MESSAGES } from '@/constants/messages';
 import { ROUTES } from '@/constants/routes';
+import { setUser } from '@/redux/userSlice';
 
 const Login: FC = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const {
@@ -29,6 +32,7 @@ const Login: FC = () => {
 
     if (loginResponse.accessToken) {
       localStorage.setItem('accessToken', loginResponse.accessToken);
+      dispatch(setUser(loginResponse.user.name));
       navigate(ROUTES.CONTENT);
     } else {
       setErrorMessage(MESSAGES.LOGIN_FAILED);

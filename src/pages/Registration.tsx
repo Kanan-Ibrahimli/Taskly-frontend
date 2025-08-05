@@ -41,7 +41,10 @@ const Registration: FC = () => {
     if (!isEmailUnique) {
       setSuccessMessage(MESSAGES.EMAIL_TAKEN);
     } else {
-      await fetcher('POST', 'register', userData);
+      await fetcher('POST', 'register', {
+        ...userData,
+        tasks: [],
+      });
       setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
       navigate(ROUTES.LOGIN);
     }

@@ -9,11 +9,15 @@ import '@/styles/content.scss';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
+  const username = useSelector((state: RootState) => state.user.username);
 
   return (
     <main className="kanban-page">
       <header className="kanban-page__header">
         <h1 className="kanban-page__title">Tasks Page</h1>
+        {username && (
+          <h2 className="kanban-page__greeting">Hello, {username}</h2>
+        )}
         <LogoutButton />
       </header>
 
