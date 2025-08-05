@@ -3,20 +3,20 @@ import type { IFooterLink, IFooterPrivacyLink } from '@/types/Footer';
 export const FOOTER_LINKS: IFooterLink[] = [
   {
     id: 0,
-    title: 'About Trello',
+    title: 'About Taskly',
     description: `What's behind the board.`,
     href: '/',
   },
   {
     id: 1,
     title: 'Jobs',
-    description: 'Learn about open roles on the Trello team.',
+    description: 'Learn about open roles on the Taskly team.',
     href: '/',
   },
   {
     id: 2,
     title: 'Apps',
-    description: 'Download the Trello App for your Desktop or Mobile devices.',
+    description: 'Download the Taskly App for your Desktop or Mobile devices.',
     href: '/',
   },
   {

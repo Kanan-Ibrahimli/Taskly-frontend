@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { MdOutlineExpandMore } from 'react-icons/md';
 
-import logo from '@/assets/logo.png';
+import logo from '@/assets/taskly.png';
 import '@/styles/navbar.scss';
 import { NAV_LINKS } from '@/constants/navigation';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
@@ -46,7 +46,7 @@ export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => (
         Log in
       </Link>
       <Link to={ROUTES.REGISTER} className="navbar__tool-link">
-        Get Trello for free
+        Get Taskly for free
       </Link>
     </nav>
   </>

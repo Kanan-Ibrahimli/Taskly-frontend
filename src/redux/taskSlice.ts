@@ -1,12 +1,25 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction,
+} from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
 
 import type { ITask, ITasksState, TaskStatus } from '@/types/Tasks';
+import { fetcher } from '@/utils/fetcher';
 import type { RootState } from './store';
 
 const initialState: ITasksState = {
   tasks: [],
 };
+
+export const fetchTasks = createAsyncThunk(
+  'tasks/fetchTasks',
+  async (userId: string) => {
+    const response = await fetcher('GET', `users/${userId}`);
+    return response.tasks;
+  }
+);
 
 export const taskSlice = createSlice({
   name: 'tasks',
@@ -37,6 +50,11 @@ export const taskSlice = createSlice({
         task.status = action.payload.status;
       }
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchTasks.fulfilled, (state, action) => {
+      state.tasks = action.payload;
+    });
   },
 });
 

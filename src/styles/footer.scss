@@ -54,7 +54,8 @@
     display: block;
     height: auto;
     max-width: 125px;
-    background-color: $color-white;
+    background: transparent;
+    object-fit: contain;
   }
 
   &__login {

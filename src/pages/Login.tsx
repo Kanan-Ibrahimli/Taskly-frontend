@@ -5,17 +5,19 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 import '@/styles/registration.scss';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/taskly.png';
 import { FormField } from '@/components/form/FormField';
 import { loginSchema, type LoginFormInputs } from '@/schemas/loginSchema';
 import { fetcher } from '@/utils/fetcher';
 import { MESSAGES } from '@/constants/messages';
 import { ROUTES } from '@/constants/routes';
 import { setUser } from '@/redux/userSlice';
+import { fetchTasks } from '@/redux/taskSlice';
+import type { AppDispatch } from '@/redux/store';
 
 const Login: FC = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const {
@@ -32,7 +34,10 @@ const Login: FC = () => {
 
     if (loginResponse.accessToken) {
       localStorage.setItem('accessToken', loginResponse.accessToken);
+      localStorage.setItem('userId', loginResponse.user.id);
       dispatch(setUser(loginResponse.user.name));
+
+      dispatch(fetchTasks(loginResponse.user.id));
       navigate(ROUTES.CONTENT);
     } else {
       setErrorMessage(MESSAGES.LOGIN_FAILED);
@@ -44,7 +49,7 @@ const Login: FC = () => {
       <form className="form" onSubmit={handleSubmit(onSubmit)}>
         <img
           src={logo}
-          alt="This is the logo of Trello"
+          alt="This is the logo of Taskly"
           className="form__logo"
         />
 

@@ -5,6 +5,7 @@ import { IoCloseSharp } from 'react-icons/io5';
 import { addTask } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 import type { ITaskColumn } from '@/types/Tasks';
+import { fetcher } from '@/utils/fetcher';
 import { TaskCard } from './TaskCard';
 import '@/styles/taskColumn.scss';
 import { TitleErrorMessage } from './TitleErrorMessage';
@@ -16,21 +17,35 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [titleError, setTitleError] = useState(false);
 
-  const handleAddTask = () => {
+  const handleAddTask = async () => {
     if (!newTaskTitle.trim()) {
       setTitleError(true);
       return;
     }
 
-    dispatch(
-      addTask({
-        title: newTaskTitle,
-        status,
-      })
-    );
+    const userId = localStorage.getItem('userId');
+    if (!userId) return;
 
-    setNewTaskTitle('');
-    setIsAddingCard(false);
+    try {
+      const user = await fetcher('GET', `users/${userId}`);
+
+      dispatch(
+        addTask({
+          title: newTaskTitle,
+          status,
+        })
+      );
+
+      await fetcher('PATCH', `users/${userId}`, {
+        tasks: [...(user.tasks || []), { title: newTaskTitle, status }],
+      });
+
+      setNewTaskTitle('');
+      setIsAddingCard(false);
+      setTitleError(false);
+    } catch (err) {
+      console.error('Failed to add task:', err);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {

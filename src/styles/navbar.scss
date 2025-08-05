@@ -21,8 +21,10 @@
   }
 
   &__logo--img {
-    height: 50px;
+    height: 40px;
     width: 120px;
+    object-fit: contain;
+    background: transparent;
   }
 
   &__links {

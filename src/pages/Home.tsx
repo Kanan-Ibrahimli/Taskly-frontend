@@ -22,7 +22,7 @@ const Home: FC = () => (
           Capture,organize,and tackle your to-dos from anywhere.
         </h1>
         <p className="home-page__subtitle">
-          Escape the clutter and chaos-unleash your productivity with Trello.
+          Escape the clutter and chaos-unleash your productivity with Taskly.
         </p>
 
         <form action="#" className="home-page__form-control">
