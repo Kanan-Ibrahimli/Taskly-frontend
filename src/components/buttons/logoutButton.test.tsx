@@ -40,8 +40,9 @@ describe('LogoutButton', () => {
     const button = getButton();
     fireEvent.click(button);
 
-    expect(localStorage.removeItem).toHaveBeenCalledTimes(1);
+    expect(localStorage.removeItem).toHaveBeenCalledTimes(2);
     expect(localStorage.removeItem).toHaveBeenCalledWith('accessToken');
+    expect(localStorage.removeItem).toHaveBeenCalledWith('userId');
   });
 
   test('should redirects to home when logout button is clicked', () => {
