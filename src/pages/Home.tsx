@@ -5,6 +5,7 @@ import image from '@/assets/image.png';
 import '@/styles/home.scss';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
 import type { FC } from 'react';
+import { ROUTES } from '@/constants/routes';
 
 const Home: FC = () => (
   <main className="home-page">
@@ -22,7 +23,7 @@ const Home: FC = () => (
           Capture,organize,and tackle your to-dos from anywhere.
         </h1>
         <p className="home-page__subtitle">
-          Escape the clutter and chaos-unleash your productivity with Trello.
+          Escape the clutter and chaos-unleash your productivity with Taskly.
         </p>
 
         <form action="#" className="home-page__form-control">
@@ -38,7 +39,7 @@ const Home: FC = () => (
             autoComplete="email"
           />
           <button type="submit" className="home-page__signup-button">
-            Sign up - it&apos;s free!
+            <Link to={ROUTES.REGISTER}>Sign up - it&apos;s free!</Link>
           </button>
         </form>
 

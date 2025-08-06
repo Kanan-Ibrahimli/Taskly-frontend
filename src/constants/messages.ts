@@ -4,4 +4,5 @@ export const MESSAGES = {
   LOGIN_SUCCESS: 'Login successful!',
   LOGIN_FAILED: 'Invalid credentials, please try again.',
   EMAIL_TAKEN: 'Email is already taken',
+  NAME_TAKEN: 'This name is already taken',
 };

@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
 
 import '@/styles/registration.scss';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/taskly.png';
 import { LANGUAGES } from '@/constants/languages';
 import { COUNTRIES } from '@/constants/countries';
 import { GENDERS } from '@/constants/genders';
@@ -18,7 +18,7 @@ import {
   type RegistrationFormInputs,
 } from '@/schemas/registrationSchema';
 import { fetcher } from '@/utils/fetcher';
-import { checkEmailUnique } from '@/utils/emailCheck';
+import { checkEmailUnique, checkNameUnique } from '@/utils/checkUniqueness';
 import { ROUTES } from '@/constants/routes';
 
 const Registration: FC = () => {
@@ -36,15 +36,26 @@ const Registration: FC = () => {
   const onSubmit = async (data: RegistrationFormInputs) => {
     const { confirmPassword, ...userData } = data;
 
-    const isEmailUnique = await checkEmailUnique(data.email);
+    const [isEmailUnique, isNameUnique] = await Promise.all([
+      checkEmailUnique(data.email),
+      checkNameUnique(data.name),
+    ]);
 
     if (!isEmailUnique) {
       setSuccessMessage(MESSAGES.EMAIL_TAKEN);
-    } else {
-      await fetcher('POST', 'register', userData);
-      setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
-      navigate(ROUTES.LOGIN);
+      return;
     }
+
+    if (!isNameUnique) {
+      setSuccessMessage(MESSAGES.NAME_TAKEN);
+      return;
+    }
+    await fetcher('POST', 'register', {
+      ...userData,
+      tasks: [],
+    });
+    setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+    navigate(ROUTES.LOGIN);
   };
 
   return (

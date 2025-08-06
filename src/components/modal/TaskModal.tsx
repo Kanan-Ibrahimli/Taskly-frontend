@@ -25,7 +25,6 @@ export const TaskModal: FC<ITaskModal> = ({ taskID, onClose }) => {
       return;
     }
     dispatch(updateTask(taskData));
-
     onClose();
   };
 

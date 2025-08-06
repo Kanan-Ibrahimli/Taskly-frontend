@@ -27,7 +27,7 @@ export function Menu() {
           to={ROUTES.REGISTER}
           className="menu__tool-link menu__subscription"
         >
-          Get Trello for free
+          Get Taskly for free
         </Link>
 
         <Link to={ROUTES.LOGIN} className="menu__tool-link menu__login">
