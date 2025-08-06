@@ -1,16 +1,25 @@
-import { type FC } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, type FC } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import type { RootState } from '@/redux/store';
+import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
 import { LogoutButton } from '@/components/buttons/LogoutButton';
 import { COLUMNS } from '@/constants/columns';
 import '@/styles/content.scss';
 import logo from '@/assets/taskly.png';
+import { fetchTasks } from '@/redux/taskSlice';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
   const username = useSelector((state: RootState) => state.user.username);
+  const dispatch: AppDispatch = useDispatch();
+
+  useEffect(() => {
+    const userId = localStorage.getItem('userId');
+    if (userId) {
+      dispatch(fetchTasks(userId));
+    }
+  }, [dispatch]);
 
   return (
     <main className="kanban-page">

@@ -1,4 +1,4 @@
-@import './colors.scss';
+@import 'colors';
 
 .footer {
   background-color: $color-dark-blue;
@@ -52,15 +52,14 @@
 
   &__logo--img {
     display: block;
-    height: auto;
-    max-width: 125px;
+    height: 40px;
+    max-width: 100px;
     background: transparent;
     object-fit: contain;
   }
 
   &__login {
-    padding-top: 1rem;
-
+    margin-top: 1rem;
     @media (min-width: 992px) {
       padding: 0;
     }

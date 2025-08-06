@@ -2,9 +2,9 @@ import { Link, NavLink } from 'react-router-dom';
 import { AiOutlineGlobal } from 'react-icons/ai';
 
 import '@/styles/footer.scss';
-import footerLogo from '@/assets/footer-logo.png';
 import { SOCIAL_NETWORKS } from '@/constants/socialNetworks';
 import { FOOTER_LINKS, FOOTER_PRIVACY_LINKS } from '@/constants/footerLinks';
+import { ROUTES } from '@/constants/routes';
 
 export function Footer() {
   return (
@@ -12,15 +12,8 @@ export function Footer() {
       <div className="footer__container">
         <section className="footer__top-section">
           <div className="footer__header">
-            <Link to={'/'} className="footer__logo">
-              <img
-                src={footerLogo}
-                alt="this is a logo of trello"
-                className="footer__logo--img"
-              />
-            </Link>
-            <Link to={'/'} className="footer__login">
-              <span>Log in</span>
+            <Link to={ROUTES.LOGIN} className="footer__login">
+              <span>Login</span>
             </Link>
           </div>
           <div className="footer__main-content">

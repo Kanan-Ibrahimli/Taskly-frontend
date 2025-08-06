@@ -26,26 +26,22 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
     const userId = localStorage.getItem('userId');
     if (!userId) return;
 
-    try {
-      const user = await fetcher('GET', `users/${userId}`);
+    const user = await fetcher('GET', `users/${userId}`);
 
-      dispatch(
-        addTask({
-          title: newTaskTitle,
-          status,
-        })
-      );
+    dispatch(
+      addTask({
+        title: newTaskTitle,
+        status,
+      })
+    );
 
-      await fetcher('PATCH', `users/${userId}`, {
-        tasks: [...(user.tasks || []), { title: newTaskTitle, status }],
-      });
+    await fetcher('PATCH', `users/${userId}`, {
+      tasks: [...(user.tasks || []), { title: newTaskTitle, status }],
+    });
 
-      setNewTaskTitle('');
-      setIsAddingCard(false);
-      setTitleError(false);
-    } catch (err) {
-      console.error('Failed to add task:', err);
-    }
+    setNewTaskTitle('');
+    setIsAddingCard(false);
+    setTitleError(false);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {

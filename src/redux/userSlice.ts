@@ -1,8 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-export interface IUser {
-  username: string;
-}
+import type { IUser } from '@/types/User';
 
 const initialState: IUser = {
   username: '',
