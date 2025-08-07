@@ -1,13 +1,8 @@
-import {
-  createAsyncThunk,
-  createSlice,
-  type PayloadAction,
-} from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
 
-import type { ITask, ITasksState, TaskStatus } from '@/types/Tasks';
+import type { INewTask, ITask, ITasksState } from '@/types/Tasks';
 import { fetcher } from '@/utils/fetcher';
-import type { RootState } from './store';
 
 const initialState: ITasksState = {
   tasks: [],
@@ -16,52 +11,65 @@ const initialState: ITasksState = {
 export const fetchTasks = createAsyncThunk(
   'tasks/fetchTasks',
   async (userId: string) => {
-    const response = await fetcher('GET', `users/${userId}`);
-    return response.tasks;
+    if (!userId) throw new Error('No userId found');
+    const response = await fetcher('GET', `tasks/?userId=${userId}`);
+    return response;
+  }
+);
+
+export const addTask = createAsyncThunk(
+  'tasks/addTask',
+  async (taskData: INewTask) => {
+    const newTask = {
+      id: uuidv4(),
+      ...taskData,
+    };
+
+    const response = await fetcher('POST', 'tasks', newTask);
+    return response;
+  }
+);
+
+export const deleteTask = createAsyncThunk(
+  'tasks/deleteTask',
+  async (taskId: string) => {
+    await fetcher('DELETE', `tasks/${taskId}`);
+    return taskId;
+  }
+);
+
+export const updateTask = createAsyncThunk(
+  'tasks/updateTask',
+  async (updatedTask: ITask) => {
+    const { id, ...taskData } = updatedTask;
+    const response = await fetcher('PATCH', `tasks/${id}`, taskData);
+    return response;
   }
 );
 
 export const taskSlice = createSlice({
   name: 'tasks',
   initialState,
-  reducers: {
-    addTask: (state, action: PayloadAction<Omit<ITask, 'id'>>) => {
-      const newTask: ITask = {
-        id: uuidv4(),
-        ...action.payload,
-      };
-      state.tasks.push(newTask);
-    },
-    deleteTask: (state, action: PayloadAction<string>) => {
-      state.tasks = state.tasks.filter((task) => task.id !== action.payload);
-    },
-    updateTask: (state, action: PayloadAction<ITask>) => {
-      const index = state.tasks.findIndex(
-        (task) => task.id === action.payload.id
-      );
-      state.tasks[index] = action.payload;
-    },
-    changeTaskStatus: (
-      state,
-      action: PayloadAction<{ id: string; status: TaskStatus }>
-    ) => {
-      const task = state.tasks.find((t) => t.id === action.payload.id);
-      if (task) {
-        task.status = action.payload.status;
-      }
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder.addCase(fetchTasks.fulfilled, (state, action) => {
       state.tasks = action.payload;
     });
+    builder.addCase(addTask.fulfilled, (state, action) => {
+      state.tasks.push(action.payload);
+    });
+    builder.addCase(deleteTask.fulfilled, (state, action) => {
+      state.tasks = state.tasks.filter((task) => task.id !== action.payload);
+    });
+    builder.addCase(updateTask.fulfilled, (state, action) => {
+      const index = state.tasks.findIndex(
+        (task) => task.id === action.payload.id
+      );
+      if (index >= 0) {
+        state.tasks[index] = action.payload;
+      }
+    });
   },
 });
-
-export const getTaskById = (state: RootState, id: string): ITask =>
-  state.tasks.tasks.find((task) => task.id === id)!;
-
-export const { addTask, updateTask, deleteTask, changeTaskStatus } =
-  taskSlice.actions;
 
 export default taskSlice.reducer;

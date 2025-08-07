@@ -12,7 +12,6 @@ import { fetcher } from '@/utils/fetcher';
 import { MESSAGES } from '@/constants/messages';
 import { ROUTES } from '@/constants/routes';
 import { setUser } from '@/redux/userSlice';
-import { fetchTasks } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 
 const Login: FC = () => {
@@ -34,10 +33,8 @@ const Login: FC = () => {
 
     if (loginResponse.accessToken) {
       localStorage.setItem('accessToken', loginResponse.accessToken);
-      localStorage.setItem('userId', loginResponse.user.id);
-      dispatch(setUser(loginResponse.user.name));
 
-      dispatch(fetchTasks(loginResponse.user.id));
+      dispatch(setUser(loginResponse.user.name));
       navigate(ROUTES.CONTENT);
     } else {
       setErrorMessage(MESSAGES.LOGIN_FAILED);

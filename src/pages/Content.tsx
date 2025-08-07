@@ -8,18 +8,19 @@ import { COLUMNS } from '@/constants/columns';
 import '@/styles/content.scss';
 import logo from '@/assets/taskly.png';
 import { fetchTasks } from '@/redux/taskSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
   const username = useSelector((state: RootState) => state.user.username);
-  const dispatch: AppDispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+  const userId = useUserId();
 
   useEffect(() => {
-    const userId = localStorage.getItem('userId');
     if (userId) {
       dispatch(fetchTasks(userId));
     }
-  }, [dispatch]);
+  }, [dispatch, userId]);
 
   return (
     <main className="kanban-page">

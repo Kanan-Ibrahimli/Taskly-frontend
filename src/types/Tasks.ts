@@ -5,6 +5,14 @@ export interface ITask {
   title: string;
   description?: string;
   status: TaskStatus;
+  userId: string;
+}
+
+export interface INewTask {
+  title: string;
+  description?: string;
+  status: TaskStatus;
+  userId: string;
 }
 
 export interface ITasksState {
@@ -21,7 +29,7 @@ export interface ITaskColumn {
 }
 
 export interface ITaskModal {
-  taskID: string;
+  task: ITask;
   onClose: () => void;
 }
 

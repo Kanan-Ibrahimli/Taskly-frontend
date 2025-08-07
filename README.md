@@ -1,6 +1,6 @@
-# Trello-Kanan
+# Taskly-Kanan
 
-This is a Trello clone built with React, TypeScript, and other modern technologies.
+This is a task management application built with React, TypeScript, and other modern technologies, designed for teams to manage tasks efficiently.
 
 # Technologies
 
@@ -9,6 +9,7 @@ This is a Trello clone built with React, TypeScript, and other modern technologi
 - **Vite**
 - **React Hook Form**
 - **Zod** (for validation)
+- **Redux Toolkit**
 
 ## Setup
 
