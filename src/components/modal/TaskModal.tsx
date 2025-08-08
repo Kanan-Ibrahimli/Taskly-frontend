@@ -1,19 +1,18 @@
 import ReactDOM from 'react-dom';
 import { type FC, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
 
-import { getTaskById, updateTask } from '@/redux/taskSlice';
-import type { AppDispatch, RootState } from '@/redux/store';
+import { updateTask } from '@/redux/taskSlice';
+import type { AppDispatch } from '@/redux/store';
 import '@/styles/taskModal.scss';
 import type { ITaskModal, TaskStatus } from '@/types/Tasks';
 import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
 import { STATUSES } from '@/constants/taskStatuses';
 import { Button } from '../buttons/Button';
 
-export const TaskModal: FC<ITaskModal> = ({ taskID, onClose }) => {
+export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
   const dispatch: AppDispatch = useDispatch();
-  const task = useSelector((state: RootState) => getTaskById(state, taskID));
 
   const [taskData, setTaskData] = useState(task);
   const [titleError, setTitleError] = useState(false);

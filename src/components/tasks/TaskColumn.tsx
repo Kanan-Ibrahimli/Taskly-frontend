@@ -5,7 +5,7 @@ import { IoCloseSharp } from 'react-icons/io5';
 import { addTask } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 import type { ITaskColumn } from '@/types/Tasks';
-import { fetcher } from '@/utils/fetcher';
+import { useUserId } from '@/hooks/useUserId';
 import { TaskCard } from './TaskCard';
 import '@/styles/taskColumn.scss';
 import { TitleErrorMessage } from './TitleErrorMessage';
@@ -17,27 +17,22 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [titleError, setTitleError] = useState(false);
 
+  const userId = useUserId();
+
   const handleAddTask = async () => {
     if (!newTaskTitle.trim()) {
       setTitleError(true);
       return;
     }
 
-    const userId = localStorage.getItem('userId');
     if (!userId) return;
-
-    const user = await fetcher('GET', `users/${userId}`);
-
     dispatch(
       addTask({
         title: newTaskTitle,
         status,
+        userId,
       })
     );
-
-    await fetcher('PATCH', `users/${userId}`, {
-      tasks: [...(user.tasks || []), { title: newTaskTitle, status }],
-    });
 
     setNewTaskTitle('');
     setIsAddingCard(false);

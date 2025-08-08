@@ -1,5 +1,7 @@
 import { useEffect, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
@@ -8,18 +10,19 @@ import { COLUMNS } from '@/constants/columns';
 import '@/styles/content.scss';
 import logo from '@/assets/taskly.png';
 import { fetchTasks } from '@/redux/taskSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
   const username = useSelector((state: RootState) => state.user.username);
-  const dispatch: AppDispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+  const userId = useUserId();
 
   useEffect(() => {
-    const userId = localStorage.getItem('userId');
     if (userId) {
       dispatch(fetchTasks(userId));
     }
-  }, [dispatch]);
+  }, [dispatch, userId]);
 
   return (
     <main className="kanban-page">
@@ -44,6 +47,7 @@ const Content: FC = () => {
           />
         ))}
       </section>
+      <ToastContainer position="bottom-right" autoClose={2000} />
     </main>
   );
 };

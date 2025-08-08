@@ -5,7 +5,10 @@ export interface ITask {
   title: string;
   description?: string;
   status: TaskStatus;
+  userId: string;
 }
+
+export type TaskPreview = Omit<ITask, 'id'>;
 
 export interface ITasksState {
   tasks: ITask[];
@@ -21,7 +24,7 @@ export interface ITaskColumn {
 }
 
 export interface ITaskModal {
-  taskID: string;
+  task: ITask;
   onClose: () => void;
 }
 

@@ -26,10 +26,6 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
     dispatch(openModal(task.id));
   };
 
-  const handleEdit = () => {
-    dispatch(openModal(task.id));
-  };
-
   const handleCloseModal = () => {
     dispatch(closeModal());
   };
@@ -53,7 +49,6 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
       <div className="task-card__actions">
         <Button
           type="button"
-          onClick={handleEdit}
           label={<MdOutlineModeEdit size={14} />}
           className="task-card__button--edit"
         />
@@ -66,7 +61,7 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
       </div>
 
       {isModalOpen && modalTaskId === task.id && (
-        <TaskModal taskID={task.id} onClose={handleCloseModal} />
+        <TaskModal task={task} onClose={handleCloseModal} />
       )}
     </div>
   );

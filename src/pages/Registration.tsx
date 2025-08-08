@@ -52,7 +52,6 @@ const Registration: FC = () => {
     }
     await fetcher('POST', 'register', {
       ...userData,
-      tasks: [],
     });
     setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
     navigate(ROUTES.LOGIN);
