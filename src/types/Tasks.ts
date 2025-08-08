@@ -8,12 +8,7 @@ export interface ITask {
   userId: string;
 }
 
-export interface INewTask {
-  title: string;
-  description?: string;
-  status: TaskStatus;
-  userId: string;
-}
+export type TaskPreview = Omit<ITask, 'id'>;
 
 export interface ITasksState {
   tasks: ITask[];

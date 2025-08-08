@@ -9,7 +9,6 @@ export const LogoutButton: FC = () => {
 
   const handleClick = () => {
     localStorage.removeItem('accessToken');
-    localStorage.removeItem('userId');
     navigate(ROUTES.HOME);
   };
 

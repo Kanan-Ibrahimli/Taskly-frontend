@@ -1,25 +1,26 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
 
-import type { INewTask, ITask, ITasksState } from '@/types/Tasks';
+import type { ITask, ITasksState, TaskPreview } from '@/types/Tasks';
 import { fetcher } from '@/utils/fetcher';
+import { NOT_FOUND_INDEX } from '@/constants/numbers';
+import { ACTION_TYPES } from '@/constants/actionTypes';
 
 const initialState: ITasksState = {
   tasks: [],
 };
 
 export const fetchTasks = createAsyncThunk(
-  'tasks/fetchTasks',
+  ACTION_TYPES.FETCH_TASKS,
   async (userId: string) => {
-    if (!userId) throw new Error('No userId found');
     const response = await fetcher('GET', `tasks/?userId=${userId}`);
     return response;
   }
 );
 
 export const addTask = createAsyncThunk(
-  'tasks/addTask',
-  async (taskData: INewTask) => {
+  ACTION_TYPES.ADD_TASK,
+  async (taskData: TaskPreview) => {
     const newTask = {
       id: uuidv4(),
       ...taskData,
@@ -31,7 +32,7 @@ export const addTask = createAsyncThunk(
 );
 
 export const deleteTask = createAsyncThunk(
-  'tasks/deleteTask',
+  ACTION_TYPES.DELETE_TASK,
   async (taskId: string) => {
     await fetcher('DELETE', `tasks/${taskId}`);
     return taskId;
@@ -39,10 +40,10 @@ export const deleteTask = createAsyncThunk(
 );
 
 export const updateTask = createAsyncThunk(
-  'tasks/updateTask',
+  ACTION_TYPES.UPDATE_TASK,
   async (updatedTask: ITask) => {
     const { id, ...taskData } = updatedTask;
-    const response = await fetcher('PATCH', `tasks/${id}`, taskData);
+    const response = await fetcher('PUT', `tasks/${id}`, taskData);
     return response;
   }
 );
@@ -65,7 +66,7 @@ export const taskSlice = createSlice({
       const index = state.tasks.findIndex(
         (task) => task.id === action.payload.id
       );
-      if (index >= 0) {
+      if (index !== NOT_FOUND_INDEX) {
         state.tasks[index] = action.payload;
       }
     });
