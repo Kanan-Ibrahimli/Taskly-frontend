@@ -1,5 +1,7 @@
 import { useEffect, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
@@ -45,6 +47,7 @@ const Content: FC = () => {
           />
         ))}
       </section>
+      <ToastContainer position="bottom-right" autoClose={2000} />
     </main>
   );
 };

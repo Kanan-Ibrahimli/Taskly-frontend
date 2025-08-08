@@ -5,6 +5,7 @@ import type { ITask, ITasksState, TaskPreview } from '@/types/Tasks';
 import { fetcher } from '@/utils/fetcher';
 import { NOT_FOUND_INDEX } from '@/constants/numbers';
 import { ACTION_TYPES } from '@/constants/actionTypes';
+import { toast } from 'react-toastify';
 
 const initialState: ITasksState = {
   tasks: [],
@@ -27,6 +28,9 @@ export const addTask = createAsyncThunk(
     };
 
     const response = await fetcher('POST', 'tasks', newTask);
+    if (response) {
+      toast.success('Task added successfully!');
+    }
     return response;
   }
 );
@@ -35,6 +39,8 @@ export const deleteTask = createAsyncThunk(
   ACTION_TYPES.DELETE_TASK,
   async (taskId: string) => {
     await fetcher('DELETE', `tasks/${taskId}`);
+
+    toast.success('Task deleted successfully!');
     return taskId;
   }
 );
@@ -44,6 +50,10 @@ export const updateTask = createAsyncThunk(
   async (updatedTask: ITask) => {
     const { id, ...taskData } = updatedTask;
     const response = await fetcher('PUT', `tasks/${id}`, taskData);
+
+    if (response) {
+      toast.success('Task edited successfully!');
+    }
     return response;
   }
 );
