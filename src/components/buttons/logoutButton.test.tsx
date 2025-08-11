@@ -48,6 +48,6 @@ describe('LogoutButton', () => {
     fireEvent.click(button);
 
     expect(mockNavigate).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).toHaveBeenCalledWith(ROUTES.CONTENT);
+    expect(mockNavigate).toHaveBeenCalledWith(ROUTES.LOGIN);
   });
 });
