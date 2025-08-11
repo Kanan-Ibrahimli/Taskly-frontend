@@ -1,13 +1,6 @@
-import { validateAge } from '@/utils/validateAge';
+import { validateAge } from '@/utils/validation';
 import { z } from 'zod';
-
-const MIN_AGE = 16;
-const MAX_ABOUT_LENGTH = 150;
-const MIN_PASSWORD_LENGTH = 8;
-const SPECIAL_CHAR = /[^a-zA-Z0-9]/;
-const ABOUT_TEXT_REGEX = /^[\w\s.,-]*$/;
-const PHONE_NUMBER_FORMAT =
-  /^(\+?\d{1,4}[-.\s]?)?(\(?\d{3}\)?)[-.\s]?\d{3}[-.\s]?\d{4}$/;
+import { VALIDATION } from '@/constants/validation';
 
 export const registrationSchema = z
   .object({
@@ -15,11 +8,14 @@ export const registrationSchema = z
     email: z.string().email('Invalid email format'),
     password: z
       .string()
-      .min(MIN_PASSWORD_LENGTH, 'Password must be at least 8 characters')
+      .min(
+        VALIDATION.MIN_PASSWORD_LENGTH,
+        'Password must be at least 8 characters'
+      )
       .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
       .regex(/[0-9]/, 'Password must contain at least one number')
       .regex(
-        SPECIAL_CHAR,
+        VALIDATION.SPECIAL_CHAR,
         'Password must contain at least one special character'
       ),
     confirmPassword: z.string().min(1, 'Confirm password is required'),
@@ -27,7 +23,7 @@ export const registrationSchema = z
       .string()
       .optional()
       .refine(
-        (val) => !val || PHONE_NUMBER_FORMAT.test(val),
+        (val) => !val || VALIDATION.PHONE_NUMBER_FORMAT.test(val),
         'Invalid phone number'
       ),
     gender: z.enum(['male', 'female', 'other'], {
@@ -37,14 +33,14 @@ export const registrationSchema = z
       .string()
       .refine((val) => !Number.isNaN(Date.parse(val)), 'Invalid Date format')
       .refine(
-        (val) => validateAge(val, MIN_AGE),
-        `You must be at least ${MIN_AGE} years old`
+        (val) => validateAge(val, VALIDATION.MIN_AGE),
+        `You must be at least ${VALIDATION.MIN_AGE} years old`
       ),
     language: z.string().min(1, 'Language is required'),
     about: z
       .string()
-      .max(MAX_ABOUT_LENGTH, 'Maximum 150 characters')
-      .regex(ABOUT_TEXT_REGEX, 'Special characters are not allowed')
+      .max(VALIDATION.MAX_ABOUT_LENGTH, 'Maximum 150 characters')
+      .regex(VALIDATION.ABOUT_TEXT_REGEX, 'Special characters are not allowed')
       .optional(),
     country: z.string().min(1, 'Country is required'),
   })

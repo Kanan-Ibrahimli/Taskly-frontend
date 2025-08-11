@@ -8,7 +8,7 @@ import type { AppDispatch } from '@/redux/store';
 import '@/styles/taskModal.scss';
 import type { ITaskModal, TaskStatus } from '@/types/Tasks';
 import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
-import { STATUSES } from '@/constants/taskStatuses';
+import { TASK_STATUSES } from '@/constants/taskStatuses';
 import { Button } from '../buttons/Button';
 
 export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
@@ -97,7 +97,7 @@ export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
                   handleChange('status', e.target.value as TaskStatus)
                 }
               >
-                {STATUSES.map((status) => (
+                {TASK_STATUSES.map((status) => (
                   <option key={status.value} value={status.value}>
                     {status.name}
                   </option>
