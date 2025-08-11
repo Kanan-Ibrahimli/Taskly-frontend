@@ -8,11 +8,12 @@ import '@/styles/registration.scss';
 import logo from '@/assets/taskly.png';
 import { FormField } from '@/components/form/FormField';
 import { loginSchema, type LoginFormInputs } from '@/schemas/loginSchema';
-import { fetcher } from '@/utils/fetcher';
+import { fetcher } from '@/utils/api';
 import { MESSAGES } from '@/constants/messages';
 import { ROUTES } from '@/constants/routes';
 import { setUser } from '@/redux/userSlice';
 import type { AppDispatch } from '@/redux/store';
+import { setUserToken } from '@/utils/cookieService';
 
 const Login: FC = () => {
   const navigate = useNavigate();
@@ -32,7 +33,7 @@ const Login: FC = () => {
     const loginResponse = await fetcher('POST', 'login', { email, password });
 
     if (loginResponse.accessToken) {
-      localStorage.setItem('accessToken', loginResponse.accessToken);
+      setUserToken(loginResponse.accessToken);
 
       dispatch(setUser(loginResponse.user.name));
       navigate(ROUTES.CONTENT);

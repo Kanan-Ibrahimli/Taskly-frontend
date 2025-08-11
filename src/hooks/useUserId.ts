@@ -1,7 +1,8 @@
+import { getUserToken } from '@/utils/cookieService';
 import { jwtDecode } from 'jwt-decode';
 
 export const useUserId = () => {
-  const accessToken = localStorage.getItem('accessToken');
+  const accessToken = getUserToken();
 
   if (accessToken) {
     const decodedToken = jwtDecode(accessToken);
