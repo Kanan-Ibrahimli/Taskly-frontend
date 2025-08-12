@@ -46,8 +46,8 @@ const Login: FC = () => {
       } else {
         setErrorMessage(MESSAGES.LOGIN_FAILED);
       }
-    } catch {
-      setErrorMessage(MESSAGES.LOGIN_FAILED);
+    } catch (error: any) {
+      setErrorMessage(error.message);
     }
   };
 

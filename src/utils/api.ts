@@ -22,11 +22,15 @@ export const fetcher = async <T, R>(
   url: string,
   data?: T
 ): Promise<R> => {
-  const response = await api({
-    method,
-    url,
-    data: data || undefined,
-  });
+  try {
+    const response = await api({
+      method,
+      url,
+      data: data || undefined,
+    });
 
-  return response.data;
+    return response.data;
+  } catch (error: any) {
+    throw new Error(error.response.data);
+  }
 };
