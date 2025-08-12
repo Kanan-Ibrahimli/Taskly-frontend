@@ -14,6 +14,7 @@ import { ROUTES } from '@/constants/routes';
 import { setUser } from '@/redux/userSlice';
 import type { AppDispatch } from '@/redux/store';
 import { setUserToken } from '@/utils/cookieService';
+import type { IRegisterResponse } from '@/types/Form';
 
 const Login: FC = () => {
   const navigate = useNavigate();
@@ -31,7 +32,11 @@ const Login: FC = () => {
   const onSubmit = async (data: LoginFormInputs) => {
     const { email, password } = data;
     try {
-      const loginResponse = await fetcher('POST', 'login', { email, password });
+      const loginResponse = await fetcher<LoginFormInputs, IRegisterResponse>(
+        'POST',
+        'login',
+        { email, password }
+      );
 
       if (loginResponse.accessToken) {
         setUserToken(loginResponse.accessToken);

@@ -17,7 +17,11 @@ api.interceptors.request.use((config) => {
   return updatedConfig;
 });
 
-export const fetcher = async <T>(method: string, url: string, data?: T) => {
+export const fetcher = async <T, R>(
+  method: string,
+  url: string,
+  data?: T
+): Promise<R> => {
   const response = await api({
     method,
     url,

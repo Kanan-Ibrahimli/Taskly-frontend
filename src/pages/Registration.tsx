@@ -20,6 +20,7 @@ import {
 import { ROUTES } from '@/constants/routes';
 import { fetcher } from '@/utils/api';
 import { setUserToken } from '@/utils/cookieService';
+import type { IRegisterResponse, RegisterPreview } from '@/types/Form';
 
 const Registration: FC = () => {
   const navigate = useNavigate();
@@ -37,7 +38,10 @@ const Registration: FC = () => {
   const onSubmit = async (data: RegistrationFormInputs) => {
     const { confirmPassword, ...userData } = data;
     try {
-      const registerResponse = await fetcher('POST', 'register', {
+      const registerResponse = await fetcher<
+        RegisterPreview,
+        IRegisterResponse
+      >('POST', 'register', {
         ...userData,
       });
 

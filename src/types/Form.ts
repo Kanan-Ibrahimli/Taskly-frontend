@@ -38,3 +38,10 @@ export interface ISelectField {
 export interface IErrorMessage {
   message: string | undefined;
 }
+
+export type RegisterPreview = Omit<RegistrationFormInputs, 'confirmPassword'>;
+
+export interface IRegisterResponse {
+  accessToken: string;
+  user: RegisterPreview;
+}
