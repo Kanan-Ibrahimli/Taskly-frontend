@@ -8,17 +8,16 @@ const api = axios.create({
   },
 });
 
-axios.interceptors.request.use((config) => {
+api.interceptors.request.use((config) => {
   const authToken = getUserToken();
   const updatedConfig = { ...config };
   if (authToken) {
     updatedConfig.headers.Authorization = `Bearer ${authToken}`;
   }
-
   return updatedConfig;
 });
 
-export const fetcher = async (method: string, url: string, data?: any) => {
+export const fetcher = async <T>(method: string, url: string, data?: T) => {
   const response = await api({
     method,
     url,

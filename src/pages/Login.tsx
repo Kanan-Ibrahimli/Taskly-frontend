@@ -30,14 +30,18 @@ const Login: FC = () => {
 
   const onSubmit = async (data: LoginFormInputs) => {
     const { email, password } = data;
-    const loginResponse = await fetcher('POST', 'login', { email, password });
+    try {
+      const loginResponse = await fetcher('POST', 'login', { email, password });
 
-    if (loginResponse.accessToken) {
-      setUserToken(loginResponse.accessToken);
+      if (loginResponse.accessToken) {
+        setUserToken(loginResponse.accessToken);
 
-      dispatch(setUser(loginResponse.user.name));
-      navigate(ROUTES.CONTENT);
-    } else {
+        dispatch(setUser(loginResponse.user.name));
+        navigate(ROUTES.CONTENT);
+      } else {
+        setErrorMessage(MESSAGES.LOGIN_FAILED);
+      }
+    } catch {
       setErrorMessage(MESSAGES.LOGIN_FAILED);
     }
   };
