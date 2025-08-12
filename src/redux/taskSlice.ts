@@ -2,10 +2,10 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
 
 import type { ITask, ITasksState, TaskPreview } from '@/types/Tasks';
-import { fetcher } from '@/utils/fetcher';
 import { NOT_FOUND_INDEX } from '@/constants/numbers';
 import { ACTION_TYPES } from '@/constants/actionTypes';
 import { toast } from 'react-toastify';
+import { fetcher } from '@/utils/api';
 
 const initialState: ITasksState = {
   tasks: [],
@@ -14,7 +14,10 @@ const initialState: ITasksState = {
 export const fetchTasks = createAsyncThunk(
   ACTION_TYPES.FETCH_TASKS,
   async (userId: string) => {
-    const response = await fetcher('GET', `tasks/?userId=${userId}`);
+    const response = await fetcher<void, ITask[]>(
+      'GET',
+      `tasks/?userId=${userId}`
+    );
     return response;
   }
 );
@@ -27,7 +30,7 @@ export const addTask = createAsyncThunk(
       ...taskData,
     };
 
-    const response = await fetcher('POST', 'tasks', newTask);
+    const response = await fetcher<ITask, ITask>('POST', 'tasks', newTask);
     if (response) {
       toast.success('Task added successfully!');
     }
@@ -38,7 +41,7 @@ export const addTask = createAsyncThunk(
 export const deleteTask = createAsyncThunk(
   ACTION_TYPES.DELETE_TASK,
   async (taskId: string) => {
-    await fetcher('DELETE', `tasks/${taskId}`);
+    await fetcher<void, void>('DELETE', `tasks/${taskId}`);
 
     toast.success('Task deleted successfully!');
     return taskId;
@@ -49,7 +52,11 @@ export const updateTask = createAsyncThunk(
   ACTION_TYPES.UPDATE_TASK,
   async (updatedTask: ITask) => {
     const { id, ...taskData } = updatedTask;
-    const response = await fetcher('PUT', `tasks/${id}`, taskData);
+    const response = await fetcher<TaskPreview, ITask>(
+      'PUT',
+      `tasks/${id}`,
+      taskData
+    );
 
     if (response) {
       toast.success('Task edited successfully!');

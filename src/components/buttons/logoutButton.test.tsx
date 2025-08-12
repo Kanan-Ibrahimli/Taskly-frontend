@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 
 import { ROUTES } from '@/constants/routes';
+import * as cookieService from '@/utils/cookieService';
 import { LogoutButton } from './LogoutButton';
 
 const mockNavigate = vi.fn();
@@ -34,14 +35,12 @@ describe('LogoutButton', () => {
   });
 
   test('should clear access token from localStorage when logout button is clicked', () => {
-    vi.spyOn(Storage.prototype, 'removeItem');
-    Storage.prototype.removeItem = vi.fn();
+    vi.spyOn(cookieService, 'removeUserToken');
 
     const button = getButton();
     fireEvent.click(button);
 
-    expect(localStorage.removeItem).toHaveBeenCalledTimes(1);
-    expect(localStorage.removeItem).toHaveBeenCalledWith('accessToken');
+    expect(cookieService.removeUserToken).toHaveBeenCalledTimes(1);
   });
 
   test('should redirects to home when logout button is clicked', () => {
@@ -49,6 +48,6 @@ describe('LogoutButton', () => {
     fireEvent.click(button);
 
     expect(mockNavigate).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).toHaveBeenCalledWith(ROUTES.HOME);
+    expect(mockNavigate).toHaveBeenCalledWith(ROUTES.LOGIN);
   });
 });

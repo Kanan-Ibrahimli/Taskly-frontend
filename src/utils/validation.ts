@@ -7,7 +7,7 @@ export const validateAge = (dob: string, minAge: number): boolean => {
 
   const isBirthdayPassed = monthDiff > 0 || (monthDiff === 0 && dayDiff >= 0);
 
-  const isOldEnough = age > minAge || (age === minAge && isBirthdayPassed);
+  const isValidAge = age > minAge || (age === minAge && isBirthdayPassed);
 
-  return isOldEnough;
+  return isValidAge;
 };

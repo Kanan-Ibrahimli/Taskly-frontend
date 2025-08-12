@@ -17,13 +17,15 @@ import {
   registrationSchema,
   type RegistrationFormInputs,
 } from '@/schemas/registrationSchema';
-import { fetcher } from '@/utils/fetcher';
-import { checkEmailUnique, checkNameUnique } from '@/utils/checkUniqueness';
 import { ROUTES } from '@/constants/routes';
+import { fetcher } from '@/utils/api';
+import { setUserToken } from '@/utils/cookieService';
+import type { IRegisterResponse, RegisterPreview } from '@/types/Form';
 
 const Registration: FC = () => {
   const navigate = useNavigate();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const {
     register,
@@ -35,26 +37,24 @@ const Registration: FC = () => {
 
   const onSubmit = async (data: RegistrationFormInputs) => {
     const { confirmPassword, ...userData } = data;
+    try {
+      const registerResponse = await fetcher<
+        RegisterPreview,
+        IRegisterResponse
+      >('POST', 'register', {
+        ...userData,
+      });
 
-    const [isEmailUnique, isNameUnique] = await Promise.all([
-      checkEmailUnique(data.email),
-      checkNameUnique(data.name),
-    ]);
-
-    if (!isEmailUnique) {
-      setSuccessMessage(MESSAGES.EMAIL_TAKEN);
-      return;
+      if (registerResponse.accessToken) {
+        setUserToken(registerResponse.accessToken);
+      }
+      setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
+      navigate(ROUTES.LOGIN);
+    } catch (error: any) {
+      if (error.response?.status === 400) {
+        setErrorMessage(MESSAGES.EMAIL_TAKEN);
+      }
     }
-
-    if (!isNameUnique) {
-      setSuccessMessage(MESSAGES.NAME_TAKEN);
-      return;
-    }
-    await fetcher('POST', 'register', {
-      ...userData,
-    });
-    setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
-    navigate(ROUTES.LOGIN);
   };
 
   return (
@@ -155,6 +155,8 @@ const Registration: FC = () => {
         {successMessage && (
           <p className="form__success--message">{successMessage}</p>
         )}
+
+        {errorMessage && <p className="form__error">{errorMessage}</p>}
 
         <p className="form__text">
           Already have an acccount?{' '}

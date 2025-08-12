@@ -2,14 +2,15 @@ import type { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ROUTES } from '@/constants/routes';
+import { removeUserToken } from '@/utils/cookieService';
 import { Button } from './Button';
 
 export const LogoutButton: FC = () => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    localStorage.removeItem('accessToken');
-    navigate(ROUTES.HOME);
+    removeUserToken();
+    navigate(ROUTES.LOGIN);
   };
 
   return (
