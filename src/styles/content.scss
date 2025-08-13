@@ -1,0 +1,54 @@
+@import './colors.scss';
+
+.kanban-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  gap: 50px;
+  padding: 30px;
+
+  background-color: $color-background-primary;
+  color: $color-white;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    width: 140px;
+    height: auto;
+  }
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: $color-black;
+  }
+
+  &__greeting {
+    color: $color-primary-blue;
+    font-weight: bold;
+    font-size: 1.8rem;
+  }
+
+  &__logout-button {
+    background-color: $color-background-secondary;
+    color: $color-black;
+    border: 1px solid $color-white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  &__columns-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 100px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-grow: 1;
+  }
+}
