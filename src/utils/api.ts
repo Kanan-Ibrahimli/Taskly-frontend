@@ -1,4 +1,7 @@
 import axios from 'axios';
+import { jwtDecode } from 'jwt-decode';
+
+import { ROUTES, UNPROCTED_ROUTES } from '@/constants/routes';
 import { getUserToken } from './cookieService';
 
 const api = axios.create({
@@ -9,12 +12,22 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  if (UNPROCTED_ROUTES.includes(config.url as string)) {
+    return config;
+  }
+
   const authToken = getUserToken();
   const updatedConfig = { ...config };
-  if (authToken) {
-    updatedConfig.headers.Authorization = `Bearer ${authToken}`;
+
+  if (authToken && jwtDecode(authToken)) {
+    try {
+      updatedConfig.headers.Authorization = `Bearer ${authToken}`;
+      return updatedConfig;
+    } catch {
+      window.location.href = ROUTES.LOGIN;
+    }
   }
-  return updatedConfig;
+  return Promise.reject(new axios.Cancel('Authentication token not found.'));
 });
 
 export const fetcher = async <T, R>(

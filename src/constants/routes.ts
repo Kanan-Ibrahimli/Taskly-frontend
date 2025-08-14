@@ -4,3 +4,5 @@ export const ROUTES = {
   REGISTER: '/register',
   CONTENT: '/content',
 };
+
+export const UNPROCTED_ROUTES = ['login', 'register'];
