@@ -2,7 +2,12 @@ import { useEffect, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { DndContext, type DragEndEvent } from '@dnd-kit/core';
+import {
+  DndContext,
+  PointerSensor,
+  useSensor,
+  type DragEndEvent,
+} from '@dnd-kit/core';
 
 import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
@@ -45,6 +50,12 @@ const Content: FC = () => {
     }
   };
 
+  const sensors = useSensor(PointerSensor, {
+    activationConstraint: {
+      distance: 5,
+    },
+  });
+
   return (
     <main className="kanban-page">
       <header className="kanban-page__header">
@@ -60,7 +71,7 @@ const Content: FC = () => {
       </header>
 
       <section className="kanban-page__columns-wrapper">
-        <DndContext onDragEnd={handleDragEnd}>
+        <DndContext onDragEnd={handleDragEnd} sensors={[sensors]}>
           {COLUMNS.map((status) => (
             <TaskColumn
               key={status}
