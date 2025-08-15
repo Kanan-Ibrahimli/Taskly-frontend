@@ -2,6 +2,7 @@ import { useEffect, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { DndContext, type DragEndEvent } from '@dnd-kit/core';
 
 import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
@@ -9,8 +10,9 @@ import { LogoutButton } from '@/components/buttons/LogoutButton';
 import { COLUMNS } from '@/constants/columns';
 import '@/styles/content.scss';
 import logo from '@/assets/taskly.png';
-import { fetchTasks } from '@/redux/taskSlice';
+import { fetchTasks, updateTask } from '@/redux/taskSlice';
 import { useUserId } from '@/hooks/useUserId';
+import type { ITask } from '@/types/Tasks';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
@@ -23,6 +25,25 @@ const Content: FC = () => {
       dispatch(fetchTasks(userId));
     }
   }, [dispatch, userId]);
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (!over) return;
+
+    const newStatus = over.id as ITask['status'];
+
+    const draggedTask = allTasks.find((task) => task.id === active.id) as ITask;
+
+    if (draggedTask.status !== newStatus) {
+      dispatch(
+        updateTask({
+          ...draggedTask,
+          status: newStatus,
+        })
+      );
+    }
+  };
 
   return (
     <main className="kanban-page">
@@ -39,13 +60,15 @@ const Content: FC = () => {
       </header>
 
       <section className="kanban-page__columns-wrapper">
-        {COLUMNS.map((status) => (
-          <TaskColumn
-            key={status}
-            status={status}
-            tasks={allTasks.filter((task) => task.status === status)}
-          />
-        ))}
+        <DndContext onDragEnd={handleDragEnd}>
+          {COLUMNS.map((status) => (
+            <TaskColumn
+              key={status}
+              status={status}
+              tasks={allTasks.filter((task) => task.status === status)}
+            />
+          ))}
+        </DndContext>
       </section>
       <ToastContainer position="bottom-right" autoClose={2000} />
     </main>
