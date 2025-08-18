@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type CSSProperties, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RiDeleteBin6Line } from 'react-icons/ri';
 import { MdOutlineModeEdit } from 'react-icons/md';
@@ -25,7 +25,7 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
     ? {
         transform: `translate(${transform.x}px, ${transform.y}px)`,
       }
-    : undefined;
+    : null;
 
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -44,7 +44,7 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
   return (
     <div
       ref={setNodeRef}
-      style={style}
+      style={style as CSSProperties | undefined}
       {...attributes}
       {...listeners}
       data-no-dnd="true"

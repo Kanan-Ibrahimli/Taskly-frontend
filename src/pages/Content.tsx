@@ -18,6 +18,7 @@ import logo from '@/assets/taskly.png';
 import { fetchTasks, updateTask } from '@/redux/taskSlice';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
+import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
@@ -52,7 +53,7 @@ const Content: FC = () => {
 
   const sensors = useSensor(PointerSensor, {
     activationConstraint: {
-      distance: 5,
+      distance: MIN_DRAG_DISTANCE,
     },
   });
 
