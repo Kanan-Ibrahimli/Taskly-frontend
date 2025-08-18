@@ -1,6 +1,7 @@
 import { useState, type FC } from 'react';
 import { useDispatch } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
+import { useDroppable } from '@dnd-kit/core';
 
 import { addTask } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
@@ -18,6 +19,10 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
   const [titleError, setTitleError] = useState(false);
 
   const userId = useUserId();
+
+  const { setNodeRef } = useDroppable({
+    id: status,
+  });
 
   const handleAddTask = async () => {
     if (!newTaskTitle.trim()) {
@@ -59,7 +64,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
         />
       </header>
 
-      <ul className="task-column__list">
+      <ul className="task-column__list" ref={setNodeRef}>
         {tasks.map((task) => (
           <li key={task.id} className="task-column__list-item">
             <TaskCard task={task} />
