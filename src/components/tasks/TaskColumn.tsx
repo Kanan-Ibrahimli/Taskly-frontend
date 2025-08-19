@@ -2,17 +2,19 @@ import { useState, type FC } from 'react';
 import { useDispatch } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
 import { useDroppable } from '@dnd-kit/core';
+import { RiDeleteBackLine } from 'react-icons/ri';
 
 import { addTask } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 import type { ITaskColumn } from '@/types/Tasks';
 import { useUserId } from '@/hooks/useUserId';
+import { deleteColumn } from '@/redux/columnSlice';
 import { TaskCard } from './TaskCard';
 import '@/styles/taskColumn.scss';
 import { TitleErrorMessage } from './TitleErrorMessage';
 import { Button } from '../buttons/Button';
 
-export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
+export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
   const dispatch: AppDispatch = useDispatch();
   const [isAddingCard, setIsAddingCard] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState('');
@@ -21,7 +23,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
   const userId = useUserId();
 
   const { setNodeRef } = useDroppable({
-    id: status,
+    id,
   });
 
   const handleAddTask = async () => {
@@ -34,7 +36,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
     dispatch(
       addTask({
         title: newTaskTitle,
-        status,
+        columnId: id,
         userId,
       })
     );
@@ -42,6 +44,11 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
     setNewTaskTitle('');
     setIsAddingCard(false);
     setTitleError(false);
+  };
+
+  const handleStatusDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    dispatch(deleteColumn(id));
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -59,8 +66,9 @@ export const TaskColumn: FC<ITaskColumn> = ({ status, tasks }) => {
         </h2>
         <Button
           type="button"
-          label="..."
+          label={<RiDeleteBackLine />}
           className="task-column__options-button"
+          onClick={handleStatusDelete}
         />
       </header>
 
