@@ -22,19 +22,19 @@ export const fetchColumns = createAsyncThunk(
 
 export const createColumn = createAsyncThunk(
   'columns/createColumn',
-  async (columnData: ColumnPreview) => {
+  async (columnData: ColumnPreview, thunkApi) => {
+    const nextOrder = (thunkApi.getState() as any).columns.columns.length + 1;
     const newColumn = {
       id: uuidv4(),
       ...columnData,
+      order: nextOrder,
     };
     const response = await fetcher<IColumn, IColumn>(
       'POST',
       'columns',
       newColumn
     );
-    if (response) {
-      toast.success('Column added successfully!');
-    }
+
     return response;
   }
 );
@@ -46,6 +46,20 @@ export const deleteColumn = createAsyncThunk(
 
     toast.success('Status deleted successfully!');
     return columnId;
+  }
+);
+
+export const updateColumn = createAsyncThunk(
+  'columns/updateColumn',
+  async (updatedColumn: IColumn) => {
+    const { id, ...columnData } = updatedColumn;
+    const response = await fetcher<ColumnPreview, IColumn>(
+      'PATCH',
+      `columns/${id}`,
+      columnData
+    );
+
+    return response;
   }
 );
 
@@ -64,6 +78,14 @@ export const columnSlice = createSlice({
       state.columns = state.columns.filter(
         (column) => column.id !== action.payload
       );
+    });
+    builder.addCase(updateColumn.fulfilled, (state, action) => {
+      const index = state.columns.findIndex(
+        (column) => column.id === action.payload.id
+      );
+      if (index !== -1) {
+        state.columns[index] = action.payload;
+      }
     });
   },
 });
