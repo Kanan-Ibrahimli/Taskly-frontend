@@ -19,7 +19,11 @@ import { fetchTasks, updateTask } from '@/redux/taskSlice';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
-import { createColumn, fetchColumns, updateColumn } from '@/redux/columnSlice';
+import {
+  addLocalColumn,
+  fetchColumns,
+  updateColumn,
+} from '@/redux/columnSlice';
 import { Button } from '@/components/buttons/Button';
 import type { IColumn } from '@/types/Columns';
 
@@ -94,7 +98,7 @@ const Content: FC = () => {
 
   const handleCreateColumn = () => {
     if (!userId) return;
-    dispatch(createColumn({ title: '', userId }));
+    dispatch(addLocalColumn({ title: '', userId }));
   };
 
   return (
@@ -133,7 +137,7 @@ const Content: FC = () => {
             />
           ))}
         </section>
-        <ToastContainer position="bottom-right" autoClose={2000} />
+        <ToastContainer position="bottom-right" autoClose={1000} />
       </main>
     </DndContext>
   );

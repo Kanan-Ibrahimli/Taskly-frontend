@@ -3,14 +3,17 @@ import { useDispatch } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { RiDeleteBackLine } from 'react-icons/ri';
-import { toast } from 'react-toastify';
+import { IoIosAdd } from 'react-icons/io';
 
 import { addTask } from '@/redux/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 import type { ITaskColumn } from '@/types/Tasks';
 import { useUserId } from '@/hooks/useUserId';
-import { IoIosAdd } from 'react-icons/io';
-import { deleteColumn, updateColumn } from '@/redux/columnSlice';
+import {
+  createColumn,
+  deleteColumn,
+  deleteLocalColumn,
+} from '@/redux/columnSlice';
 import { TaskCard } from './TaskCard';
 import '@/styles/taskColumn.scss';
 import { TitleErrorMessage } from './TitleErrorMessage';
@@ -82,13 +85,19 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
 
   const handleStatusDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
-    dispatch(deleteColumn(id));
+    if (status === '') {
+      dispatch(deleteLocalColumn(id));
+    } else {
+      dispatch(deleteColumn(id));
+    }
   };
 
   const createStatus = () => {
+    if (!columnTitle.trim()) {
+      return;
+    }
     if (!userId) return;
-    dispatch(updateColumn({ id, title: columnTitle, userId }));
-    toast.success('Status Created!');
+    dispatch(createColumn({ id, title: columnTitle, userId }));
     setIsEditingTitle(false);
   };
 

@@ -5,6 +5,10 @@ export interface IColumn {
   order?: number;
 }
 
+export interface IColumnsState {
+  tasks: IColumn[];
+}
+
 export type ColumnPreview = Omit<IColumn, 'id' | 'order'>;
 
 export interface IColumnState {

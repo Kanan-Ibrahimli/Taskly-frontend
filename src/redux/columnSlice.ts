@@ -4,13 +4,14 @@ import { toast } from 'react-toastify';
 
 import type { ColumnPreview, IColumn, IColumnState } from '@/types/Columns';
 import { fetcher } from '@/utils/api';
+import { ACTION_TYPES } from '@/constants/actionTypes';
 
 const initialState: IColumnState = {
   columns: [],
 };
 
 export const fetchColumns = createAsyncThunk(
-  'columns/fetchColumns',
+  ACTION_TYPES.FETCH_COLUMNS,
   async (userId: string) => {
     const response = await fetcher<void, IColumn[]>(
       'GET',
@@ -21,36 +22,41 @@ export const fetchColumns = createAsyncThunk(
 );
 
 export const createColumn = createAsyncThunk(
-  'columns/createColumn',
-  async (columnData: ColumnPreview, thunkApi) => {
-    const nextOrder = (thunkApi.getState() as any).columns.columns.length + 1;
+  ACTION_TYPES.CREATE_COLUMN,
+  async (columnData: IColumn, thunkApi) => {
+    const nextOrder = (thunkApi.getState() as any).columns.columns.length;
+
     const newColumn = {
-      id: uuidv4(),
-      ...columnData,
+      id: columnData.id,
+      title: columnData.title,
+      userId: columnData.userId,
       order: nextOrder,
     };
+
     const response = await fetcher<IColumn, IColumn>(
       'POST',
       'columns',
       newColumn
     );
 
+    toast.success('Status Created!');
+
     return response;
   }
 );
 
 export const deleteColumn = createAsyncThunk(
-  'columns/deleteColumn',
+  ACTION_TYPES.DELETE_COLUMN,
   async (columnId: string) => {
     await fetcher<void, void>('DELETE', `columns/${columnId}`);
 
-    toast.success('Status deleted successfully!');
+    toast.success('Status deleted!');
     return columnId;
   }
 );
 
 export const updateColumn = createAsyncThunk(
-  'columns/updateColumn',
+  ACTION_TYPES.UPDATE_COLUMN,
   async (updatedColumn: IColumn) => {
     const { id, ...columnData } = updatedColumn;
     const response = await fetcher<ColumnPreview, IColumn>(
@@ -66,13 +72,33 @@ export const updateColumn = createAsyncThunk(
 export const columnSlice = createSlice({
   name: 'columns',
   initialState,
-  reducers: {},
+  reducers: {
+    addLocalColumn: (state, action) => {
+      const { title, userId } = action.payload;
+      const newColumn: IColumn = {
+        id: uuidv4(),
+        title,
+        userId,
+      };
+      state.columns.push(newColumn);
+    },
+    deleteLocalColumn: (state, action) => {
+      state.columns = state.columns.filter(
+        (column) => column.id !== action.payload
+      );
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(fetchColumns.fulfilled, (state, action) => {
       state.columns = action.payload;
     });
     builder.addCase(createColumn.fulfilled, (state, action) => {
-      state.columns.push(action.payload);
+      const index = state.columns.findIndex(
+        (column) => column.id === action.payload.id
+      );
+      if (index !== -1) {
+        state.columns[index] = action.payload;
+      }
     });
     builder.addCase(deleteColumn.fulfilled, (state, action) => {
       state.columns = state.columns.filter(
@@ -89,5 +115,7 @@ export const columnSlice = createSlice({
     });
   },
 });
+
+export const { addLocalColumn, deleteLocalColumn } = columnSlice.actions;
 
 export default columnSlice.reducer;
