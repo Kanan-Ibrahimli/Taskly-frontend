@@ -1,10 +1,10 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
+import { toast } from 'react-toastify';
 
 import type { ITask, ITasksState, TaskPreview } from '@/types/Tasks';
 import { NOT_FOUND_INDEX } from '@/constants/numbers';
 import { ACTION_TYPES } from '@/constants/actionTypes';
-import { toast } from 'react-toastify';
 import { fetcher } from '@/utils/api';
 
 const initialState: ITasksState = {

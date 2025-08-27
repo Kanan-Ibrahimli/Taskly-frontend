@@ -1,18 +1,19 @@
 import ReactDOM from 'react-dom';
 import { type FC, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
 
 import { updateTask } from '@/redux/taskSlice';
-import type { AppDispatch } from '@/redux/store';
+import type { AppDispatch, RootState } from '@/redux/store';
 import '@/styles/taskModal.scss';
-import type { ITaskModal, TaskStatus } from '@/types/Tasks';
+import type { ITaskModal } from '@/types/Tasks';
 import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
-import { TASK_STATUSES } from '@/constants/taskStatuses';
+import type { IColumn } from '@/types/Columns';
 import { Button } from '../buttons/Button';
 
 export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
   const dispatch: AppDispatch = useDispatch();
+  const allColumns = useSelector((state: RootState) => state.columns.columns);
 
   const [taskData, setTaskData] = useState(task);
   const [titleError, setTitleError] = useState(false);
@@ -27,7 +28,7 @@ export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
     onClose();
   };
 
-  const handleChange = (field: string, value: string | TaskStatus) => {
+  const handleChange = (field: string, value: string) => {
     setTaskData((prevState) => ({
       ...prevState,
       [field]: value,
@@ -92,14 +93,12 @@ export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
                 id="status"
                 name="status"
                 className="modal-content__select"
-                value={taskData.status}
-                onChange={(e) =>
-                  handleChange('status', e.target.value as TaskStatus)
-                }
+                value={taskData.columnId}
+                onChange={(e) => handleChange('columnId', e.target.value)}
               >
-                {TASK_STATUSES.map((status) => (
-                  <option key={status.value} value={status.value}>
-                    {status.name}
+                {allColumns.map((column: IColumn) => (
+                  <option key={column.id} value={column.id}>
+                    {column.title}
                   </option>
                 ))}
               </select>

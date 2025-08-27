@@ -1,10 +1,8 @@
-export type TaskStatus = 'to-do' | 'in-progress' | 'in-review' | 'done';
-
 export interface ITask {
   id: string;
   title: string;
   description?: string;
-  status: TaskStatus;
+  columnId: string;
   userId: string;
 }
 
@@ -19,7 +17,8 @@ export interface ITaskCard {
 }
 
 export interface ITaskColumn {
-  status: TaskStatus;
+  status: string;
+  id: string;
   tasks: ITask[];
 }
 

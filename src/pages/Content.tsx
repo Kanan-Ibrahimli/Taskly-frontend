@@ -8,26 +8,39 @@ import {
   useSensor,
   type DragEndEvent,
 } from '@dnd-kit/core';
+import { IoIosAdd } from 'react-icons/io';
 
 import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
 import { LogoutButton } from '@/components/buttons/LogoutButton';
-import { COLUMNS } from '@/constants/columns';
 import '@/styles/content.scss';
 import logo from '@/assets/taskly.png';
 import { fetchTasks, updateTask } from '@/redux/taskSlice';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
+import {
+  addLocalColumn,
+  fetchColumns,
+  updateColumn,
+} from '@/redux/columnSlice';
+import { Button } from '@/components/buttons/Button';
+import type { IColumn } from '@/types/Columns';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
+  const allColumns = useSelector((state: RootState) => state.columns.columns);
   const username = useSelector((state: RootState) => state.user.username);
   const dispatch = useDispatch<AppDispatch>();
   const userId = useUserId();
 
+  const orderedColumns = [...allColumns].sort(
+    (a, b) => (a.order ?? 0) - (b.order ?? 0)
+  );
+
   useEffect(() => {
     if (userId) {
+      dispatch(fetchColumns(userId));
       dispatch(fetchTasks(userId));
     }
   }, [dispatch, userId]);
@@ -37,17 +50,43 @@ const Content: FC = () => {
 
     if (!over) return;
 
-    const newStatus = over.id as ITask['status'];
+    const draggedItemType = active.data.current?.type;
 
-    const draggedTask = allTasks.find((task) => task.id === active.id) as ITask;
-
-    if (draggedTask.status !== newStatus) {
-      dispatch(
-        updateTask({
-          ...draggedTask,
-          status: newStatus,
-        })
+    if (draggedItemType === 'column') {
+      const activeColumnId = active.id;
+      const overColumnId = over.id;
+      const draggedColumn = allColumns.find(
+        (column) => column.id === activeColumnId
       );
+
+      const droppedColumn = allColumns.find(
+        (column) => column.id === overColumnId
+      );
+
+      if (
+        !draggedColumn ||
+        !droppedColumn ||
+        draggedColumn.id === droppedColumn.id
+      )
+        return;
+
+      dispatch(updateColumn({ ...draggedColumn, order: droppedColumn.order }));
+      dispatch(updateColumn({ ...droppedColumn, order: draggedColumn.order }));
+    } else {
+      const newColumnId = over.id as IColumn['id'];
+
+      const draggedTask = allTasks.find(
+        (task) => task.id === active.id
+      ) as ITask;
+
+      if (draggedTask.columnId !== newColumnId) {
+        dispatch(
+          updateTask({
+            ...draggedTask,
+            columnId: newColumnId,
+          })
+        );
+      }
     }
   };
 
@@ -57,33 +96,50 @@ const Content: FC = () => {
     },
   });
 
-  return (
-    <main className="kanban-page">
-      <header className="kanban-page__header">
-        <div className="kanban-page__title">
-          <img
-            src={logo}
-            alt="This is the logo of Taskly"
-            className="kanban-page__logo"
-          />
-        </div>
-        {username && <p className="kanban-page__greeting">Hello, {username}</p>}
-        <LogoutButton />
-      </header>
+  const handleCreateColumn = () => {
+    if (!userId) return;
+    dispatch(addLocalColumn({ title: '', userId }));
+  };
 
-      <section className="kanban-page__columns-wrapper">
-        <DndContext onDragEnd={handleDragEnd} sensors={[sensors]}>
-          {COLUMNS.map((status) => (
+  return (
+    <DndContext onDragEnd={handleDragEnd} sensors={[sensors]}>
+      <main className="kanban-page">
+        <header className="kanban-page__header">
+          <div className="kanban-page__title">
+            <img
+              src={logo}
+              alt="This is the logo of Taskly"
+              className="kanban-page__logo"
+            />
+          </div>
+          {username && (
+            <p className="kanban-page__greeting">Hello, {username}</p>
+          )}
+          <LogoutButton />
+        </header>
+
+        <section className="kanban-page__add-column">
+          <Button
+            type="button"
+            className="kanban-page__create-column"
+            label={<IoIosAdd size={36} />}
+            onClick={handleCreateColumn}
+          />
+        </section>
+
+        <section className="kanban-page__columns-wrapper">
+          {orderedColumns.map((column) => (
             <TaskColumn
-              key={status}
-              status={status}
-              tasks={allTasks.filter((task) => task.status === status)}
+              key={column.id}
+              id={column.id}
+              status={column.title}
+              tasks={allTasks.filter((task) => task.columnId === column.id)}
             />
           ))}
-        </DndContext>
-      </section>
-      <ToastContainer position="bottom-right" autoClose={2000} />
-    </main>
+        </section>
+        <ToastContainer position="bottom-right" autoClose={1000} />
+      </main>
+    </DndContext>
   );
 };
 export default Content;
