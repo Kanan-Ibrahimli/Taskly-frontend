@@ -75,10 +75,12 @@ export const columnSlice = createSlice({
   reducers: {
     addLocalColumn: (state, action) => {
       const { title, userId } = action.payload;
+      const nextOrder = state.columns.length + 1;
       const newColumn: IColumn = {
         id: uuidv4(),
         title,
         userId,
+        order: nextOrder,
       };
       state.columns.push(newColumn);
     },

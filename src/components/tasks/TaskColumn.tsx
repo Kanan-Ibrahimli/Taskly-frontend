@@ -93,12 +93,11 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
   };
 
   const createStatus = () => {
-    if (!columnTitle.trim()) {
-      return;
+    if (userId && columnTitle.trim()) {
+      dispatch(createColumn({ id, title: columnTitle, userId }));
+      setIsEditingTitle(false);
     }
-    if (!userId) return;
-    dispatch(createColumn({ id, title: columnTitle, userId }));
-    setIsEditingTitle(false);
+    return;
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
