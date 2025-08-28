@@ -1,5 +1,6 @@
-import { getUserToken, removeUserToken } from '@/utils/cookieService';
 import { jwtDecode } from 'jwt-decode';
+
+import { getUserToken, removeUserToken } from '@/utils/cookieService';
 
 export const useUserId = () => {
   const accessToken = getUserToken();

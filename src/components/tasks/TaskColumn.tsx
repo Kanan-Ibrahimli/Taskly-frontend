@@ -15,9 +15,10 @@ import {
   deleteLocalColumn,
 } from '@/redux/columnSlice';
 import { TaskCard } from './TaskCard';
-import '@/styles/taskColumn.scss';
 import { TitleErrorMessage } from './TitleErrorMessage';
 import { Button } from '../buttons/Button';
+
+import '@/styles/taskColumn.scss';
 
 export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
   const dispatch: AppDispatch = useDispatch();
@@ -97,7 +98,6 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
       dispatch(createColumn({ id, title: columnTitle, userId }));
       setIsEditingTitle(false);
     }
-    return;
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {

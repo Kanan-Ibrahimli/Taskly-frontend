@@ -3,24 +3,26 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
 
-import '@/styles/registration.scss';
-import logo from '@/assets/taskly.png';
-import { LANGUAGES } from '@/constants/languages';
-import { COUNTRIES } from '@/constants/countries';
-import { GENDERS } from '@/constants/genders';
-import { MESSAGES } from '@/constants/messages';
 import { FormRadio } from '@/components/form/FormRadio';
 import { FormField } from '@/components/form/FormField';
 import { SearchField } from '@/components/form/SearchField';
 import { SelectField } from '@/components/form/SelectField';
+import { LANGUAGES } from '@/constants/languages';
+import { COUNTRIES } from '@/constants/countries';
+import { GENDERS } from '@/constants/genders';
+import { MESSAGES } from '@/constants/messages';
+import { ROUTES } from '@/constants/routes';
+import { fetcher } from '@/utils/api';
+import { setUserToken } from '@/utils/cookieService';
 import {
   registrationSchema,
   type RegistrationFormInputs,
 } from '@/schemas/registrationSchema';
-import { ROUTES } from '@/constants/routes';
-import { fetcher } from '@/utils/api';
-import { setUserToken } from '@/utils/cookieService';
 import type { IRegisterResponse, RegisterPreview } from '@/types/Form';
+
+import '@/styles/registration.scss';
+
+import logo from '@/assets/taskly.png';
 
 const Registration: FC = () => {
   const navigate = useNavigate();

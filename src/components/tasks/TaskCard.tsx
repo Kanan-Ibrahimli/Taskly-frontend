@@ -4,13 +4,14 @@ import { RiDeleteBin6Line } from 'react-icons/ri';
 import { MdOutlineModeEdit } from 'react-icons/md';
 import { useDraggable } from '@dnd-kit/core';
 
+import { TaskModal } from '@/components/modal/TaskModal';
 import { deleteTask } from '@/redux/taskSlice';
 import type { AppDispatch, RootState } from '@/redux/store';
-import type { ITaskCard } from '@/types/Tasks';
-import { TaskModal } from '@/components/modal/TaskModal';
 import { closeModal, openModal } from '@/redux/modalSlice';
-import '@/styles/taskCard.scss';
+import type { ITaskCard } from '@/types/Tasks';
 import { Button } from '../buttons/Button';
+
+import '@/styles/taskCard.scss';
 
 export const TaskCard: FC<ITaskCard> = ({ task }) => {
   const dispatch: AppDispatch = useDispatch();

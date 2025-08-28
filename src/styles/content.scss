@@ -45,38 +45,6 @@
 
   &__add-column {
     padding: 20px;
-    &-form {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    &-input {
-      height: 45px;
-      width: 250px;
-      padding: 0 15px;
-      border: 1px solid $color-border-medium-grey;
-      border-radius: 5px;
-      font-size: 1rem;
-      box-shadow: inset 0 2px 4px $color-shadow-lighter;
-
-      &:focus {
-        outline: none;
-        border-color: $color-primary-blue;
-        box-shadow: 0 0 0 2px rgba($color-primary-blue, 0.2);
-      }
-    }
-
-    &-button {
-      height: 45px;
-      padding: 0 20px;
-      background-color: $color-primary-blue;
-      color: $color-white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
   }
 
   &__create-column {

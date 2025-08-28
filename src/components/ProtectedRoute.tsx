@@ -1,8 +1,8 @@
 import { useEffect, type FC, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { ROUTES } from '@/constants/routes';
 import { useUserId } from '@/hooks/useUserId';
+import { ROUTES } from '@/constants/routes';
 
 interface IProtectedRoute {
   children: ReactNode;

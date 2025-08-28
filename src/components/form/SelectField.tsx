@@ -15,6 +15,15 @@ export const SelectField: FC<ISelectField> = ({
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+  const handleInputClick = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleSelect = (option: string) => {
+    setSelectedOption(option);
+    setIsDropdownOpen(false);
+  };
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -31,15 +40,6 @@ export const SelectField: FC<ISelectField> = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [inputRef]);
-
-  const handleInputClick = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
-  const handleSelect = (option: string) => {
-    setSelectedOption(option);
-    setIsDropdownOpen(false);
-  };
 
   return (
     <div className="form__field" ref={inputRef}>

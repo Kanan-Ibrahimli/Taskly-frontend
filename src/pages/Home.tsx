@@ -1,11 +1,13 @@
+import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { FaRegCirclePlay } from 'react-icons/fa6';
 
-import image from '@/assets/image.png';
-import '@/styles/home.scss';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
-import type { FC } from 'react';
 import { ROUTES } from '@/constants/routes';
+
+import '@/styles/home.scss';
+
+import image from '@/assets/image.png';
 
 const Home: FC = () => (
   <main className="home-page">
