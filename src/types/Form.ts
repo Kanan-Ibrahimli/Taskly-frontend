@@ -1,5 +1,6 @@
-import type { RegistrationFormInputs } from '@/schemas/registrationSchema';
 import type { FieldErrors, UseFormRegister } from 'react-hook-form';
+
+import type { RegistrationFormInputs } from '@/schemas/registrationSchema';
 
 export interface IFormField {
   label: string;

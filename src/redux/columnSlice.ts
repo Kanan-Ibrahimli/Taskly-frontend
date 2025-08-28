@@ -2,9 +2,9 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { v4 as uuidv4 } from 'uuid';
 import { toast } from 'react-toastify';
 
-import type { ColumnPreview, IColumn, IColumnState } from '@/types/Columns';
 import { fetcher } from '@/utils/api';
 import { ACTION_TYPES } from '@/constants/actionTypes';
+import type { ColumnPreview, IColumn, IColumnState } from '@/types/Columns';
 
 const initialState: IColumnState = {
   columns: [],

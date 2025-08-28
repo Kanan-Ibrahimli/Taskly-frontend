@@ -16,6 +16,21 @@ export const SearchField: FC<ISearchField> = ({
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
+    setIsDropdownOpen(true);
+  };
+
+  const handleSelect = (option: string) => {
+    setSearchTerm(option);
+    setIsDropdownOpen(false);
+  };
+
+  const handleButtonClick = () => {
+    setSearchTerm('');
+    setIsDropdownOpen(false);
+  };
+
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       if (searchTerm.length >= 2) {
@@ -47,21 +62,6 @@ export const SearchField: FC<ISearchField> = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [inputRef]);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
-    setIsDropdownOpen(true);
-  };
-
-  const handleSelect = (option: string) => {
-    setSearchTerm(option);
-    setIsDropdownOpen(false);
-  };
-
-  const handleButtonClick = () => {
-    setSearchTerm('');
-    setIsDropdownOpen(false);
-  };
 
   return (
     <div className="form__field" ref={inputRef}>

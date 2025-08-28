@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+
 import '@/styles/error.scss';
 
 export const TitleErrorMessage: FC = () => (

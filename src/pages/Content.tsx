@@ -10,40 +10,41 @@ import {
 } from '@dnd-kit/core';
 import { IoIosAdd } from 'react-icons/io';
 
-import type { AppDispatch, RootState } from '@/redux/store';
 import { TaskColumn } from '@/components/tasks/TaskColumn';
 import { LogoutButton } from '@/components/buttons/LogoutButton';
-import '@/styles/content.scss';
-import logo from '@/assets/taskly.png';
-import { fetchTasks, updateTask } from '@/redux/taskSlice';
+import { Button } from '@/components/buttons/Button';
+import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
-import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
+import type { IColumn } from '@/types/Columns';
+import type { AppDispatch, RootState } from '@/redux/store';
+import { fetchTasks, updateTask } from '@/redux/taskSlice';
 import {
   addLocalColumn,
   fetchColumns,
   updateColumn,
 } from '@/redux/columnSlice';
-import { Button } from '@/components/buttons/Button';
-import type { IColumn } from '@/types/Columns';
+
+import '@/styles/content.scss';
+
+import logo from '@/assets/taskly.png';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
   const allColumns = useSelector((state: RootState) => state.columns.columns);
   const username = useSelector((state: RootState) => state.user.username);
   const dispatch = useDispatch<AppDispatch>();
-  const userId = useUserId();
 
   const orderedColumns = [...allColumns].sort(
     (a, b) => (a.order ?? 0) - (b.order ?? 0)
   );
 
-  useEffect(() => {
-    if (userId) {
-      dispatch(fetchColumns(userId));
-      dispatch(fetchTasks(userId));
-    }
-  }, [dispatch, userId]);
+  const userId = useUserId();
+
+  const handleCreateColumn = () => {
+    if (!userId) return;
+    dispatch(addLocalColumn({ title: '', userId }));
+  };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
@@ -96,10 +97,12 @@ const Content: FC = () => {
     },
   });
 
-  const handleCreateColumn = () => {
-    if (!userId) return;
-    dispatch(addLocalColumn({ title: '', userId }));
-  };
+  useEffect(() => {
+    if (userId) {
+      dispatch(fetchColumns(userId));
+      dispatch(fetchTasks(userId));
+    }
+  }, [dispatch, userId]);
 
   return (
     <DndContext onDragEnd={handleDragEnd} sensors={[sensors]}>

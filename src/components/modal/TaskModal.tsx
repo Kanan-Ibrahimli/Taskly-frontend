@@ -3,18 +3,18 @@ import { type FC, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
 
+import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
 import { updateTask } from '@/redux/taskSlice';
 import type { AppDispatch, RootState } from '@/redux/store';
-import '@/styles/taskModal.scss';
 import type { ITaskModal } from '@/types/Tasks';
-import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
 import type { IColumn } from '@/types/Columns';
 import { Button } from '../buttons/Button';
+
+import '@/styles/taskModal.scss';
 
 export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
   const dispatch: AppDispatch = useDispatch();
   const allColumns = useSelector((state: RootState) => state.columns.columns);
-
   const [taskData, setTaskData] = useState(task);
   const [titleError, setTitleError] = useState(false);
 

@@ -2,12 +2,14 @@ import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { MdOutlineExpandMore } from 'react-icons/md';
 
-import logo from '@/assets/taskly.png';
-import '@/styles/navbar.scss';
-import { NAV_LINKS } from '@/constants/navigation';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
-import type { INavbar } from '@/types/Navbar';
+import { NAV_LINKS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
+import type { INavbar } from '@/types/Navbar';
+
+import '@/styles/navbar.scss';
+
+import logo from '@/assets/taskly.png';
 
 export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => (
   <>
