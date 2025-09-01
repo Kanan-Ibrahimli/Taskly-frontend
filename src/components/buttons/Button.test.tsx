@@ -17,23 +17,18 @@ describe('Button', () => {
 
   test('renders correct label and class', () => {
     renderButton();
-
     const button = getButton();
 
     expect(button).toBeInTheDocument();
-
     expect(button).toHaveClass('mock-class');
-
     expect(button).toHaveTextContent('click me');
   });
 
   test('fires onClick handler when clicked', () => {
     const handleClick = vi.fn();
-
     renderButton({ onClick: handleClick });
 
     const button = getButton();
-
     fireEvent.click(button);
 
     expect(handleClick).toHaveBeenCalledTimes(1);
@@ -41,7 +36,6 @@ describe('Button', () => {
 
   test('supports different button types', () => {
     renderButton({ type: 'submit' });
-
     const button = screen.getByRole('button');
 
     expect(button).toHaveAttribute('type', 'submit');
