@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, type FC } from 'react';
 import { TiDelete } from 'react-icons/ti';
 
 import type { ISearchField } from '@/types/Form';
+import { Button } from '../buttons/Button';
 import { ErrorMessage } from './ErrorMessage';
 
 export const SearchField: FC<ISearchField> = ({
@@ -83,25 +84,23 @@ export const SearchField: FC<ISearchField> = ({
         <ul className="form__dropdown--list dropdown-countries">
           {filteredOptions.map((option) => (
             <li key={option} className="form__dropdown--item">
-              <button
+              <Button
                 type="button"
                 className="form__dropdown--button"
+                label={option}
                 onClick={() => handleSelect(option)}
-              >
-                {option}
-              </button>
+              />
             </li>
           ))}
         </ul>
       )}
       {searchTerm && (
-        <button
+        <Button
           type="button"
           className="form__delete"
+          label={<TiDelete />}
           onClick={handleButtonClick}
-        >
-          <TiDelete />
-        </button>
+        />
       )}
       {errors[rest.name]?.message && (
         <ErrorMessage message={errors[rest.name]?.message} />

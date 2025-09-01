@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import type { FC } from 'react';
 
 import type { ISelectField } from '@/types/Form';
+import { Button } from '../buttons/Button';
 import { ErrorMessage } from './ErrorMessage';
 
 export const SelectField: FC<ISelectField> = ({
@@ -60,13 +61,12 @@ export const SelectField: FC<ISelectField> = ({
         <ul className="form__dropdown--list">
           {options.map((option) => (
             <li key={option} className="form__dropdown--item">
-              <button
+              <Button
                 type="button"
                 className="form__dropdown--button"
+                label={option}
                 onClick={() => handleSelect(option)}
-              >
-                {option}
-              </button>
+              />
             </li>
           ))}
         </ul>

@@ -5,10 +5,10 @@ import { MdOutlineModeEdit } from 'react-icons/md';
 import { useDraggable } from '@dnd-kit/core';
 
 import { TaskModal } from '@/components/modal/TaskModal';
+import type { ITaskCard } from '@/types/Tasks';
 import { deleteTask } from '@/redux/taskSlice';
 import type { AppDispatch, RootState } from '@/redux/store';
 import { closeModal, openModal } from '@/redux/modalSlice';
-import type { ITaskCard } from '@/types/Tasks';
 import { Button } from '../buttons/Button';
 
 import '@/styles/taskCard.scss';
