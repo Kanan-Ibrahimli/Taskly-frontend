@@ -2,8 +2,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, test, expect, vi } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 
-import { ButtonIcon } from './ButtonIcon';
 import type { IButtonIcon } from '@/types/ButtonIcon';
+import { ButtonIcon } from './ButtonIcon';
 
 const mockIcon = () => <svg data-testid="mock-icon" />;
 
