@@ -1,9 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, test, expect, vi } from 'vitest';
+import { describe, expect, vi } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 
-import type { IButtonIcon } from '@/types/ButtonIcon';
 import { ButtonIcon } from './ButtonIcon';
+import type { IButtonIcon } from '@/types/ButtonIcon';
 
 const mockIcon = () => <svg data-testid="mock-icon" />;
 
@@ -24,18 +24,14 @@ const renderComponent = (props: Partial<IButtonIcon> = {}) => {
 };
 
 describe('ButtonIcon', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  test('should render a button element', () => {
+  it('should render a button element', () => {
     renderComponent();
     const buttonElement = getButton();
 
     expect(buttonElement).toBeInTheDocument();
   });
 
-  test('should render a link element when to prop is present', () => {
+  it('should render a link element when to prop is present', () => {
     renderComponent({ to: '/home' });
     const linkElement = screen.getByRole('link');
 
@@ -43,7 +39,7 @@ describe('ButtonIcon', () => {
     expect(linkElement).toHaveAttribute('href', '/home');
   });
 
-  test('should fire onClick handler when clicked', () => {
+  it('should fire onClick handler when clicked', () => {
     const handleClick = vi.fn();
     renderComponent({ onClick: handleClick });
     const buttonElement = getButton();
@@ -52,7 +48,7 @@ describe('ButtonIcon', () => {
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  test('should display the title and icon', () => {
+  it('should display the title and icon', () => {
     renderComponent();
     const buttonElement = getButton();
     const iconElement = screen.getByTestId('mock-icon');
@@ -61,17 +57,17 @@ describe('ButtonIcon', () => {
     expect(iconElement).toBeInTheDocument();
   });
 
-  test('should apply "reverse-order" class if isRight is false', () => {
+  it('should not apply "reverse-order" class if isRight is true', () => {
+    renderComponent();
+    const buttonElement = getButton();
+
+    expect(buttonElement).not.toHaveClass('reverse-order');
+  });
+
+  it('should apply "reverse-order" class if isRight is false', () => {
     renderComponent({ isRight: false });
     const buttonElement = getButton();
 
     expect(buttonElement).toHaveClass('reverse-order');
-  });
-
-  test('should not apply "reverse-order" class if isRight is true', () => {
-    renderComponent({ isRight: true });
-    const buttonElement = getButton();
-
-    expect(buttonElement).not.toHaveClass('reverse-order');
   });
 });

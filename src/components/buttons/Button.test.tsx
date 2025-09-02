@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, test, expect, vi } from 'vitest';
+import { describe, expect, vi } from 'vitest';
 
 import { Button } from './Button';
 
@@ -8,33 +8,27 @@ const renderButton = (props = {}) =>
     <Button type="button" className="mock-class" label="click me" {...props} />
   );
 
-const getButton = () => screen.getByRole('button');
-
 describe('Button', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  test('renders correct label and class', () => {
+  it('renders correct label and class', () => {
     renderButton();
-    const button = getButton();
+    const button = screen.getByRole('button', { name: /click me/i });
 
     expect(button).toBeInTheDocument();
     expect(button).toHaveClass('mock-class');
     expect(button).toHaveTextContent('click me');
   });
 
-  test('fires onClick handler when clicked', () => {
+  it('fires onClick handler when clicked', () => {
     const handleClick = vi.fn();
     renderButton({ onClick: handleClick });
+    const button = screen.getByRole('button', { name: /click me/i });
 
-    const button = getButton();
     fireEvent.click(button);
 
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  test('supports different button types', () => {
+  it('supports different button types', () => {
     renderButton({ type: 'submit' });
     const button = screen.getByRole('button');
 
