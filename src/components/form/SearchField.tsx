@@ -2,8 +2,8 @@ import { useState, useRef, useEffect, type FC } from 'react';
 import { TiDelete } from 'react-icons/ti';
 
 import type { ISearchField } from '@/types/Form';
-import { Button } from '../buttons/Button';
 import { ErrorMessage } from './ErrorMessage';
+import { Button } from '../buttons/Button';
 
 export const SearchField: FC<ISearchField> = ({
   label,

@@ -2,8 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import type { FC } from 'react';
 
 import type { ISelectField } from '@/types/Form';
-import { Button } from '../buttons/Button';
 import { ErrorMessage } from './ErrorMessage';
+import { Button } from '../buttons/Button';
 
 export const SelectField: FC<ISelectField> = ({
   label,
