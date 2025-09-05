@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
-import * as cookieService from '@/utils/cookieService'; // Import the cookie service
+import * as cookieService from '@/utils/cookieService';
 import { ROUTES } from '@/constants/routes';
 import { ProtectedRoute } from './ProtectedRoute';
 import { jwtDecode } from 'jwt-decode';
