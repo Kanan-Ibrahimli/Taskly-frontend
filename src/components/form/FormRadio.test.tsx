@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 
-import { FormRadio } from './FormRadio';
 import type { IFormRadio } from '@/types/Form';
+import { FormRadio } from './FormRadio';
 
 vi.mock('./ErrorMessage', () => ({
   ErrorMessage: vi.fn(({ message }) => (
@@ -24,9 +24,7 @@ const defaultProps: IFormRadio = {
   errors: {},
 };
 
-const renderFormRadio = () => {
-  return render(<FormRadio {...defaultProps} />);
-};
+const renderFormRadio = () => render(<FormRadio {...defaultProps} />);
 
 describe('FormRadio', () => {
   beforeEach(() => {

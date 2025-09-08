@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import type { FieldErrors } from 'react-hook-form';
 
-import { FormField } from './FormField';
 import type { RegistrationFormInputs } from '@/schemas/registrationSchema';
+import { FormField } from './FormField';
 
 const mockErrors = {
   testfield: { message: 'This field is required' },

@@ -2,9 +2,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
 import * as cookieService from '@/utils/cookieService';
 import { ROUTES } from '@/constants/routes';
-import { ProtectedRoute } from './ProtectedRoute';
 import { jwtDecode } from 'jwt-decode';
 import type { Mock } from 'vitest';
+import { ProtectedRoute } from './ProtectedRoute';
 
 const mockNavigate = vi.fn();
 
@@ -21,13 +21,12 @@ vi.mock('jwt-decode', () => ({
   jwtDecode: vi.fn(),
 }));
 
-const renderProtectedRoute = () => {
-  return render(
+const renderProtectedRoute = () =>
+  render(
     <ProtectedRoute>
       <div>Protected Content</div>
     </ProtectedRoute>
   );
-};
 
 describe('ProtectedRoute Component', () => {
   beforeEach(() => {
