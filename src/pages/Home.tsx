@@ -7,7 +7,6 @@ import { SignupForm } from '@/components/home/SignupForm';
 import { PrivacyText } from '@/components/home/PrivacyText';
 import { PhoneMockup } from '@/components/home/PhoneMockup';
 
-
 import '@/styles/home.scss';
 
 const Home: FC = () => (
