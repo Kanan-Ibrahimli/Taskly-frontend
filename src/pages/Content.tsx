@@ -28,6 +28,7 @@ import {
 import '@/styles/content.scss';
 
 import logo from '@/assets/taskly.png';
+import { Link } from 'react-router-dom';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
@@ -120,6 +121,13 @@ const Content: FC = () => {
           )}
           <LogoutButton />
         </header>
+        <Link to="/content/tasks">
+          <Button
+            type="button"
+            className="kanban-page__create-column"
+            label="Your all tasks"
+          />
+        </Link>
 
         <section className="kanban-page__add-column">
           <Button
