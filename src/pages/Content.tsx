@@ -14,6 +14,7 @@ import { TaskColumn } from '@/components/tasks/TaskColumn';
 import { LogoutButton } from '@/components/buttons/LogoutButton';
 import { Button } from '@/components/buttons/Button';
 import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
+import { ROUTES } from '@/constants/routes';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import type { IColumn } from '@/types/Columns';
@@ -121,7 +122,7 @@ const Content: FC = () => {
           )}
           <LogoutButton />
         </header>
-        <Link to="/content/tasks">
+        <Link to={ROUTES.TASKS}>
           <Button
             type="button"
             className="kanban-page__create-column"
