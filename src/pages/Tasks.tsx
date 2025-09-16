@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   useInfiniteQuery,
   useMutation,
@@ -14,14 +14,17 @@ import { Loading } from '@/components/commons/Loading';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import {
+  INITIAL_PAGE_LIMIT,
+  SUBSEQUENT_PAGE_LIMIT,
+  TASKS_START_OFFSET,
+} from '@/constants/numbers';
+import {
   fetchUserTasks,
   fetchUserColumns,
   deleteUserTasks,
 } from '@/utils/queries';
-import { INITIAL_PAGE_LIMIT, SUBSEQUENT_PAGE_LIMIT } from '@/constants/numbers';
 
 const Tasks = () => {
-  const [tasks, setTasks] = useState<ITask[]>([]);
   const { ref, inView } = useInView();
   const queryClient = useQueryClient();
   const userId = useUserId();
@@ -35,16 +38,19 @@ const Tasks = () => {
   } = useInfiniteQuery({
     queryKey: ['tasks', userId],
     enabled: !!userId,
-    initialPageParam: { page: 1, limit: INITIAL_PAGE_LIMIT },
+    initialPageParam: { start: TASKS_START_OFFSET, limit: INITIAL_PAGE_LIMIT },
     queryFn: ({ pageParam }) =>
-      fetchUserTasks(userId!, pageParam.page, pageParam.limit),
+      fetchUserTasks(userId!, pageParam.start, pageParam.limit),
     getNextPageParam: (
       lastPage,
       _allPages: ITask[][],
-      lastPageParam: { page: number; limit: number }
+      lastPageParam: { start: number; limit: number }
     ) => {
       if (lastPage.length < lastPageParam.limit) return null;
-      return { page: lastPageParam.page + 1, limit: SUBSEQUENT_PAGE_LIMIT };
+      return {
+        start: lastPageParam.start + lastPageParam.limit,
+        limit: SUBSEQUENT_PAGE_LIMIT,
+      };
     },
   });
 
@@ -73,17 +79,7 @@ const Tasks = () => {
     return column?.title;
   };
 
-  useEffect(() => {
-    if (data?.pages) {
-      const newTasks = data.pages[data.pages.length - 1];
-      setTasks((prevTasks) => [
-        ...prevTasks,
-        ...newTasks.filter(
-          (task) => !prevTasks.some((prevTask) => prevTask.id === task.id)
-        ),
-      ]);
-    }
-  }, [data?.pages]);
+  const tasks = useMemo(() => (data?.pages ?? []).flat(), [data?.pages]);
 
   useEffect(() => {
     if (inView && hasNextPage) {
