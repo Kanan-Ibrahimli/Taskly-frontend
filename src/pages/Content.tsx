@@ -122,13 +122,6 @@ const Content: FC = () => {
           )}
           <LogoutButton />
         </header>
-        <Link to={ROUTES.TASKS}>
-          <Button
-            type="button"
-            className="kanban-page__create-column"
-            label="Your all tasks"
-          />
-        </Link>
 
         <section className="kanban-page__add-column">
           <Button
@@ -137,6 +130,14 @@ const Content: FC = () => {
             label={<IoIosAdd size={36} />}
             onClick={handleCreateColumn}
           />
+
+          <Link to={ROUTES.TASKS}>
+            <Button
+              type="button"
+              className="kanban-page__create-column"
+              label="Your all tasks"
+            />
+          </Link>
         </section>
 
         <section className="kanban-page__columns-wrapper">

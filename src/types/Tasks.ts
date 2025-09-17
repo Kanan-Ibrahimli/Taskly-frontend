@@ -31,3 +31,10 @@ export interface IModalState {
   isOpen: boolean;
   taskId: string | null;
 }
+
+export interface ITaskItem {
+  task: ITask;
+  getColumnName: (columnId: string) => string | undefined;
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
+}

@@ -1,0 +1,41 @@
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
+
+import { fetchUserTasks, deleteUserTasks } from '@/utils/queries';
+import {
+  INITIAL_PAGE_LIMIT,
+  SUBSEQUENT_PAGE_LIMIT,
+  TASKS_START_OFFSET,
+} from '@/constants/numbers';
+
+export const useTasks = (userId: string) => {
+  const queryClient = useQueryClient();
+
+  const tasksQuery = useInfiniteQuery({
+    queryKey: ['tasks', userId],
+    enabled: !!userId,
+    initialPageParam: { start: TASKS_START_OFFSET, limit: INITIAL_PAGE_LIMIT },
+    queryFn: ({ pageParam }) =>
+      fetchUserTasks(userId, pageParam.start, pageParam.limit),
+    getNextPageParam: (lastPage, _allPages, lastPageParam) => {
+      if (lastPage.length < lastPageParam.limit) return null;
+      return {
+        start: lastPageParam.start + lastPageParam.limit,
+        limit: SUBSEQUENT_PAGE_LIMIT,
+      };
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteUserTasks,
+    onSuccess: () => {
+      if (userId)
+        queryClient.invalidateQueries({ queryKey: ['tasks', userId] });
+    },
+  });
+
+  return { tasksQuery, deleteMutation };
+};

@@ -161,7 +161,7 @@ const Registration: FC = () => {
         {errorMessage && <p className="form__error">{errorMessage}</p>}
 
         <p className="form__text">
-          Already have an acccount?{' '}
+          Already have an account?{' '}
           <Link to={ROUTES.LOGIN} className="form__text--link">
             Log in!
           </Link>

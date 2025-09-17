@@ -45,6 +45,9 @@
 
   &__add-column {
     padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 100px;
   }
 
   &__create-column {
