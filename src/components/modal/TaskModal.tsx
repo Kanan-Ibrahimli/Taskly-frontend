@@ -4,10 +4,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IoCloseSharp } from 'react-icons/io5';
 
 import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
-import { updateTask } from '@/redux/taskSlice';
-import type { AppDispatch, RootState } from '@/redux/store';
 import type { ITaskModal } from '@/types/Tasks';
 import type { IColumn } from '@/types/Columns';
+import { updateTask } from '@/redux/taskSlice';
+import type { AppDispatch, RootState } from '@/redux/store';
 import { Button } from '../buttons/Button';
 
 import '@/styles/taskModal.scss';

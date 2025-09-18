@@ -7,6 +7,7 @@ import Registration from '@/pages/Registration';
 import Layout from '@/components/layout/Layout';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ROUTES } from '@/constants/routes';
+import Tasks from './pages/Tasks';
 
 function App() {
   return (
@@ -21,6 +22,15 @@ function App() {
         element={
           <ProtectedRoute>
             <Content />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path={ROUTES.TASKS}
+        element={
+          <ProtectedRoute>
+            <Tasks />
           </ProtectedRoute>
         }
       />

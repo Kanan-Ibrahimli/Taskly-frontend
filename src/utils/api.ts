@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode';
 
-import { ROUTES, UNPROCTED_ROUTES } from '@/constants/routes';
+import { ROUTES, UNPROTECTED_ROUTES } from '@/constants/routes';
 import { getUserToken } from './cookieService';
 
 const api = axios.create({
@@ -12,7 +12,7 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  if (UNPROCTED_ROUTES.includes(config.url as string)) {
+  if (UNPROTECTED_ROUTES.includes(config.url as string)) {
     return config;
   }
 

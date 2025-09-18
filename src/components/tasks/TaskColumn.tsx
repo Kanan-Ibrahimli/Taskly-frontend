@@ -160,7 +160,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
           <li className="task-column__add-card-input-area">
             <input
               type="text"
-              placeholder="Enter a title for this card..."
+              placeholder="Enter a title"
               className="task-column__add-card-input"
               value={newTaskTitle}
               onChange={(e) => setNewTaskTitle(e.target.value)}

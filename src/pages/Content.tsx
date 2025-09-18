@@ -14,6 +14,7 @@ import { TaskColumn } from '@/components/tasks/TaskColumn';
 import { LogoutButton } from '@/components/buttons/LogoutButton';
 import { Button } from '@/components/buttons/Button';
 import { MIN_DRAG_DISTANCE } from '@/constants/numbers';
+import { ROUTES } from '@/constants/routes';
 import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import type { IColumn } from '@/types/Columns';
@@ -28,6 +29,7 @@ import {
 import '@/styles/content.scss';
 
 import logo from '@/assets/taskly.png';
+import { Link } from 'react-router-dom';
 
 const Content: FC = () => {
   const allTasks = useSelector((state: RootState) => state.tasks.tasks);
@@ -121,13 +123,17 @@ const Content: FC = () => {
           <LogoutButton />
         </header>
 
-        <section className="kanban-page__add-column">
+        <section className="kanban-page__actions">
           <Button
             type="button"
             className="kanban-page__create-column"
             label={<IoIosAdd size={36} />}
             onClick={handleCreateColumn}
           />
+
+          <Link to={ROUTES.TASKS} className="kanban-page__tasks-link">
+            Click here to see All tasks
+          </Link>
         </section>
 
         <section className="kanban-page__columns-wrapper">

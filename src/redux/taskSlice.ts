@@ -6,6 +6,7 @@ import { fetcher } from '@/utils/api';
 import { NOT_FOUND_INDEX } from '@/constants/numbers';
 import { ACTION_TYPES } from '@/constants/actionTypes';
 import type { ITask, ITasksState, TaskPreview } from '@/types/Tasks';
+import { MESSAGES } from '@/constants/messages';
 
 const initialState: ITasksState = {
   tasks: [],
@@ -32,7 +33,7 @@ export const addTask = createAsyncThunk(
 
     const response = await fetcher<ITask, ITask>('POST', 'tasks', newTask);
     if (response) {
-      toast.success('Task added successfully!');
+      toast.success(MESSAGES.TASK_CREATE_SUCCESS);
     }
     return response;
   }
@@ -43,7 +44,7 @@ export const deleteTask = createAsyncThunk(
   async (taskId: string) => {
     await fetcher<void, void>('DELETE', `tasks/${taskId}`);
 
-    toast.success('Task deleted successfully!');
+    toast.success(MESSAGES.TASK_DELETE_SUCCESS);
     return taskId;
   }
 );
@@ -59,7 +60,7 @@ export const updateTask = createAsyncThunk(
     );
 
     if (response) {
-      toast.success('Task edited successfully!');
+      toast.success(MESSAGES.TASK_EDIT_SUCCESS);
     }
     return response;
   }

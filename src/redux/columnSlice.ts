@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import { fetcher } from '@/utils/api';
 import { ACTION_TYPES } from '@/constants/actionTypes';
 import type { ColumnPreview, IColumn, IColumnState } from '@/types/Columns';
+import { MESSAGES } from '@/constants/messages';
 
 const initialState: IColumnState = {
   columns: [],
@@ -39,7 +40,7 @@ export const createColumn = createAsyncThunk(
       newColumn
     );
 
-    toast.success('Status Created!');
+    toast.success(MESSAGES.STATUS_CREATE_SUCCESS);
 
     return response;
   }
@@ -50,7 +51,7 @@ export const deleteColumn = createAsyncThunk(
   async (columnId: string) => {
     await fetcher<void, void>('DELETE', `columns/${columnId}`);
 
-    toast.success('Status deleted!');
+    toast.success(MESSAGES.STATUS_DELETE_SUCCESS);
     return columnId;
   }
 );

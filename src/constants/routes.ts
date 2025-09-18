@@ -3,6 +3,7 @@ export const ROUTES = {
   LOGIN: '/login',
   REGISTER: '/register',
   CONTENT: '/content',
+  TASKS: '/content/tasks',
 };
 
-export const UNPROCTED_ROUTES = ['login', 'register'];
+export const UNPROTECTED_ROUTES = ['login', 'register'];
