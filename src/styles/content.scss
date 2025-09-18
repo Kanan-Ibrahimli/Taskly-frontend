@@ -43,11 +43,11 @@
     font-size: 1rem;
   }
 
-  &__add-column {
+  &__actions {
     padding: 20px;
     display: flex;
-    justify-content: center;
-    gap: 100px;
+    justify-content: space-between; // push button left, link right
+    align-items: center;
   }
 
   &__create-column {
@@ -67,6 +67,21 @@
     &:hover {
       background-color: $color-button-hover-blue;
       color: $color-border-medium-grey;
+    }
+  }
+
+  &__tasks-link {
+    margin-right: 150px;
+    font-size: 18px;
+    font-weight: bold;
+    color: $color-blue;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px $color-shadow-light;
+
+    &:hover {
+      background-color: $color-button-hover-blue;
+      color: $color-white;
     }
   }
 

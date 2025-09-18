@@ -1,9 +1,11 @@
+import { toast } from 'react-toastify';
 import {
   useInfiniteQuery,
   useMutation,
   useQueryClient,
 } from '@tanstack/react-query';
 
+import { MESSAGES } from '@/constants/messages';
 import { fetchUserTasks, deleteUserTasks } from '@/utils/queries';
 import {
   INITIAL_PAGE_LIMIT,
@@ -34,6 +36,9 @@ export const useTasks = (userId: string) => {
     onSuccess: () => {
       if (userId)
         queryClient.invalidateQueries({ queryKey: ['tasks', userId] });
+    },
+    onError: () => {
+      toast.error(MESSAGES.TASK_ERROR);
     },
   });
 

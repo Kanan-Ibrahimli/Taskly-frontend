@@ -123,7 +123,7 @@ const Content: FC = () => {
           <LogoutButton />
         </header>
 
-        <section className="kanban-page__add-column">
+        <section className="kanban-page__actions">
           <Button
             type="button"
             className="kanban-page__create-column"
@@ -131,12 +131,8 @@ const Content: FC = () => {
             onClick={handleCreateColumn}
           />
 
-          <Link to={ROUTES.TASKS}>
-            <Button
-              type="button"
-              className="kanban-page__create-column"
-              label="Your all tasks"
-            />
+          <Link to={ROUTES.TASKS} className="kanban-page__tasks-link">
+            Click here to see All tasks
           </Link>
         </section>
 

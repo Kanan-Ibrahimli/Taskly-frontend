@@ -2,16 +2,18 @@ import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useInView } from 'react-intersection-observer';
 import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import { useDispatch, useSelector } from 'react-redux';
+import 'react-toastify/dist/ReactToastify.css';
 
 import { Loading } from '@/components/commons/Loading';
 import { TaskModal } from '@/components/modal/TaskModal';
 import { TaskItem } from '@/components/tasks/TaskItem';
+import { TaskEmptyState } from '@/components/tasks/TaskEmptyState';
+import { TaskErrorState } from '@/components/tasks/TaskErrorState';
 import { useUserId } from '@/hooks/useUserId';
 import { useTasks } from '@/hooks/useTasks';
-import { openModal, closeModal } from '@/redux/modalSlice';
 import { fetchColumns } from '@/redux/columnSlice';
+import { openModal, closeModal } from '@/redux/modalSlice';
 import type { RootState, AppDispatch } from '@/redux/store';
 
 const Tasks = () => {
@@ -24,8 +26,14 @@ const Tasks = () => {
   const userId = useUserId();
 
   const { tasksQuery, deleteMutation } = useTasks(userId!);
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    tasksQuery;
+  const {
+    data,
+    isLoading,
+    isError,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = tasksQuery;
 
   const tasks = useMemo(() => (data?.pages ?? []).flat(), [data?.pages]);
 
@@ -57,6 +65,10 @@ const Tasks = () => {
   }, [inView, hasNextPage, fetchNextPage]);
 
   if (isLoading) return <Loading />;
+
+  if (isError) return <TaskErrorState />;
+
+  if (tasks.length === 0) return <TaskEmptyState />;
 
   return (
     <div className="bg-gray-100 p-4">
