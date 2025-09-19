@@ -2,7 +2,7 @@ import type { INavLink } from '@/types/Navbar';
 
 export const NAV_LINKS: INavLink[] = [
   {
-    title: 'Features',
+    title: 'features',
     id: 0,
     props: {
       links: [
@@ -22,7 +22,7 @@ export const NAV_LINKS: INavLink[] = [
     },
   },
   {
-    title: 'Solutions',
+    title: 'solutions',
     id: 1,
     props: {
       links: [
@@ -42,7 +42,7 @@ export const NAV_LINKS: INavLink[] = [
     },
   },
   {
-    title: 'Plans',
+    title: 'plans',
     id: 2,
     props: {
       links: [
@@ -62,7 +62,7 @@ export const NAV_LINKS: INavLink[] = [
     },
   },
   {
-    title: 'Pricing',
+    title: 'pricing',
     id: 3,
     props: {
       links: [
@@ -82,7 +82,7 @@ export const NAV_LINKS: INavLink[] = [
     },
   },
   {
-    title: 'Resources',
+    title: 'resources',
     id: 4,
     props: {
       links: [

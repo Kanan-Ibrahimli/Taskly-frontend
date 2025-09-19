@@ -3,26 +3,26 @@ import type { IFooterLink, IFooterPrivacyLink } from '@/types/Footer';
 export const FOOTER_LINKS: IFooterLink[] = [
   {
     id: 0,
-    title: 'About Taskly',
-    description: `What's behind the board.`,
+    title: 'footer.links.aboutTitle',
+    description: 'footer.links.aboutDescription',
     href: '/',
   },
   {
     id: 1,
-    title: 'Jobs',
-    description: 'Learn about open roles on the Taskly team.',
+    title: 'footer.links.jobsTitle',
+    description: 'footer.links.jobsDescription',
     href: '/',
   },
   {
     id: 2,
-    title: 'Apps',
-    description: 'Download the Taskly App for your Desktop or Mobile devices.',
+    title: 'footer.links.appsTitle',
+    description: 'footer.links.appsDescription',
     href: '/',
   },
   {
     id: 3,
-    title: 'Contact us',
-    description: 'Need anything? Get in touch and we can help.',
+    title: 'footer.links.contactTitle',
+    description: 'footer.links.contactDescription',
     href: '/',
   },
 ];
@@ -30,17 +30,17 @@ export const FOOTER_LINKS: IFooterLink[] = [
 export const FOOTER_PRIVACY_LINKS: IFooterPrivacyLink[] = [
   {
     id: 0,
-    content: 'Your Privacy Choices',
+    content: 'footer.privacy.choices',
     href: '/',
   },
   {
     id: 1,
-    content: 'Privacy Policy',
+    content: 'footer.privacy.policy',
     href: '/',
   },
   {
     id: 2,
-    content: 'Terms',
+    content: 'footer.privacy.terms',
     href: '/',
   },
 ];

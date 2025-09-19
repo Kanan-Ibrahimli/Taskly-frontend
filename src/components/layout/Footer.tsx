@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { AiOutlineGlobal } from 'react-icons/ai';
+import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '@/constants/routes';
 import { SOCIAL_NETWORKS } from '@/constants/socialNetworks';
@@ -8,6 +9,8 @@ import { FOOTER_LINKS, FOOTER_PRIVACY_LINKS } from '@/constants/footerLinks';
 import '@/styles/footer.scss';
 
 export function Footer() {
+  const { t, i18n } = useTranslation();
+
   return (
     <footer className="footer">
       <div className="footer__container">
@@ -22,8 +25,8 @@ export function Footer() {
               {FOOTER_LINKS.map(({ id, title, description, href }) => (
                 <li key={id} className="footer__list">
                   <NavLink to={href} className="footer__links">
-                    <p className="footer__link-title">{title}</p>
-                    <p className="footer__link-description">{description}</p>
+                    <p className="footer__link-title">{t(title)}</p>
+                    <p className="footer__link-description">{t(description)}</p>
                   </NavLink>
                 </li>
               ))}
@@ -37,11 +40,12 @@ export function Footer() {
               name="select a language"
               id="language"
               className="footer__language-list"
+              value={i18n.language}
+              onChange={(e) => i18n.changeLanguage(e.target.value)}
             >
-              <option value="en">English</option>
-              <option value="az">Azerbaijani</option>
-              <option value="ukr">Ukrainian</option>
-              <option value="hu">Hungarian</option>
+              <option value="en">{t('footer.languages.en')}</option>
+              <option value="az">{t('footer.languages.az')}</option>
+              <option value="ukr">{t('footer.languages.ukr')}</option>
             </select>
           </div>
           <div className="footer__privacy-container">
@@ -49,13 +53,13 @@ export function Footer() {
               {FOOTER_PRIVACY_LINKS.map(({ id, content, href }) => (
                 <li key={id} className="footer__privacy-item">
                   <NavLink to={href} className="footer__privacy-link">
-                    {content}
+                    {t(content)}
                   </NavLink>
                 </li>
               ))}
               <li className="footer__privacy-item">
                 <p className="footer__privacy-copyright">
-                  Copyright © 2024 Atlassian
+                  {t('footer.privacy.copyright')}
                 </p>
               </li>
             </ul>

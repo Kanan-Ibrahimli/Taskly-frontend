@@ -1,1 +1,1 @@
-export const LANGUAGES = ['English', 'Ukranian', 'Hungarian', 'Azerbaijani'];
+export const LANGUAGES = ['English', 'Ukrainian', 'Azerbaijani'];
