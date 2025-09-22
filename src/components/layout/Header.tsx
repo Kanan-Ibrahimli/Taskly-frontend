@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import { Menu } from './Menu';
-import { Navbar } from './Navbar';
+import { Menu } from './menu/Menu';
+import { Navbar } from './navbar/Navbar';
 
 import '@/styles/header.scss';
 
