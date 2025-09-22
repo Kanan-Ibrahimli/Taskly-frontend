@@ -15,7 +15,7 @@ export const SignupForm: FC = () => {
         <input
           type="email"
           id="email"
-          placeholder={t('formEmail')}
+          placeholder={t('home.formEmail')}
           className="home-page__email-field"
           autoComplete="email"
         />

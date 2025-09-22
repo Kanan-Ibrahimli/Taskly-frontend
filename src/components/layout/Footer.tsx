@@ -17,7 +17,7 @@ export function Footer() {
         <section className="footer__top-section">
           <div className="footer__header">
             <Link to={ROUTES.LOGIN} className="footer__login">
-              <span>Login</span>
+              <span>{t('footer.login')}</span>
             </Link>
           </div>
           <div className="footer__main-content">

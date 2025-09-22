@@ -2,10 +2,13 @@ import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { MdOutlineExpandMore } from 'react-icons/md';
 import { useTranslation } from 'react-i18next';
+import ReactCountryFlag from 'react-country-flag';
 
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
+import { Button } from '../buttons/Button';
 import { NAV_LINKS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
+import { LANGUAGE_OPTIONS } from '@/constants/languages';
 import type { INavbar } from '@/types/Navbar';
 
 import '@/styles/navbar.scss';
@@ -32,29 +35,23 @@ export const Navbar: FC<INavbar> = ({ isOpen, setIsOpen }) => {
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          className="navbar__lang-switcher"
-          onClick={() => i18n.changeLanguage('en')}
-        >
-          en
-        </button>
-        -
-        <button
-          type="button"
-          className="navbar__lang-switcher"
-          onClick={() => i18n.changeLanguage('az')}
-        >
-          az
-        </button>
-        -
-        <button
-          type="button"
-          className="navbar__lang-switcher"
-          onClick={() => i18n.changeLanguage('ukr')}
-        >
-          ukr
-        </button>
+
+        <div className="navbar__lang-switcher-container">
+          {LANGUAGE_OPTIONS.map(({ code, countryCode }) => (
+            <Button
+              key={code}
+              type="button"
+              className="navbar__lang-switcher"
+              label={
+                <>
+                  <ReactCountryFlag countryCode={countryCode} svg />
+                </>
+              }
+              onClick={() => i18n.changeLanguage(code)}
+            />
+          ))}
+        </div>
+
         <button
           type="button"
           className={`navbar__menu-btn ${isOpen ? 'navbar__menu-btn--active' : ''}`}
