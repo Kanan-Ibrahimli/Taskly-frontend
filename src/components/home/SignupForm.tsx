@@ -15,13 +15,13 @@ export const SignupForm: FC = () => {
         <input
           type="email"
           id="email"
-          placeholder={t('home.formEmail')}
+          placeholder={t('common.email')}
           className="home-page__email-field"
           autoComplete="email"
         />
       </label>
       <button type="submit" className="home-page__signup-button">
-        <Link to={ROUTES.REGISTER}>{t('home.formSignup')}</Link>
+        <Link to={ROUTES.REGISTER}>{t('common.signUp')}</Link>
       </button>
     </form>
   );

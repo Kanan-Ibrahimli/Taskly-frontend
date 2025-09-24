@@ -1,11 +1,15 @@
 {
+  "common": {
+    "email": "Електронна пошта",
+    "login": "Увійти",
+    "signUp": "Зареєструватися",
+    "password": "Пароль"
+  },
   "home": {
     "aiBannerText": "Прискорте роботу вашої команди за допомогою функцій Atlassian Intelligence (AI) 🤖 тепер доступних для всіх Premium та Enterprise!",
     "aiBannerLink": "Дізнатися більше.",
     "heroTitle": "Фіксуйте, організовуйте та виконуйте свої завдання з будь-якого місця.",
     "heroSubtitle": "Позбудьтеся безладу та хаосу — підвищуйте свою продуктивність з Taskly.",
-    "formEmail": "Електронна пошта",
-    "formSignup": "Зареєструйтеся !",
     "privacyText": "Вводячи свою електронну пошту, я підтверджую",
     "privacyPolicy": "Політику конфіденційності Atlassian",
     "videoWatch": "Дивитися відео"
@@ -16,11 +20,9 @@
     "plans": "Плани",
     "pricing": "Ціни",
     "resources": "Ресурси",
-    "login": "Увійти",
     "getTaskly": "Отримати Taskly безкоштовно"
   },
   "footer": {
-    "login": "Увійти",
     "links": {
       "aboutTitle": "Про Taskly",
       "aboutDescription": "Що стоїть за дошкою.",

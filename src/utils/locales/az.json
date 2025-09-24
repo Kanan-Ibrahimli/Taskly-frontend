@@ -1,11 +1,15 @@
 {
+  "common": {
+    "email": "E-poçt",
+    "login": "Daxil ol",
+    "signUp": "Qeydiyyatdan keç",
+    "password": "Şifrə"
+  },
   "home": {
     "aiBannerText": "Komandanızın işini Atlassian AI xüsusiyyətləri ilə sürətləndirin 🤖 indi Premium və Enterprise üçün əlçatandır!",
     "aiBannerLink": "Daha çox öyrən.",
     "heroTitle": "Tapşırıqlarınızı hər yerdən qeyd edin, təşkil edin və idarə edin.",
     "heroSubtitle": "Qarmaqarışıqlıqdan qurtulun — Taskly ilə məhsuldarlığınızı artırın.",
-    "formEmail": "Email",
-    "formSignup": "Qeydiyyatdan keç",
     "privacyText": "Emailimi daxil etməklə qəbul edirəm:",
     "privacyPolicy": "Atlassian Məxfilik Siyasəti",
     "videoWatch": "Videoya bax"
@@ -16,11 +20,9 @@
     "plans": "Planlar",
     "pricing": "Qiymətlər",
     "resources": "Resurslar",
-    "login": "Daxil ol",
     "getTaskly": "Taskly-i pulsuz əldə et"
   },
   "footer": {
-    "login": "Daxil ol",
     "links": {
       "aboutTitle": "Taskly haqqında",
       "aboutDescription": "Taxtanın arxasında nə var.",

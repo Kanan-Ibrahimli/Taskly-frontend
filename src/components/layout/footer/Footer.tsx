@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { ROUTES } from '@/constants/routes';
 import { FooterLinks } from './FooterLinks';
 import { FooterLangSelector } from './FooterLangSelector';
 import { FooterPrivacyLinks } from './FooterPrivacyLinks';
 import { FooterSocialIcons } from './FooterSocialIcons';
-import { ROUTES } from '@/constants/routes';
 
 import '@/styles/footer.scss';
 
@@ -18,7 +18,7 @@ export function Footer() {
         <section className="footer__top-section">
           <div className="footer__header">
             <Link to={ROUTES.LOGIN} className="footer__login">
-              <span>{t('footer.login')}</span>
+              <span>{t('common.login')}</span>
             </Link>
           </div>
 

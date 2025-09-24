@@ -9,7 +9,7 @@ export const NavbarTools = () => {
   return (
     <nav className="navbar navbar--tools">
       <Link to={ROUTES.LOGIN} className="navbar__tool-link">
-        {t('navbar.login')}
+        {t('common.login')}
       </Link>
       <Link to={ROUTES.REGISTER} className="navbar__tool-link">
         {t('navbar.getTaskly')}
