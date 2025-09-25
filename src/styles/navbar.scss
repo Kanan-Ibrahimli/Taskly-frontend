@@ -29,9 +29,23 @@
 
   &__links {
     display: none;
-
+    object-fit: contain;
     @media (min-width: 992px) {
       display: flex;
+    }
+  }
+
+  &__lang-switcher {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    &-container {
+      flex-shrink: 0;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      margin: auto;
     }
   }
 

@@ -1,0 +1,48 @@
+{
+  "common": {
+    "email": "Електронна пошта",
+    "login": "Увійти",
+    "signUp": "Зареєструватися",
+    "password": "Пароль"
+  },
+  "home": {
+    "aiBannerText": "Прискорте роботу вашої команди за допомогою функцій Atlassian Intelligence (AI) 🤖 тепер доступних для всіх Premium та Enterprise!",
+    "aiBannerLink": "Дізнатися більше.",
+    "heroTitle": "Фіксуйте, організовуйте та виконуйте свої завдання з будь-якого місця.",
+    "heroSubtitle": "Позбудьтеся безладу та хаосу — підвищуйте свою продуктивність з Taskly.",
+    "privacyText": "Вводячи свою електронну пошту, я підтверджую",
+    "privacyPolicy": "Політику конфіденційності Atlassian",
+    "videoWatch": "Дивитися відео"
+  },
+  "navbar": {
+    "features": "Можливості",
+    "solutions": "Рішення",
+    "plans": "Плани",
+    "pricing": "Ціни",
+    "resources": "Ресурси",
+    "getTaskly": "Отримати Taskly безкоштовно"
+  },
+  "footer": {
+    "links": {
+      "aboutTitle": "Про Taskly",
+      "aboutDescription": "Що стоїть за дошкою.",
+      "jobsTitle": "Вакансії",
+      "jobsDescription": "Дізнайтеся про відкриті вакансії у команді Taskly.",
+      "appsTitle": "Додатки",
+      "appsDescription": "Завантажте додаток Taskly для вашого комп’ютера чи мобільного пристрою.",
+      "contactTitle": "Зв'яжіться з нами",
+      "contactDescription": "Потрібна допомога? Напишіть нам і ми допоможемо."
+    },
+    "privacy": {
+      "choices": "Ваші налаштування конфіденційності",
+      "policy": "Політика конфіденційності",
+      "terms": "Умови",
+      "copyright": "Авторське право © 2024 Atlassian"
+    },
+    "languages": {
+      "en": "Англійська",
+      "az": "Азербайджанська",
+      "ukr": "Українська"
+    }
+  }
+}

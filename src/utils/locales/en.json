@@ -1,0 +1,48 @@
+{
+  "common": {
+    "email": "Email",
+    "login": "Login",
+    "signUp": "Sign Up - it's free! ",
+    "password": "Password"
+  },
+  "home": {
+    "aiBannerText": "Accelerate your teams' work with Atlassian Intelligence (AI) features 🤖 now available for all Premium and Enterprise!",
+    "aiBannerLink": "Learn more.",
+    "heroTitle": "Capture, organize, and tackle your to-dos from anywhere.",
+    "heroSubtitle": "Escape the clutter and chaos — unleash your productivity with Taskly.",
+    "privacyText": "By entering my email, I acknowledge the",
+    "privacyPolicy": "Atlassian Privacy Policy",
+    "videoWatch": "Watch video"
+  },
+  "navbar": {
+    "features": "Features",
+    "solutions": "Solutions",
+    "plans": "Plans",
+    "pricing": "Pricing",
+    "resources": "Resources",
+    "getTaskly": "Get Taskly for free"
+  },
+  "footer": {
+    "links": {
+      "aboutTitle": "About Taskly",
+      "aboutDescription": "What's behind the board.",
+      "jobsTitle": "Jobs",
+      "jobsDescription": "Learn about open roles on the Taskly team.",
+      "appsTitle": "Apps",
+      "appsDescription": "Download the Taskly App for your Desktop or Mobile devices.",
+      "contactTitle": "Contact us",
+      "contactDescription": "Need anything? Get in touch and we can help."
+    },
+    "privacy": {
+      "choices": "Your Privacy Choices",
+      "policy": "Privacy Policy",
+      "terms": "Terms",
+      "copyright": "Copyright © 2024 Atlassian"
+    },
+    "languages": {
+      "en": "English",
+      "az": "Azerbaijani",
+      "ukr": "Ukrainian"
+    }
+  }
+}
