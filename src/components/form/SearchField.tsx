@@ -8,6 +8,7 @@ export const SearchField: FC<ISearchField> = ({
   label,
   errors,
   options,
+  setValue,
   ...rest
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -23,11 +24,13 @@ export const SearchField: FC<ISearchField> = ({
 
   const handleSelect = (option: string) => {
     setSearchTerm(option);
+    setValue(rest.name, option, { shouldValidate: true });
     setIsDropdownOpen(false);
   };
 
   const handleButtonClick = () => {
     setSearchTerm('');
+    setValue(rest.name, '');
     setIsDropdownOpen(false);
   };
 

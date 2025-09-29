@@ -10,7 +10,9 @@
       "@registration/": ["src/components/form/*"],
       "@types/": ["src/types/*"],
       "@redux/": ["src/redux/*"]
-    }
+    },
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
   },
   "settings": {
     "import/resolver": {

@@ -5,31 +5,30 @@ import { ErrorMessage } from './ErrorMessage';
 
 export const FormRadio: FC<IFormRadio> = ({
   label,
-  name,
   options,
-  register,
   errors,
+  ...rest
 }) => (
   <fieldset className="form__field fieldset">
-    <legend className="form__legend">
-      <label htmlFor="name">{label}</label>
-    </legend>
+    <legend className="form__legend">{label}</legend>
     <div className="form__radio--group">
       {options.map((option) => (
         <Fragment key={option.value}>
           <input
-            id={name}
+            id={option.value}
             className="form__radio"
             type="radio"
             value={option.value}
-            {...register(name)}
+            {...rest}
           />
-          <label htmlFor="name" className="form__label gender-label">
+          <label className="form__label gender-label" htmlFor={option.value}>
             {option.label}
           </label>
         </Fragment>
       ))}
     </div>
-    {errors[name]?.message && <ErrorMessage message={errors[name]?.message} />}
+    {errors[rest.name]?.message && (
+      <ErrorMessage message={errors[rest.name]?.message} />
+    )}
   </fieldset>
 );

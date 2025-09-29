@@ -33,6 +33,8 @@ const Registration: FC = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    watch,
+    setValue,
   } = useForm<RegistrationFormInputs>({
     resolver: zodResolver(registrationSchema),
   });
@@ -118,9 +120,8 @@ const Registration: FC = () => {
 
         <FormRadio
           label="gender"
-          name="gender"
           options={GENDERS}
-          register={register}
+          {...register('gender')}
           errors={errors}
         />
 
@@ -134,19 +135,19 @@ const Registration: FC = () => {
 
         <SelectField
           label="Language"
-          id="language"
           options={LANGUAGES}
           placeholder="Select language"
           {...register('language')}
+          setValue={setValue}
           errors={errors}
         />
 
         <SearchField
           label="Country"
-          id="country"
           options={COUNTRIES}
           placeholder="Search your country"
           {...register('country')}
+          setValue={setValue}
           errors={errors}
         />
 
@@ -166,6 +167,7 @@ const Registration: FC = () => {
             Log in!
           </Link>
         </p>
+        <pre>{JSON.stringify(watch(), null, 2)} </pre>
       </form>
     </div>
   );
