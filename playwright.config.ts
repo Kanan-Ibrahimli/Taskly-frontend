@@ -15,6 +15,7 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  workers: 1,
 
   // IMPORTANT: lock ports + host, bump timeout a bit
   // webServer: [{}],

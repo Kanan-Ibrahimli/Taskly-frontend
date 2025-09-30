@@ -13,7 +13,7 @@ async function gotoRegister(page: Page) {
   await expect(page.getByPlaceholder('Enter your name')).toBeVisible();
 }
 
-async function pickLanguageTwice(page: Page, languageLabel: string) {
+async function pickLanguage(page: Page, languageLabel: string) {
   await page.getByPlaceholder('Select language').click();
   await page.getByRole('button', { name: languageLabel }).click();
 }
@@ -31,7 +31,7 @@ test.describe('Registration', () => {
 
     await gotoRegister(page);
 
-    await page.getByPlaceholder('Enter your name').fill('Kanan I.');
+    await page.getByPlaceholder('Enter your name').fill('Kanan');
     await page.getByPlaceholder('Enter your email').fill(email);
     await page.getByPlaceholder('Enter your password').fill(PASSWORD);
     await page.getByPlaceholder('Confirm password').fill(PASSWORD);
@@ -42,7 +42,7 @@ test.describe('Registration', () => {
 
     await page.getByPlaceholder('Date of Birth').fill('1998-05-20');
 
-    await pickLanguageTwice(page, 'English');
+    await pickLanguage(page, 'English');
 
     await pickCountry(page, 'aze', 'Azerbaijan');
 
