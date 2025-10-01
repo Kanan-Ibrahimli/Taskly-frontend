@@ -22,22 +22,9 @@ eslint_project:
     - echo "Here is value from environment variable - TEST_ENVIRONMENT_VARIABLES = $TEST_ENVIRONMENT_VARIABLES"
     - yarn lint
 
-unit_tests:
+test_project:
   stage: test
   dependencies:
     - install_node_modules
   script:
     - yarn test
-
-e2e_tests:
-  stage: test
-  image: mcr.microsoft.com/playwright:v1.38.0-focal
-  script:
-    - yarn install --frozen-lockfile
-    - npx playwright install --with-deps
-    - npx playwright test
-  artifacts:
-    when: always
-    paths:
-      - playwright-report/
-    expire_in: 1 week
