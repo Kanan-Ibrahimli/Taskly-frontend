@@ -45,7 +45,7 @@ test.describe('Registration', () => {
     await pickLanguage(page, 'English');
 
     await pickCountry(page, 'aze', 'Azerbaijan');
-
+    //test
     await page.getByRole('button', { name: /register/i }).click();
 
     await page.waitForURL('/login');
