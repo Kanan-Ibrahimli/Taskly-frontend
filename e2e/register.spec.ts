@@ -48,7 +48,7 @@ test.describe('Registration', () => {
 
     await page.getByRole('button', { name: /register/i }).click();
 
-    await page.waitForURL('/login', { timeout: 10_000 });
+    await page.waitForURL('/login');
     await expect(page).toHaveURL(`${BASE}/login`);
   });
 });

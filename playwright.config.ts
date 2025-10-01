@@ -17,6 +17,5 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   workers: 1,
 
-  // IMPORTANT: lock ports + host, bump timeout a bit
   // webServer: [{}],
 });

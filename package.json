@@ -12,6 +12,8 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
     "server": "json-server db.json --routes routes.json -m ./node_modules/json-server-auth"
   },
   "dependencies": {

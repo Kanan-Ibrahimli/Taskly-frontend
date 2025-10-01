@@ -1,13 +1,12 @@
 import { test, expect, Page } from '@playwright/test';
 
-const BASE = process.env.BASE_URL!;
-const STRONG_PASSWORD = process.env.E2E_PASSWORD!;
+const BASE = process.env.BASE_URL;
 
 function uniqueEmail() {
-  return `user+${Date.now()}@mail.com`;
+  return `user${Date.now()}@mail.com`;
 }
-function uniqueTaskTitle() {
-  return `Task ${Date.now()}`;
+function uniquePassword() {
+  return `User${Date.now()}@123`;
 }
 
 async function goto(page: Page, path: string) {
@@ -81,8 +80,8 @@ test('user can register, login, create a task, logout, and see the task after re
   page,
 }) => {
   const email = uniqueEmail();
-  const password = STRONG_PASSWORD;
-  const taskTitle = uniqueTaskTitle();
+  const password = uniquePassword();
+  const taskTitle = 'New Task';
 
   await register(page, email, password);
   await login(page, email, password);
