@@ -33,7 +33,6 @@ const Registration: FC = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    watch,
     setValue,
   } = useForm<RegistrationFormInputs>({
     resolver: zodResolver(registrationSchema),
@@ -151,7 +150,12 @@ const Registration: FC = () => {
           errors={errors}
         />
 
-        <button type="submit" className="form__button" disabled={isSubmitting}>
+        <button
+          type="submit"
+          className="form__button"
+          disabled={isSubmitting}
+          data-testid="register-btn"
+        >
           {isSubmitting ? 'Submitting...' : 'Register'}
         </button>
 
@@ -167,7 +171,6 @@ const Registration: FC = () => {
             Log in!
           </Link>
         </p>
-        <pre>{JSON.stringify(watch(), null, 2)} </pre>
       </form>
     </div>
   );

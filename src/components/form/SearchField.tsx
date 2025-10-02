@@ -72,6 +72,7 @@ export const SearchField: FC<ISearchField> = ({
         {label}
       </label>
       <input
+        id={rest.name}
         type="text"
         className="form__control"
         {...rest}

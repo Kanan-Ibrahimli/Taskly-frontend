@@ -128,16 +128,18 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
               value={columnTitle}
               onChange={(e) => setColumnTitle(e.target.value)}
               onKeyDown={handleKeyPress}
+              data-testid="column-title-input"
             />
             <Button
               type="button"
               className="task-column__add-column-button"
               label={<IoIosAdd size={25} />}
               onClick={createStatus}
+              data-testid="add-column-btn"
             />
           </>
         ) : (
-          <h2 className="task-column__title">
+          <h2 className="task-column__title" data-testid="column-title">
             {columnTitle} (
             <span className="task-column__task-count">{tasks.length}</span>)
           </h2>
@@ -167,6 +169,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
               onKeyDown={handleKeyPress}
               // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
+              data-testid="card-title-input"
             />
             {titleError && <TitleErrorMessage />}
             <div className="task-column__add-card-actions">
@@ -175,6 +178,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
                 onClick={handleAddTask}
                 label="Add card"
                 className="task-column__add-card-button--confirm"
+                data-testid="add-card-confirm-btn"
               />
               <Button
                 type="button"
@@ -195,6 +199,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
               onClick={() => setIsAddingCard(true)}
               label="+ Add a card"
               className="task-column__add-card-button"
+              data-testid="add-card-btn"
             />
           </li>
         )}

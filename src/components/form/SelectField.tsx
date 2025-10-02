@@ -49,6 +49,7 @@ export const SelectField: FC<ISelectField> = ({
         {label}
       </label>
       <input
+        id={rest.name}
         type="text"
         className="form__control"
         {...rest}

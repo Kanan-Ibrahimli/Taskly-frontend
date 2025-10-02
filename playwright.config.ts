@@ -3,7 +3,7 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-const BASE_URL = process.env.BASE_URL;
+const { BASE_URL } = process.env;
 
 export default defineConfig({
   testDir: './e2e',
