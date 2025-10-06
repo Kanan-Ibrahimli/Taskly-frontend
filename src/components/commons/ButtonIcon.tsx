@@ -10,7 +10,6 @@ export const ButtonIcon: FC<IButtonIcon> = ({
   isRight,
   to,
   onClick,
-  size,
 }) => {
   const classNameString = `${className} ${isRight ? '' : 'reverse-order'}`;
 
@@ -26,7 +25,7 @@ export const ButtonIcon: FC<IButtonIcon> = ({
   return (
     <button type="button" className={classNameString} onClick={onClick}>
       {title}
-      {Icon && <Icon size={size} />}
+      {Icon && <Icon />}
     </button>
   );
 };

@@ -28,13 +28,13 @@ describe('LogoutButton', () => {
     renderLogoutButtonComponent();
   });
 
-  test('should render the element correctly', () => {
+  it('should render the element correctly', () => {
     const button = getButton();
 
     expect(button).toBeInTheDocument();
   });
 
-  test('should clear access token from localStorage when logout button is clicked', () => {
+  it('should clear access token from localStorage when logout button is clicked', () => {
     vi.spyOn(cookieService, 'removeUserToken');
 
     const button = getButton();
@@ -43,7 +43,7 @@ describe('LogoutButton', () => {
     expect(cookieService.removeUserToken).toHaveBeenCalledTimes(1);
   });
 
-  test('should redirects to home when logout button is clicked', () => {
+  it('should redirects to home when logout button is clicked', () => {
     const button = getButton();
     fireEvent.click(button);
 
