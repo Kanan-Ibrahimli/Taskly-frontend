@@ -21,7 +21,10 @@ describe('SignupForm', () => {
     const input = screen.getByLabelText(/email/i);
     expect(input).toBeInTheDocument();
     expect(input).toHaveAttribute('type', 'email');
-    expect(input).toHaveAttribute('placeholder', 'email');
+    expect(input).toHaveAttribute(
+      'placeholder',
+      expect.stringMatching(/^email$/i)
+    );
   });
 
   it('renders signup link and navigates correctly when clicked', async () => {

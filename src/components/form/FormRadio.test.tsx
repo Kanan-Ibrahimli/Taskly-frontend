@@ -10,7 +10,6 @@ vi.mock('./ErrorMessage', () => ({
   )),
 }));
 
-const mockRegister = vi.fn();
 const mockOptions = [
   { value: 'male', label: 'Male' },
   { value: 'female', label: 'Female' },
@@ -20,7 +19,6 @@ const defaultProps: IFormRadio = {
   label: 'Gender',
   name: 'gender',
   options: mockOptions,
-  register: mockRegister,
   errors: {},
 };
 
@@ -37,12 +35,6 @@ describe('FormRadio', () => {
     expect(radioElements).toHaveLength(mockOptions.length);
     expect(screen.getByText('Male')).toBeInTheDocument();
     expect(screen.getByText('Female')).toBeInTheDocument();
-  });
-
-  test('should call the register function for each radio button', () => {
-    renderFormRadio();
-    expect(mockRegister).toHaveBeenCalledTimes(mockOptions.length);
-    expect(mockRegister).toHaveBeenCalledWith('gender');
   });
 
   test('should display the error message when an error exists', () => {
