@@ -33,6 +33,7 @@ const Registration: FC = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    setValue,
   } = useForm<RegistrationFormInputs>({
     resolver: zodResolver(registrationSchema),
   });
@@ -118,9 +119,8 @@ const Registration: FC = () => {
 
         <FormRadio
           label="gender"
-          name="gender"
           options={GENDERS}
-          register={register}
+          {...register('gender')}
           errors={errors}
         />
 
@@ -134,23 +134,28 @@ const Registration: FC = () => {
 
         <SelectField
           label="Language"
-          id="language"
           options={LANGUAGES}
           placeholder="Select language"
           {...register('language')}
+          setValue={setValue}
           errors={errors}
         />
 
         <SearchField
           label="Country"
-          id="country"
           options={COUNTRIES}
           placeholder="Search your country"
           {...register('country')}
+          setValue={setValue}
           errors={errors}
         />
 
-        <button type="submit" className="form__button" disabled={isSubmitting}>
+        <button
+          type="submit"
+          className="form__button"
+          disabled={isSubmitting}
+          data-testid="register-btn"
+        >
           {isSubmitting ? 'Submitting...' : 'Register'}
         </button>
 

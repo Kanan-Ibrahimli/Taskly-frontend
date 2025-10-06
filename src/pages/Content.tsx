@@ -129,6 +129,7 @@ const Content: FC = () => {
             className="kanban-page__create-column"
             label={<IoIosAdd size={36} />}
             onClick={handleCreateColumn}
+            data-testid="create-column-btn"
           />
 
           <Link to={ROUTES.TASKS} className="kanban-page__tasks-link">

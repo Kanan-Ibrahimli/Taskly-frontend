@@ -8,6 +8,7 @@ export const SelectField: FC<ISelectField> = ({
   label,
   errors,
   options,
+  setValue,
   ...rest
 }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -21,6 +22,7 @@ export const SelectField: FC<ISelectField> = ({
 
   const handleSelect = (option: string) => {
     setSelectedOption(option);
+    setValue(rest.name, option, { shouldValidate: true });
     setIsDropdownOpen(false);
   };
 
@@ -47,6 +49,7 @@ export const SelectField: FC<ISelectField> = ({
         {label}
       </label>
       <input
+        id={rest.name}
         type="text"
         className="form__control"
         {...rest}

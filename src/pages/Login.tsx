@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
+import { Button } from '@/components/buttons/Button';
 import { FormField } from '@/components/form/FormField';
 import { loginSchema, type LoginFormInputs } from '@/schemas/loginSchema';
 import { MESSAGES } from '@/constants/messages';
@@ -78,9 +79,12 @@ const Login: FC = () => {
           errors={errors}
         />
 
-        <button type="submit" className="form__button">
-          Log in
-        </button>
+        <Button
+          type="submit"
+          className="form__button"
+          label="Log in"
+          data-testid="login-btn"
+        />
 
         {errorMessage && <p className="form__error">{errorMessage}</p>}
 

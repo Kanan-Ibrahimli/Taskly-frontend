@@ -12,6 +12,8 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
     "server": "json-server db.json --routes routes.json -m ./node_modules/json-server-auth"
   },
   "dependencies": {
@@ -41,6 +43,7 @@
   "devDependencies": {
     "@eslint/compat": "1.2.9",
     "@eslint/js": "9.28.0",
+    "@playwright/test": "1.55.1",
     "@stylistic/eslint-plugin": "4.4.1",
     "@tanstack/eslint-plugin-query": "5.86.0",
     "@testing-library/dom": "10.4.0",
@@ -55,6 +58,7 @@
     "@typescript-eslint/eslint-plugin": "8.33.1",
     "@typescript-eslint/parser": "8.33.1",
     "@vitejs/plugin-react": "4.4.1",
+    "dotenv": "17.2.2",
     "eslint": "9.28.0",
     "eslint-config-airbnb": "19.0.4",
     "eslint-config-airbnb-extended": "1.0.11",

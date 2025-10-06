@@ -51,7 +51,9 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
       data-no-dnd="true"
       className="task-card"
     >
-      <p className="task-card__title">{task.title}</p>
+      <p className="task-card__title" data-testid="task-title">
+        {task.title}
+      </p>
 
       <div className="task-card__actions">
         <Button
