@@ -35,27 +35,16 @@ export const TaskModal: FC<ITaskModal> = ({ task, onClose }) => {
     }));
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.stopPropagation();
-    }
-  };
-
   return ReactDOM.createPortal(
     <div className="modal-overlay">
-      <div
-        role="button"
-        tabIndex={0}
-        onKeyDown={handleKeyDown}
-        className="modal-content"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="modal-content">
         <h2 className="modal-content__title">Edit Task</h2>
         <Button
           type="button"
           onClick={onClose}
           label={<IoCloseSharp size={14} />}
           className="modal-content__close-button"
+          aria-label="Close modal"
         />
         <form onSubmit={handleSubmit} className="modal-content__form">
           <div className="modal-content__form-group">
