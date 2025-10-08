@@ -50,6 +50,7 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
       {...listeners}
       data-no-dnd="true"
       className="task-card"
+      role="group"
     >
       <p className="task-card__title" data-testid="task-title">
         {task.title}
@@ -61,12 +62,14 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
           className="task-card__button--edit"
           onClick={handleEdit}
           label={<MdOutlineModeEdit size={15} />}
+          aria-label="Edit Task"
         />
         <Button
           type="button"
           className="task-card__button--delete"
           label={<RiDeleteBin6Line size={15} />}
           onClick={handleDelete}
+          aria-label="Delete Task"
         />
       </div>
 

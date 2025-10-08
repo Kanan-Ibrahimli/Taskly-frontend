@@ -12,7 +12,7 @@ export const MenuTools = () => {
         {t('navbar.getTaskly')}
       </Link>
       <Link to={ROUTES.LOGIN} className="menu__tool-link menu__login">
-        {t('navbar.login')}
+        {t('common.login')}
       </Link>
     </div>
   );

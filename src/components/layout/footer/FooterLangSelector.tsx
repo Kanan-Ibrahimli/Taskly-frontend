@@ -13,6 +13,7 @@ export const FooterLangSelector = () => {
         name="select a language"
         id="language"
         className="footer__language-list"
+        aria-label="Select a Language"
         value={i18n.language}
         onChange={(e) => i18n.changeLanguage(e.target.value)}
       >

@@ -87,7 +87,7 @@ const Tasks = () => {
 
       <div
         ref={ref}
-        className="flex h-12 items-center justify-center text-gray-500 "
+        className="flex h-12 items-center justify-center text-gray-600 "
       >
         {isFetchingNextPage ? 'Loading more…' : 'Finished'}
       </div>

@@ -154,10 +154,11 @@
   &__text {
     text-align: center;
     font-size: 0.9rem;
-    color: $color-grey;
+    color: $color-dark-grey;
     a {
       font-size: 0.9rem;
-      color: $color-grey;
+      color: $color-link-blue;
+      font-weight: 600;
     }
   }
 
