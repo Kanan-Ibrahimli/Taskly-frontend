@@ -127,7 +127,8 @@ const Content: FC = () => {
           <Button
             type="button"
             className="kanban-page__create-column"
-            label={<IoIosAdd size={36} />}
+            aria-label="Create new column"
+            label={<IoIosAdd size={36} aria-hidden="true" />}
             onClick={handleCreateColumn}
             data-testid="create-column-btn"
           />

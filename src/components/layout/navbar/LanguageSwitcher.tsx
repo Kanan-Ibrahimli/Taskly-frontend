@@ -8,13 +8,22 @@ export const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
 
   return (
-    <div className="navbar__lang-switcher-container">
-      {LANGUAGE_OPTIONS.map(({ code, countryCode }) => (
+    <div
+      className="navbar__lang-switcher-container"
+      aria-label="Language switcher"
+    >
+      {LANGUAGE_OPTIONS.map(({ code, countryCode, label }) => (
         <Button
           key={code}
           type="button"
           className="navbar__lang-switcher"
-          label={<ReactCountryFlag countryCode={countryCode} svg />}
+          label={
+            <ReactCountryFlag
+              countryCode={countryCode}
+              alt={`Switch language to ${label}`}
+              svg
+            />
+          }
           onClick={() => i18n.changeLanguage(code)}
         />
       ))}

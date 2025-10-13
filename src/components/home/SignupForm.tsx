@@ -20,9 +20,9 @@ export const SignupForm: FC = () => {
           autoComplete="email"
         />
       </label>
-      <button type="submit" className="home-page__signup-button">
-        <Link to={ROUTES.REGISTER}>{t('common.signUp')}</Link>
-      </button>
+      <Link to={ROUTES.REGISTER} className="home-page__signup-button">
+        {t('common.signUp')}
+      </Link>
     </form>
   );
 };

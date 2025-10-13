@@ -117,6 +117,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
       style={style}
       {...listeners}
       {...attributes}
+      role="group"
     >
       <header className="task-column__header">
         {isEditingTitle ? (
@@ -149,6 +150,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
           label={<RiDeleteBackLine />}
           className="task-column__delete-button"
           onClick={handleStatusDelete}
+          aria-label="Delete Status"
         />
       </header>
 
