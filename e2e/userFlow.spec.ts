@@ -1,11 +1,26 @@
 import { ROUTES } from '@/constants/routes';
 import { test, expect, Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 function uniqueEmail() {
   return `user${Date.now()}@mail.com`;
 }
 function uniquePassword() {
   return `User${Date.now()}@123`;
+}
+
+async function checkAccessibility(page: Page, stepName: string) {
+  await test.step(`Accessibility Check: ${stepName}`, async () => {
+    const accessibilityScanResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .exclude('.Toastify')
+      .analyze();
+
+    expect(
+      accessibilityScanResults.violations,
+      `Accessibility violations found during the "${stepName}" step`
+    ).toHaveLength(0);
+  });
 }
 
 async function goto(page: Page, path: string) {
@@ -86,11 +101,16 @@ test('user can register, login, create a task, logout, and see the task after re
   const taskTitle = 'New Task';
 
   await register(page, email, password);
+  await checkAccessibility(page, 'Login Page after Register');
+
   await login(page, email, password);
+  await checkAccessibility(page, 'Content Page (Board View)');
 
   await createColumnTask(page, 'To Do', taskTitle);
+  await checkAccessibility(page, 'Content Page with New Task');
 
   await logout(page);
+  await checkAccessibility(page, 'Login Page after Logout');
 
   await login(page, email, password);
   await page.reload();

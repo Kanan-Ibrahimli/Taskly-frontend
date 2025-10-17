@@ -123,6 +123,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
         {isEditingTitle ? (
           <>
             <input
+              id="title-input"
               ref={inputRef}
               type="text"
               className="task-column__title-input"
@@ -130,6 +131,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
               onChange={(e) => setColumnTitle(e.target.value)}
               onKeyDown={handleKeyPress}
               data-testid="column-title-input"
+              aria-label="Column Title"
             />
             <Button
               type="button"
@@ -137,6 +139,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
               label={<IoIosAdd size={25} />}
               onClick={createStatus}
               data-testid="add-column-btn"
+              aria-label="Add Column"
             />
           </>
         ) : (
@@ -191,6 +194,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
                 }}
                 label={<IoCloseSharp size={14} />}
                 className="task-column__add-card-button--cancel"
+                aria-label="Cancel Adding card"
               />
             </div>
           </li>
