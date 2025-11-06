@@ -36,7 +36,7 @@ describe('ProtectedRoute Component', () => {
 
   it('should render children when decoded accesToken has valid sub', () => {
     vi.spyOn(cookieService, 'getUserToken').mockReturnValue('valid_token');
-    (jwtDecode as Mock).mockReturnValue({ sub: 'user123' });
+    (jwtDecode as Mock).mockReturnValue({ id: 'user123' });
 
     renderProtectedRoute();
     expect(screen.getByText('Protected Content')).toBeInTheDocument();
@@ -56,7 +56,7 @@ describe('ProtectedRoute Component', () => {
 
   it('redirects to login if decoded token has no sub', async () => {
     vi.spyOn(cookieService, 'getUserToken').mockReturnValue('access_token');
-    (jwtDecode as Mock).mockReturnValue({ sub: null });
+    (jwtDecode as Mock).mockReturnValue({ id: null });
 
     renderProtectedRoute();
 

@@ -23,6 +23,7 @@ export const registrationSchema = z
     phoneNumber: z
       .string()
       .optional()
+      .nullable()
       .refine(
         (val) => !val || VALIDATION.PHONE_NUMBER_FORMAT.test(val),
         'Invalid phone number'
@@ -42,7 +43,8 @@ export const registrationSchema = z
       .string()
       .max(VALIDATION.MAX_ABOUT_LENGTH, 'Maximum 150 characters')
       .regex(VALIDATION.ABOUT_TEXT_REGEX, 'Special characters are not allowed')
-      .optional(),
+      .optional()
+      .nullable(),
     country: z.string().min(1, 'Country is required'),
   })
   .refine((data) => data.password === data.confirmPassword, {

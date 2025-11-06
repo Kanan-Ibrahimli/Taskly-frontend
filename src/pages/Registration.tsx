@@ -40,22 +40,29 @@ const Registration: FC = () => {
 
   const onSubmit = async (data: RegistrationFormInputs) => {
     const { confirmPassword, ...userData } = data;
+    const finalUserData = {
+      ...userData,
+      phoneNumber: userData.phoneNumber || null,
+      about: userData.about || null,
+    };
     try {
       const registerResponse = await fetcher<
         RegisterPreview,
         IRegisterResponse
-      >('POST', 'register', {
-        ...userData,
+      >('POST', 'auth/register', {
+        ...finalUserData,
       });
 
-      if (registerResponse.accessToken) {
-        setUserToken(registerResponse.accessToken);
+      if (registerResponse.token) {
+        setUserToken(registerResponse.token);
       }
       setSuccessMessage(MESSAGES.REGISTRATION_SUCCESS);
       navigate(ROUTES.LOGIN);
     } catch (error: any) {
-      if (error.response?.status === 400) {
+      if (error.response?.status === 409) {
         setErrorMessage(MESSAGES.EMAIL_TAKEN);
+      } else {
+        setErrorMessage(error.message);
       }
     }
   };

@@ -6,6 +6,7 @@ import { fetcher } from '@/utils/api';
 import { ACTION_TYPES } from '@/constants/actionTypes';
 import type { ColumnPreview, IColumn, IColumnState } from '@/types/Columns';
 import { MESSAGES } from '@/constants/messages';
+import { addTask, deleteTask } from './taskSlice';
 
 const initialState: IColumnState = {
   columns: [],
@@ -13,32 +14,18 @@ const initialState: IColumnState = {
 
 export const fetchColumns = createAsyncThunk(
   ACTION_TYPES.FETCH_COLUMNS,
-  async (userId: string) => {
-    const response = await fetcher<void, IColumn[]>(
-      'GET',
-      `columns/?userId=${userId}`
-    );
+  async () => {
+    const response = await fetcher<void, IColumn[]>('GET', 'columns');
     return response;
   }
 );
 
 export const createColumn = createAsyncThunk(
   ACTION_TYPES.CREATE_COLUMN,
-  async (columnData: IColumn, thunkApi) => {
-    const nextOrder = (thunkApi.getState() as any).columns.columns.length;
-
-    const newColumn = {
-      id: columnData.id,
-      title: columnData.title,
-      userId: columnData.userId,
-      order: nextOrder,
-    };
-
-    const response = await fetcher<IColumn, IColumn>(
-      'POST',
-      'columns',
-      newColumn
-    );
+  async (title: string) => {
+    const response = await fetcher<IColumn, IColumn>('POST', 'columns', {
+      title,
+    });
 
     toast.success(MESSAGES.STATUS_CREATE_SUCCESS);
 
@@ -96,12 +83,7 @@ export const columnSlice = createSlice({
       state.columns = action.payload;
     });
     builder.addCase(createColumn.fulfilled, (state, action) => {
-      const index = state.columns.findIndex(
-        (column) => column.id === action.payload.id
-      );
-      if (index !== -1) {
-        state.columns[index] = action.payload;
-      }
+      state.columns.push(action.payload);
     });
     builder.addCase(deleteColumn.fulfilled, (state, action) => {
       state.columns = state.columns.filter(
@@ -115,6 +97,31 @@ export const columnSlice = createSlice({
       if (index !== -1) {
         state.columns[index] = action.payload;
       }
+    });
+    builder.addCase(addTask.fulfilled, (state, action) => {
+      const newTask = action.payload;
+      const columnIndex = state.columns.findIndex(
+        (col) => col.id === newTask.columnId
+      );
+      if (columnIndex !== -1) {
+        state.columns[columnIndex].tasks.push(newTask);
+      }
+    });
+    builder.addCase(deleteTask.fulfilled, (state, action) => {
+      const taskIdToRemove = action.payload;
+
+      // Yeni Columns massivini yaradırıq
+      state.columns = state.columns.map((column) => {
+        // Taskları filter edirik
+        const filteredTasks = column.tasks.filter(
+          (task) => task.id !== taskIdToRemove
+        );
+
+        return {
+          ...column,
+          tasks: filteredTasks, // Taskları filter olunmuş massivlə əvəz edirik
+        };
+      });
     });
   },
 });

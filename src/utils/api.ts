@@ -12,22 +12,29 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  if (UNPROTECTED_ROUTES.includes(config.url as string)) {
-    return config;
+  const updatedConfig = { ...config };
+  const currentUrl = updatedConfig.url as string;
+  const authToken = getUserToken();
+  const isProtected = !UNPROTECTED_ROUTES.includes(currentUrl);
+
+  if (isProtected && !currentUrl.startsWith('/api/')) {
+    updatedConfig.url = `/api/${currentUrl}`;
   }
 
-  const authToken = getUserToken();
-  const updatedConfig = { ...config };
-
-  if (authToken && jwtDecode(authToken)) {
+  if (authToken) {
     try {
+      jwtDecode(authToken);
       updatedConfig.headers.Authorization = `Bearer ${authToken}`;
-      return updatedConfig;
     } catch {
       window.location.href = ROUTES.LOGIN;
     }
   }
-  return Promise.reject(new axios.Cancel('Authentication token not found.'));
+
+  if (isProtected && !authToken) {
+    return Promise.reject(new axios.Cancel('Authentication token not found.'));
+  }
+
+  return updatedConfig;
 });
 
 export const fetcher = async <T, R>(
@@ -44,6 +51,12 @@ export const fetcher = async <T, R>(
 
     return response.data;
   } catch (error: any) {
-    throw new Error(error.response.data);
+    if (error.response) {
+      const errorMessage =
+        error.response.data.message || 'Authentication failed.';
+      throw new Error(errorMessage);
+    }
+
+    throw new Error(error.message || 'An unexpected network error occurred.');
   }
 };

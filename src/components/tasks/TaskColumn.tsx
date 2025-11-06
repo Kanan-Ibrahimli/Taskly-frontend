@@ -71,7 +71,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
     }
 
     if (!userId) return;
-    dispatch(
+    await dispatch(
       addTask({
         title: newTaskTitle,
         columnId: id,
@@ -95,7 +95,7 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
 
   const createStatus = () => {
     if (userId && columnTitle.trim()) {
-      dispatch(createColumn({ id, title: columnTitle, userId }));
+      dispatch(createColumn(columnTitle));
       setIsEditingTitle(false);
     }
   };

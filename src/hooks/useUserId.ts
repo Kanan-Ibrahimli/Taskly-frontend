@@ -7,7 +7,7 @@ export const useUserId = () => {
   if (accessToken) {
     try {
       const decodedToken = jwtDecode(accessToken);
-      return decodedToken?.sub;
+      return decodedToken?.id;
     } catch {
       removeUserToken();
     }

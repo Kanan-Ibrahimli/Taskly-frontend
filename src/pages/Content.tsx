@@ -19,7 +19,7 @@ import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import type { IColumn } from '@/types/Columns';
 import type { AppDispatch, RootState } from '@/redux/store';
-import { fetchTasks, updateTask } from '@/redux/taskSlice';
+import { updateTask } from '@/redux/taskSlice';
 import {
   addLocalColumn,
   fetchColumns,
@@ -32,7 +32,7 @@ import logo from '@/assets/taskly.png';
 import { Link } from 'react-router-dom';
 
 const Content: FC = () => {
-  const allTasks = useSelector((state: RootState) => state.tasks.tasks);
+  // const allTasks = useSelector((state: RootState) => state.tasks.tasks);
   const allColumns = useSelector((state: RootState) => state.columns.columns);
   const username = useSelector((state: RootState) => state.user.username);
   const dispatch = useDispatch<AppDispatch>();
@@ -101,8 +101,7 @@ const Content: FC = () => {
 
   useEffect(() => {
     if (userId) {
-      dispatch(fetchColumns(userId));
-      dispatch(fetchTasks(userId));
+      dispatch(fetchColumns());
     }
   }, [dispatch, userId]);
 
@@ -144,7 +143,7 @@ const Content: FC = () => {
               key={column.id}
               id={column.id}
               status={column.title}
-              tasks={allTasks.filter((task) => task.columnId === column.id)}
+              tasks={column.tasks || []}
             />
           ))}
         </section>

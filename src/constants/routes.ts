@@ -6,4 +6,4 @@ export const ROUTES = {
   TASKS: '/content/tasks',
 };
 
-export const UNPROTECTED_ROUTES = ['login', 'register'];
+export const UNPROTECTED_ROUTES = ['auth/login', 'auth/register'];

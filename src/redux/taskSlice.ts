@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { v4 as uuidv4 } from 'uuid';
 import { toast } from 'react-toastify';
 
 import { fetcher } from '@/utils/api';
@@ -26,12 +25,7 @@ export const fetchTasks = createAsyncThunk(
 export const addTask = createAsyncThunk(
   ACTION_TYPES.ADD_TASK,
   async (taskData: TaskPreview) => {
-    const newTask = {
-      id: uuidv4(),
-      ...taskData,
-    };
-
-    const response = await fetcher<ITask, ITask>('POST', 'tasks', newTask);
+    const response = await fetcher<ITask, ITask>('POST', 'tasks', taskData);
     if (response) {
       toast.success(MESSAGES.TASK_CREATE_SUCCESS);
     }

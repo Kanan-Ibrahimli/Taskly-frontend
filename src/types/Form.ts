@@ -42,6 +42,17 @@ export interface IErrorMessage {
 export type RegisterPreview = Omit<RegistrationFormInputs, 'confirmPassword'>;
 
 export interface IRegisterResponse {
-  accessToken: string;
+  token: string;
   user: RegisterPreview;
+}
+
+export interface ILoginUser {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface ILoginResponse {
+  token: string;
+  user: ILoginUser;
 }

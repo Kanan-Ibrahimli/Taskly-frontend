@@ -25,7 +25,7 @@ const Tasks = () => {
 
   const userId = useUserId();
 
-  const { tasksQuery, deleteMutation } = useTasks(userId!);
+  const { tasksQuery, deleteMutation } = useTasks(userId);
   const {
     data,
     isLoading,

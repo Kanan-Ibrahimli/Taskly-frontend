@@ -11,7 +11,7 @@ import { MESSAGES } from '@/constants/messages';
 import { ROUTES } from '@/constants/routes';
 import { fetcher } from '@/utils/api';
 import { setUserToken } from '@/utils/cookieService';
-import type { IRegisterResponse } from '@/types/Form';
+import type { ILoginResponse } from '@/types/Form';
 import { setUser } from '@/redux/userSlice';
 import type { AppDispatch } from '@/redux/store';
 
@@ -35,16 +35,18 @@ const Login: FC = () => {
   const onSubmit = async (data: LoginFormInputs) => {
     const { email, password } = data;
     try {
-      const loginResponse = await fetcher<LoginFormInputs, IRegisterResponse>(
+      const loginResponse = await fetcher<LoginFormInputs, ILoginResponse>(
         'POST',
-        'login',
+        'auth/login',
         { email, password }
       );
 
-      if (loginResponse.accessToken) {
-        setUserToken(loginResponse.accessToken);
+      const { token, user } = loginResponse;
 
-        dispatch(setUser(loginResponse.user.name));
+      if (loginResponse) {
+        setUserToken(token);
+
+        dispatch(setUser(user.name));
         navigate(ROUTES.CONTENT);
       } else {
         setErrorMessage(MESSAGES.LOGIN_FAILED);
