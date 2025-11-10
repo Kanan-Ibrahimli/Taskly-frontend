@@ -12,8 +12,8 @@ import { TaskEmptyState } from '@/components/tasks/TaskEmptyState';
 import { TaskErrorState } from '@/components/tasks/TaskErrorState';
 import { useUserId } from '@/hooks/useUserId';
 import { useTasks } from '@/hooks/useTasks';
-import { fetchColumns } from '@/redux/columnSlice';
-import { openModal, closeModal } from '@/redux/modalSlice';
+import { fetchColumns } from '@/redux/actions/columnActions';
+import { openModal, closeModal } from '@/redux/slices/modalSlice';
 import type { RootState, AppDispatch } from '@/redux/store';
 
 const Tasks = () => {

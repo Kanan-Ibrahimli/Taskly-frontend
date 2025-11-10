@@ -3,7 +3,7 @@ export interface ITask {
   title: string;
   description?: string;
   columnId: string;
-  userId: string;
+  userId: number;
 }
 
 export type TaskPreview = Omit<ITask, 'id'>;

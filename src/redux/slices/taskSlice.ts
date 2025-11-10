@@ -25,7 +25,11 @@ export const fetchTasks = createAsyncThunk(
 export const addTask = createAsyncThunk(
   ACTION_TYPES.ADD_TASK,
   async (taskData: TaskPreview) => {
-    const response = await fetcher<ITask, ITask>('POST', 'tasks', taskData);
+    const response = await fetcher<TaskPreview, ITask>(
+      'POST',
+      'tasks',
+      taskData
+    );
     if (response) {
       toast.success(MESSAGES.TASK_CREATE_SUCCESS);
     }

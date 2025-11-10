@@ -6,7 +6,7 @@ import { IoCloseSharp } from 'react-icons/io5';
 import { TitleErrorMessage } from '@/components/tasks/TitleErrorMessage';
 import type { ITaskModal } from '@/types/Tasks';
 import type { IColumn } from '@/types/Columns';
-import { updateTask } from '@/redux/taskSlice';
+import { updateTask } from '@/redux/slices/taskSlice';
 import type { AppDispatch, RootState } from '@/redux/store';
 import { Button } from '../buttons/Button';
 

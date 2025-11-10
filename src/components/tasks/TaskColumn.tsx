@@ -5,15 +5,12 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { RiDeleteBackLine } from 'react-icons/ri';
 import { IoIosAdd } from 'react-icons/io';
 
-import { addTask } from '@/redux/taskSlice';
+import { addTask } from '@/redux/slices/taskSlice';
 import type { AppDispatch } from '@/redux/store';
 import type { ITaskColumn } from '@/types/Tasks';
 import { useUserId } from '@/hooks/useUserId';
-import {
-  createColumn,
-  deleteColumn,
-  deleteLocalColumn,
-} from '@/redux/columnSlice';
+import { deleteLocalColumn } from '@/redux/slices/boardSlice';
+import { createColumn, deleteColumn } from '@/redux/actions/columnActions';
 import { TaskCard } from './TaskCard';
 import { TitleErrorMessage } from './TitleErrorMessage';
 import { Button } from '../buttons/Button';
@@ -93,9 +90,10 @@ export const TaskColumn: FC<ITaskColumn> = ({ id, status, tasks }) => {
     }
   };
 
-  const createStatus = () => {
+  const createStatus = async () => {
     if (userId && columnTitle.trim()) {
-      dispatch(createColumn(columnTitle));
+      await dispatch(createColumn(columnTitle));
+      dispatch(deleteLocalColumn(id));
       setIsEditingTitle(false);
     }
   };

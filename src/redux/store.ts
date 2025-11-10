@@ -1,13 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import userReducer from './userSlice';
-import tasksReducer from './taskSlice';
-import modalReducer from './modalSlice';
-import columnReducer from './columnSlice';
+import userReducer from './slices/userSlice';
+// import tasksReducer from './slices/taskSlice';
+import modalReducer from './slices/modalSlice';
+import columnReducer from './slices/boardSlice';
 
 export const store = configureStore({
   reducer: {
-    tasks: tasksReducer,
+    // tasks: tasksReducer,
     modal: modalReducer,
     user: userReducer,
     columns: columnReducer,

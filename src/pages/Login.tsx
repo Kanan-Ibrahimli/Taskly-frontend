@@ -12,7 +12,7 @@ import { ROUTES } from '@/constants/routes';
 import { fetcher } from '@/utils/api';
 import { setUserToken } from '@/utils/cookieService';
 import type { ILoginResponse } from '@/types/Form';
-import { setUser } from '@/redux/userSlice';
+import { setUser } from '@/redux/slices/userSlice';
 import type { AppDispatch } from '@/redux/store';
 
 import '@/styles/registration.scss';

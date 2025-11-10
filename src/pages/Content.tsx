@@ -19,12 +19,9 @@ import { useUserId } from '@/hooks/useUserId';
 import type { ITask } from '@/types/Tasks';
 import type { IColumn } from '@/types/Columns';
 import type { AppDispatch, RootState } from '@/redux/store';
-import { updateTask } from '@/redux/taskSlice';
-import {
-  addLocalColumn,
-  fetchColumns,
-  updateColumn,
-} from '@/redux/columnSlice';
+import { updateTask } from '@/redux/slices/taskSlice';
+import { addLocalColumn } from '@/redux/slices/boardSlice';
+import { fetchColumns, updateColumn } from '@/redux/actions/columnActions';
 
 import '@/styles/content.scss';
 
