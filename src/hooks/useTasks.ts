@@ -21,7 +21,7 @@ export const useTasks = (userId: string) => {
     enabled: !!userId,
     initialPageParam: { start: TASKS_START_OFFSET, limit: INITIAL_PAGE_LIMIT },
     queryFn: ({ pageParam }) =>
-      fetchUserTasks(userId, pageParam.start, pageParam.limit),
+      fetchUserTasks(pageParam.start, pageParam.limit),
     getNextPageParam: (lastPage, _allPages, lastPageParam) => {
       if (lastPage.length < lastPageParam.limit) return null;
       return {
