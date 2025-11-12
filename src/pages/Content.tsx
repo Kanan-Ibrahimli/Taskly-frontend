@@ -1,6 +1,8 @@
 import { useEffect, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
+import { Link } from 'react-router-dom';
+import { IoIosAdd } from 'react-icons/io';
 import 'react-toastify/dist/ReactToastify.css';
 import {
   DndContext,
@@ -8,7 +10,6 @@ import {
   useSensor,
   type DragEndEvent,
 } from '@dnd-kit/core';
-import { IoIosAdd } from 'react-icons/io';
 
 import { TaskColumn } from '@/components/tasks/TaskColumn';
 import { LogoutButton } from '@/components/buttons/LogoutButton';
@@ -26,10 +27,8 @@ import { fetchColumns, updateColumn } from '@/redux/actions/columnActions';
 import '@/styles/content.scss';
 
 import logo from '@/assets/taskly.png';
-import { Link } from 'react-router-dom';
 
 const Content: FC = () => {
-  // const allTasks = useSelector((state: RootState) => state.tasks.tasks);
   const allColumns = useSelector((state: RootState) => state.columns.columns);
   const username = useSelector((state: RootState) => state.user.username);
   const dispatch = useDispatch<AppDispatch>();
@@ -55,6 +54,7 @@ const Content: FC = () => {
     if (draggedItemType === 'column') {
       const activeColumnId = active.id;
       const overColumnId = over.id;
+
       const draggedColumn = allColumns.find(
         (column) => column.id === activeColumnId
       );
@@ -70,14 +70,31 @@ const Content: FC = () => {
       )
         return;
 
-      dispatch(updateColumn({ ...draggedColumn, order: droppedColumn.order }));
-      dispatch(updateColumn({ ...droppedColumn, order: draggedColumn.order }));
-    } else {
+      dispatch(
+        updateColumn({
+          ...draggedColumn,
+          order: droppedColumn.order,
+        })
+      );
+      dispatch(
+        updateColumn({
+          ...droppedColumn,
+          order: draggedColumn.order,
+        })
+      );
+    }
+    if (active.data.current?.type === 'task') {
       const newColumnId = over.id as IColumn['id'];
 
-      const draggedTask = allTasks.find(
-        (task) => task.id === active.id
-      ) as ITask;
+      let draggedTask: ITask | undefined;
+      allColumns.forEach((column) => {
+        const found = column.tasks?.find((task) => task.id === active.id);
+        if (found) {
+          draggedTask = found;
+        }
+      });
+
+      if (!draggedTask) return;
 
       if (draggedTask.columnId !== newColumnId) {
         dispatch(

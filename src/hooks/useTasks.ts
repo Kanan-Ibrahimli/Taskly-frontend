@@ -12,8 +12,9 @@ import {
   SUBSEQUENT_PAGE_LIMIT,
   TASKS_START_OFFSET,
 } from '@/constants/numbers';
+import type { UserId } from '@/types/User';
 
-export const useTasks = (userId: string) => {
+export const useTasks = (userId: UserId) => {
   const queryClient = useQueryClient();
 
   const tasksQuery = useInfiniteQuery({

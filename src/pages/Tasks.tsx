@@ -54,7 +54,7 @@ const Tasks = () => {
 
   useEffect(() => {
     if (userId) {
-      dispatch(fetchColumns(userId));
+      dispatch(fetchColumns());
     }
   }, [dispatch, userId]);
 

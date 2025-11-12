@@ -39,11 +39,15 @@ export const deleteColumn = createAsyncThunk(
 export const updateColumn = createAsyncThunk(
   ACTION_TYPES.UPDATE_COLUMN,
   async (updatedColumn: IColumn) => {
-    const { id, ...columnData } = updatedColumn;
+    const { id, tasks, ...columnData } = updatedColumn;
+
     const response = await fetcher<ColumnPreview, IColumn>(
-      'PATCH',
+      'PUT',
       `columns/${id}`,
-      columnData
+      {
+        title: columnData.title,
+        order: columnData.order,
+      }
     );
 
     return response;

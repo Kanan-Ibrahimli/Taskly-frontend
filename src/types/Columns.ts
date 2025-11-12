@@ -8,8 +8,7 @@ export interface IColumn {
   tasks?: ITask[];
 }
 
-export type ColumnResponse = Omit<IColumn, 'tasks'>;
-export type ColumnPreview = Omit<IColumn, 'id' | 'order'>;
+export type ColumnPreview = Omit<IColumn, 'id' | 'userId'>;
 
 export interface IColumnState {
   columns: IColumn[];

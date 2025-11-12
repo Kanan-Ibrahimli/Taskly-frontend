@@ -20,6 +20,10 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
 
   const { attributes, listeners, setNodeRef, transform } = useDraggable({
     id: task.id,
+    data: {
+      type: 'task',
+      task,
+    },
   });
 
   const style = transform

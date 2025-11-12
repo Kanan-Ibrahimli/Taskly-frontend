@@ -1,9 +1,9 @@
 export interface ITask {
   id: string;
   title: string;
-  description?: string;
   columnId: string;
   userId: number;
+  description?: string;
 }
 
 export type TaskPreview = Omit<ITask, 'id'>;

@@ -52,7 +52,12 @@ export const columnSlice = createSlice({
         (column) => column.id === action.payload.id
       );
       if (index !== -1) {
-        state.columns[index] = action.payload;
+        const existingColumn = state.columns[index];
+
+        state.columns[index] = {
+          ...existingColumn,
+          ...action.payload,
+        };
       }
     });
     builder.addCase(addTask.fulfilled, (state, action) => {
