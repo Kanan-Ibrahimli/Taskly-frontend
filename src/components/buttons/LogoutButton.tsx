@@ -19,6 +19,7 @@ export const LogoutButton: FC = () => {
       onClick={handleClick}
       className="kanban-page__logout-button"
       label="Log out"
+      data-testid="logout-btn"
     />
   );
 };

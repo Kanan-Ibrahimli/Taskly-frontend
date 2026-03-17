@@ -1,5 +1,6 @@
-import type { IModalState } from '@/types/Tasks';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+import type { IModalState } from '@/types/Tasks';
 
 const initialState: IModalState = {
   isOpen: false,

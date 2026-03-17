@@ -1,5 +1,6 @@
+import type { FieldErrors, UseFormSetValue } from 'react-hook-form';
+
 import type { RegistrationFormInputs } from '@/schemas/registrationSchema';
-import type { FieldErrors, UseFormRegister } from 'react-hook-form';
 
 export interface IFormField {
   label: string;
@@ -13,26 +14,25 @@ export interface IFormRadio {
   label: string;
   name: keyof RegistrationFormInputs;
   options: { value: string; label: string }[];
-  register: UseFormRegister<RegistrationFormInputs>;
   errors: FieldErrors<RegistrationFormInputs>;
 }
 
 export interface ISearchField {
   label: string;
-  id: string;
   options: string[];
   placeholder: string;
   name: keyof RegistrationFormInputs;
   errors: FieldErrors<RegistrationFormInputs>;
+  setValue: UseFormSetValue<RegistrationFormInputs>;
 }
 
 export interface ISelectField {
   label: string;
-  id: string;
   options: string[];
   placeholder: string;
   name: keyof RegistrationFormInputs;
   errors: FieldErrors<RegistrationFormInputs>;
+  setValue: UseFormSetValue<RegistrationFormInputs>;
 }
 
 export interface IErrorMessage {

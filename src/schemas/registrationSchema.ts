@@ -1,5 +1,6 @@
-import { validateAge } from '@/utils/validation';
 import { z } from 'zod';
+
+import { validateAge } from '@/utils/validation';
 import { VALIDATION } from '@/constants/validation';
 
 export const registrationSchema = z

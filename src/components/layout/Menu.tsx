@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { MdChevronRight } from 'react-icons/md';
 
-import '@/styles/menu.scss';
-import { NAV_LINKS } from '@/constants/navigation';
 import { ButtonIcon } from '@/components/commons/ButtonIcon';
+import { NAV_LINKS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
+
+import '@/styles/menu.scss';
 
 export function Menu() {
   return (
@@ -17,7 +18,6 @@ export function Menu() {
             Icon={MdChevronRight}
             className="menu__list"
             isRight
-            size={22}
           />
         ))}
       </ul>

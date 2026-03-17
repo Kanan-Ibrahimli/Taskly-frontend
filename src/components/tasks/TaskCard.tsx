@@ -1,28 +1,40 @@
-import { type FC } from 'react';
+import { type CSSProperties, type FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RiDeleteBin6Line } from 'react-icons/ri';
 import { MdOutlineModeEdit } from 'react-icons/md';
+import { useDraggable } from '@dnd-kit/core';
 
+import { TaskModal } from '@/components/modal/TaskModal';
+import type { ITaskCard } from '@/types/Tasks';
 import { deleteTask } from '@/redux/taskSlice';
 import type { AppDispatch, RootState } from '@/redux/store';
-import type { ITaskCard } from '@/types/Tasks';
-import { TaskModal } from '@/components/modal/TaskModal';
 import { closeModal, openModal } from '@/redux/modalSlice';
-import '@/styles/taskCard.scss';
 import { Button } from '../buttons/Button';
+
+import '@/styles/taskCard.scss';
 
 export const TaskCard: FC<ITaskCard> = ({ task }) => {
   const dispatch: AppDispatch = useDispatch();
   const isModalOpen = useSelector((state: RootState) => state.modal);
   const modalTaskId = useSelector((state: RootState) => state.modal.taskId);
 
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({
+    id: task.id,
+  });
+
+  const style = transform
+    ? {
+        transform: `translate(${transform.x}px, ${transform.y}px)`,
+      }
+    : null;
+
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
-
     dispatch(deleteTask(task.id));
   };
 
-  const handleCardClick = () => {
+  const handleEdit = (e: React.MouseEvent) => {
+    e.stopPropagation();
     dispatch(openModal(task.id));
   };
 
@@ -30,33 +42,34 @@ export const TaskCard: FC<ITaskCard> = ({ task }) => {
     dispatch(closeModal());
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      handleCardClick();
-    }
-  };
-
   return (
     <div
-      role="button"
-      tabIndex={0}
-      onKeyDown={handleKeyDown}
+      ref={setNodeRef}
+      style={style as CSSProperties | undefined}
+      {...attributes}
+      {...listeners}
+      data-no-dnd="true"
       className="task-card"
-      onClick={handleCardClick}
+      role="group"
     >
-      <p className="task-card__title">{task.title}</p>
+      <p className="task-card__title" data-testid="task-title">
+        {task.title}
+      </p>
 
       <div className="task-card__actions">
         <Button
           type="button"
-          label={<MdOutlineModeEdit size={14} />}
           className="task-card__button--edit"
+          onClick={handleEdit}
+          label={<MdOutlineModeEdit size={15} />}
+          aria-label="Edit Task"
         />
         <Button
           type="button"
-          onClick={handleDelete}
-          label={<RiDeleteBin6Line size={14} />}
           className="task-card__button--delete"
+          label={<RiDeleteBin6Line size={15} />}
+          onClick={handleDelete}
+          aria-label="Delete Task"
         />
       </div>
 

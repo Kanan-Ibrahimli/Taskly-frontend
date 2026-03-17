@@ -5,4 +5,11 @@ export const MESSAGES = {
   LOGIN_FAILED: 'Invalid credentials, please try again.',
   EMAIL_TAKEN: 'Email is already taken',
   NAME_TAKEN: 'This name is already taken',
+  TASK_CREATE_SUCCESS: 'Task added successfully!',
+  TASK_EDIT_SUCCESS: 'Task edited successfully!',
+  TASK_DELETE_SUCCESS: 'Task deleted successfully!',
+  TASK_ERROR: 'Something went wrong while processing your task.',
+  STATUS_CREATE_SUCCESS: 'Status created successfully!',
+  STATUS_DELETE_SUCCESS: 'Status deleted successfully!',
+  STATUS_EDIT_SUCCESS: 'Status edited successfully!',
 };

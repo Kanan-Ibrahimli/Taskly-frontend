@@ -1,8 +1,8 @@
 import { useEffect, type FC, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { useUserId } from '@/hooks/useUserId';
 import { ROUTES } from '@/constants/routes';
-import { getUserToken } from '@/utils/cookieService';
 
 interface IProtectedRoute {
   children: ReactNode;
@@ -10,15 +10,15 @@ interface IProtectedRoute {
 
 export const ProtectedRoute: FC<IProtectedRoute> = ({ children }) => {
   const navigate = useNavigate();
-  const token = getUserToken();
+  const userId = useUserId();
 
   useEffect(() => {
-    if (!token) {
+    if (!userId) {
       navigate(ROUTES.LOGIN);
     }
-  }, [token, navigate]);
+  }, [userId, navigate]);
 
-  if (!token) {
+  if (!userId) {
     return null;
   }
 

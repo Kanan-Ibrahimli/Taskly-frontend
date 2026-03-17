@@ -4,6 +4,5 @@ export interface IButtonIcon {
   className: string;
   isRight: boolean;
   to?: string;
-  size?: number;
   onClick?: () => void;
 }

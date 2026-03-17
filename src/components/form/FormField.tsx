@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC } from 'react';
 
 import type { IFormField } from '@/types/Form';
 import { ErrorMessage } from './ErrorMessage';
@@ -9,7 +9,7 @@ export const FormField: FC<IFormField> = ({ label, type, errors, ...rest }) => (
       {label}
     </label>
 
-    <input {...rest} type={type} className="form__control" />
+    <input id={rest.name} {...rest} type={type} className="form__control" />
 
     {errors[rest.name]?.message && (
       <ErrorMessage message={errors[rest.name]?.message} />

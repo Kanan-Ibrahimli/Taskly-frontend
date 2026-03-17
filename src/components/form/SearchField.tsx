@@ -3,11 +3,13 @@ import { TiDelete } from 'react-icons/ti';
 
 import type { ISearchField } from '@/types/Form';
 import { ErrorMessage } from './ErrorMessage';
+import { Button } from '../buttons/Button';
 
 export const SearchField: FC<ISearchField> = ({
   label,
   errors,
   options,
+  setValue,
   ...rest
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -15,6 +17,23 @@ export const SearchField: FC<ISearchField> = ({
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
+    setIsDropdownOpen(true);
+  };
+
+  const handleSelect = (option: string) => {
+    setSearchTerm(option);
+    setValue(rest.name, option, { shouldValidate: true });
+    setIsDropdownOpen(false);
+  };
+
+  const handleButtonClick = () => {
+    setSearchTerm('');
+    setValue(rest.name, '');
+    setIsDropdownOpen(false);
+  };
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -48,27 +67,13 @@ export const SearchField: FC<ISearchField> = ({
     };
   }, [inputRef]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value);
-    setIsDropdownOpen(true);
-  };
-
-  const handleSelect = (option: string) => {
-    setSearchTerm(option);
-    setIsDropdownOpen(false);
-  };
-
-  const handleButtonClick = () => {
-    setSearchTerm('');
-    setIsDropdownOpen(false);
-  };
-
   return (
     <div className="form__field" ref={inputRef}>
       <label htmlFor={rest.name} className="form__label">
         {label}
       </label>
       <input
+        id={rest.name}
         type="text"
         className="form__control"
         {...rest}
@@ -79,25 +84,23 @@ export const SearchField: FC<ISearchField> = ({
         <ul className="form__dropdown--list dropdown-countries">
           {filteredOptions.map((option) => (
             <li key={option} className="form__dropdown--item">
-              <button
+              <Button
                 type="button"
                 className="form__dropdown--button"
+                label={option}
                 onClick={() => handleSelect(option)}
-              >
-                {option}
-              </button>
+              />
             </li>
           ))}
         </ul>
       )}
       {searchTerm && (
-        <button
+        <Button
           type="button"
           className="form__delete"
+          label={<TiDelete />}
           onClick={handleButtonClick}
-        >
-          <TiDelete />
-        </button>
+        />
       )}
       {errors[rest.name]?.message && (
         <ErrorMessage message={errors[rest.name]?.message} />

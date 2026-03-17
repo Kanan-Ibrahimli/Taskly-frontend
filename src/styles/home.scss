@@ -146,10 +146,8 @@
   &__privacy-link {
     padding-left: 5px;
     color: $color-link-blue;
+    text-decoration: underline;
     font-size: 0.9rem;
-    &:hover {
-      text-decoration: underline;
-    }
   }
 
   &__video-link-container {

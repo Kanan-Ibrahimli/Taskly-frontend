@@ -3,17 +3,29 @@ import type { FC } from 'react';
 
 import type { ISelectField } from '@/types/Form';
 import { ErrorMessage } from './ErrorMessage';
+import { Button } from '../buttons/Button';
 
 export const SelectField: FC<ISelectField> = ({
   label,
   errors,
   options,
+  setValue,
   ...rest
 }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState('');
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleInputClick = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleSelect = (option: string) => {
+    setSelectedOption(option);
+    setValue(rest.name, option, { shouldValidate: true });
+    setIsDropdownOpen(false);
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -32,21 +44,13 @@ export const SelectField: FC<ISelectField> = ({
     };
   }, [inputRef]);
 
-  const handleInputClick = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
-  const handleSelect = (option: string) => {
-    setSelectedOption(option);
-    setIsDropdownOpen(false);
-  };
-
   return (
     <div className="form__field" ref={inputRef}>
       <label htmlFor={rest.name} className="form__label">
         {label}
       </label>
       <input
+        id={rest.name}
         type="text"
         className="form__control"
         {...rest}
@@ -57,13 +61,12 @@ export const SelectField: FC<ISelectField> = ({
         <ul className="form__dropdown--list">
           {options.map((option) => (
             <li key={option} className="form__dropdown--item">
-              <button
+              <Button
                 type="button"
                 className="form__dropdown--button"
+                label={option}
                 onClick={() => handleSelect(option)}
-              >
-                {option}
-              </button>
+              />
             </li>
           ))}
         </ul>

@@ -14,5 +14,6 @@ export interface IFooterPrivacyLink {
 export interface ISocialNetwork {
   id: number;
   href: string;
+  label: string;
   icon: React.ReactNode;
 }

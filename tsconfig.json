@@ -10,7 +10,9 @@
       "@registration/": ["src/components/form/*"],
       "@types/": ["src/types/*"],
       "@redux/": ["src/redux/*"]
-    }
+    },
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
   },
   "settings": {
     "import/resolver": {
@@ -19,7 +21,12 @@
       }
     }
   },
-  "include": ["src"],
+  "include": [
+    "src",
+    "tailwind.config.js",
+    "e2e/**/*.ts",
+    "playwright.config.ts"
+  ],
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }

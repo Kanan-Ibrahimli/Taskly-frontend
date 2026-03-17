@@ -1,8 +1,15 @@
-import type { IButton } from '@/types/Button';
 import { type FC } from 'react';
 
-export const Button: FC<IButton> = ({ onClick, className, label, type }) => (
-  <button type={type} onClick={onClick} className={className}>
+import type { IButton } from '@/types/Button';
+
+export const Button: FC<IButton> = ({
+  type,
+  className,
+  onClick,
+  label,
+  ...rest
+}) => (
+  <button type={type} className={className} onClick={onClick} {...rest}>
     {label}
   </button>
 );
